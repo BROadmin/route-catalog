@@ -1,0 +1,8 @@
+catalog-cdn.detmir.st
+detmir.ru
+go.detmir.st
+img.detmir.st
+reviews.detmir.st
+static.detmir.st
+telegraf.detmir-stats.ru
+video.detmir.st

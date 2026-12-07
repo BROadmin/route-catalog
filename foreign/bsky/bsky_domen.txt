@@ -1,0 +1,3 @@
+bsky.app
+bsky.social
+jellybaby.us-east.host.bsky.network

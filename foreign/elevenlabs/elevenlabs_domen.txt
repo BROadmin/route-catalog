@@ -1,0 +1,4 @@
+elevenlabs.com
+elevenlabs.io
+elevenlabsusercontent.com
+us-central1-xi-labs.cloudfunctions.net

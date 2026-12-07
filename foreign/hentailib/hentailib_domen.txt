@@ -1,0 +1,13 @@
+api.mangalib.me
+api2.mangalib.me
+auth.hentaicdn.org
+cover.hentaicdn.org
+crops.mangalib.me
+hapi.hentaicdn.org
+hapi2.hentaicdn.org
+hentailib.me
+img2.hentaicdn.org
+img2h.hentaicdn.org
+img3.hentaicdn.org
+img3h.hentaicdn.org
+sentry.mangalib.me

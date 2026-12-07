@@ -1,0 +1,10 @@
+ec2-35-166-89-26.us-west-2.compute.amazonaws.com
+ec2-35-83-150-50.us-west-2.compute.amazonaws.com
+ec2-44-199-180-251.compute-1.amazonaws.com
+ec2-44-215-133-70.compute-1.amazonaws.com
+ec2-44-228-77-121.us-west-2.compute.amazonaws.com
+ec2-52-26-136-59.us-west-2.compute.amazonaws.com
+ec2-52-89-133-85.us-west-2.compute.amazonaws.com
+ec2-54-68-161-75.us-west-2.compute.amazonaws.com
+ec2-98-82-158-241.compute-1.amazonaws.com
+s3-us-west-2-w.amazonaws.com

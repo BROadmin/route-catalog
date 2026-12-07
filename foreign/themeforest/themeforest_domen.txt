@@ -1,0 +1,5 @@
+assets.market-storefront.envato-static.com
+codecanyon.net
+market-resized.envatousercontent.com
+public-assets.envato-static.com
+themeforest.net

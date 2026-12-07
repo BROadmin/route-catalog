@@ -1,0 +1,4 @@
+akamaitechnologies.com
+assets-umamusume-en.akamaized.net
+assets-webview-umamusume-en.akamaized.net
+umamusume.com

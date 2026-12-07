@@ -1,0 +1,4 @@
+tidal.com
+tidal.map.fastly.com
+tidalhifi.com
+wimpmusic.com

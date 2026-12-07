@@ -1,0 +1,11 @@
+gpteng.co
+gptengineer.app
+identitytoolkit.googleapis.com
+lovable-api.com
+lovable.app
+lovable.cloud
+lovable.dev
+lovable.net
+lovableproject.com
+securetoken.googleapis.com
+supabase.co

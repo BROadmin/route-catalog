@@ -1,0 +1,9 @@
+31fd545331c7.j.cloudfront.hls.live-video.net
+aps11.playlist.live-video.net
+aps13.playlist.live-video.net
+c74f2624ae41.j.cloudfront.hls.live-video.net
+fa723fc1b171.us-west-2.playback.live-video.net
+global.poe.live-video.net
+player.stats.live-video.net
+prod.ivs-device-config.live-video.net
+video-edge-47127a.sjc05.hls.live-video.net

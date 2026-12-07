@@ -1,0 +1,8 @@
+affinity-beta.s3.amazonaws.com
+affinity-lessons.s3.amazonaws.com
+affinity.api.serifservices.com
+affinity.studio
+apps.canva-apps.com
+canva.com
+canvastatus.com
+thirdparty-public-apps-media.canva-apps.com

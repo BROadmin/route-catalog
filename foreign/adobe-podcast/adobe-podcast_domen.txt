@@ -1,0 +1,10 @@
+auth.services.adobe.com
+cc-api-behance.adobe.io
+mir-s3-cdn-cf.behance.net
+p.typekit.net
+p13n.adobe.io
+phonos-recordings-production.s3-accelerate.amazonaws.com
+phonos-recordings-production.s3.amazonaws.com
+phonos-server.adobe.io
+podcast.adobe.com
+use.typekit.net

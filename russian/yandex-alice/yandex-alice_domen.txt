@@ -1,0 +1,6 @@
+alice.yandex.az
+avatars.mds.yandex.net
+cdnrd5lfvylind7jdk77.svc.cdn.yandex.net
+strm-fra-01.strm.yandex.net
+yandex.ru
+yastatic.net

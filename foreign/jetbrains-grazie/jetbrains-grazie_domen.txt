@@ -1,0 +1,6 @@
+account.jetbrains.com
+api.jetbrains.ai
+grazie.ai
+grazie.aws.intellij.net
+resources.jetbrains.com
+www.jetbrains.com
