@@ -31,10 +31,13 @@
   select.control { padding-right: 28px }
   .toggle[aria-expanded=true] { color: var(--green); border-color: #38644f }
   .count { margin-left: 5px; font-size: 12px }
-  .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto; align-items: end; gap: 14px 20px; margin-top: 10px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 9px; background: #101718 }
+  .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 2fr) auto; align-items: end; gap: 14px 20px; margin-top: 10px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 9px; background: #101718 }
   [hidden] { display: none !important }
   .field { font-size: 13px; color: var(--muted); display: grid; gap: 4px }
   .field select { width: 100%; color: var(--text) }
+  .file-filters { min-inline-size: 0; margin: 0; padding: 0; border: 0 }
+  .file-filters legend { padding: 0; color: var(--muted); font-size: 13px }
+  .file-options { display: flex; flex-wrap: wrap; column-gap: 12px }
   .check { display: flex; align-items: center; gap: 6px; min-height: 42px; font-size: 14px }
   .check input { accent-color: #32b379 }
   .filters .text-button { min-height: 42px }
