@@ -46,7 +46,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
       pages: write
       id-token: write
     environment:
@@ -105,10 +104,8 @@ jobs:
           path: public
       - id: deployment
         uses: actions/deploy-pages@v4
-      - name: Update the moderation pull request
+      - name: Publish the moderation report
         if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources)) && success()
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           if python -c 'import json,sys; c=json.load(open(sys.argv[1]))["counts"]; sys.exit(not (c.get("review") or c.get("unavailable")))' "$RUNNER_TEMP/catalog-review.json"; then
             if git ls-remote --exit-code origin refs/heads/catalog-review; then
@@ -124,10 +121,8 @@ jobs:
               git -C "$RUNNER_TEMP/catalog-review" commit -m "Record upstream changes for moderation"
               git -C "$RUNNER_TEMP/catalog-review" push origin HEAD:refs/heads/catalog-review
             fi
-            if [ "$(gh pr list --head catalog-review --state open --json number --jq length)" = 0 ]; then
-              printf '%s\n' 'Проверьте moderation/report.json. Текущие выгрузки сохранены для всех спорных карточек.' > "$RUNNER_TEMP/catalog-pr.txt"
-              gh pr create --base main --head catalog-review --title "Проверка источников маршрутов" --body-file "$RUNNER_TEMP/catalog-pr.txt"
-            fi
+            printf '[Отчёт о расхождениях источников](%s/%s/blob/catalog-review/moderation/report.json)\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
           fi
       - uses: actions/upload-artifact@v4
         if: always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources))
