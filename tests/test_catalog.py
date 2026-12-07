@@ -45,8 +45,8 @@ class CatalogTests(unittest.TestCase):
             target = Path(temp) / "site"
             catalog.build(ROOT / "data/catalog.json", target, ROOT / "web")
             manifest = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
-            self.assertEqual(len(manifest["services"]), len(data["services"]))
-            self.assertEqual(sum(manifest["counts"].values()), len(data["services"]))
+            self.assertEqual(len(manifest["services"]), len(data["services"]) + len(catalog.SERVICE_GROUPS))
+            self.assertEqual(sum(manifest["counts"].values()), len(manifest["services"]))
             for entry in manifest["services"]:
                 for file in entry["files"].values():
                     content = (target / file["path"]).read_bytes()
@@ -55,16 +55,27 @@ class CatalogTests(unittest.TestCase):
             foreign = (target / "foreign/index.html").read_text(encoding="utf-8")
             self.assertIn("YouTube_ip.txt", foreign)
             details = re.findall(r'<details class="route-details">(.*?)</details>', foreign)
-            self.assertEqual(len(details), manifest["counts"]["foreign"])
+            self.assertEqual(len(details), manifest["visible_counts"]["foreign"])
             self.assertTrue(all("<a " not in detail for detail in details))
             telegram = next(entry for entry in manifest["services"] if entry["id"] == "telegram")
             self.assertIn(f'{telegram["records"]["ipv4"]} IPv4 · {telegram["records"]["ipv6"]} IPv6', foreign)
             russian = (target / "russian/index.html").read_text(encoding="utf-8")
             self.assertIn("Госуслуги", russian)
             self.assertIn("Яндекс.Каптча — Yandex@smartcaptcha", russian)
+            self.assertIn("Яндекс — yandex.ru", russian)
+            self.assertIn("Детский мир — detmir.ru", russian)
+            adobe = next(entry for entry in manifest["services"] if entry["id"] == "bundle-adobe-combined")
+            self.assertEqual(adobe["anchor"], "adobe")
+            self.assertIn("service-adobe", adobe["members"])
+            self.assertEqual(len(adobe["bat_parts"]), 1)
+            self.assertTrue(all(len((target / part["path"]).read_bytes().splitlines()) <= catalog.BAT_LIMIT
+                                for part in [adobe["files"]["bat"], *adobe["bat_parts"]]))
+            self.assertNotIn('class="route" id="adobe-activation"', foreign)
+            self.assertIn('class="route-alias" id="adobe-activation"', foreign)
 
     def test_domain_only_and_oversized_ip_export(self):
         self.assertEqual(catalog.file_bytes([], ["example.org"]), {"domains": b"example.org\n"})
+        self.assertEqual(catalog.file_bytes(["2001:b28:f23d::/128"], ["example.org"]).keys(), {"domains", "ip"})
         prefixes = [f"23.36.{index // 256}.{index % 256}/32" for index in range(catalog.BAT_LIMIT + 1)]
         self.assertEqual(catalog.file_bytes(prefixes, []).keys(), {"ip"})
 
@@ -73,6 +84,10 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(catalog.record_counts(files), {"bat": 1, "domains": 1, "ipv4": 1, "ipv6": 1})
         for before, after in (("telegram", "Telegram"), ("яндекс", "Яндекс"), ("GitHub", "GitHub"), ("4pda", "4Pda")):
             self.assertEqual(catalog.display_name(before), after)
+
+    def test_domain_labels_keep_the_original_identifier_after_the_title(self):
+        self.assertEqual(catalog.service_title({"slug": "detmir", "name": "detmir.ru"}), "Детский мир — detmir.ru")
+        self.assertEqual(catalog.service_title({"slug": "some-site", "name": "some-site.net"}), "Some site — some-site.net")
 
     def test_domain_compaction_does_not_invent_suffixes(self):
         sources = {"test": b"include:other\ninclude:category-wide\nwww.example.org\nregexp:.*\n",

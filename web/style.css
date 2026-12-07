@@ -48,9 +48,12 @@
   .route h2 { font-size: 18px; letter-spacing: -.02em; margin: 0 }
   .route p { color: var(--muted); margin-top: 3px; font-size: 14px }
   .route-details { font-size: 13px; color: var(--muted); margin-top: 5px }
+  .route-alias { display: block; height: 0 }
+  .moved-target:not(:target) { display: none }
   summary { cursor: pointer }
   .route:target { outline: 1px solid var(--green); outline-offset: -1px }
   .actions { display: grid; grid-template-columns: auto auto auto; gap: 6px }
+  .actions.split { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .file { min-height: 38px; min-width: 0; padding: 8px 11px; white-space: nowrap; border: 1px solid #354546; background: transparent; border-radius: 7px; font-size: 13px; font-weight: 620 }
   .file.primary { background: #1b392a; border-color: #39684f; color: #a8f3c9; min-width: 58px }
   .control:hover, .file:hover { border-color: var(--green) }

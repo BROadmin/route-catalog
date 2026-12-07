@@ -1,0 +1,13 @@
+[
+  {"slug":"adobe-combined","name":"Adobe","description":"Creative Cloud, активация, вход, администрирование, развёртывание и обновления.","members":["service-adobe","feed-adobe-cloud","feed-adobe-activation","feed-adobe-admin","feed-adobe-authentication","feed-adobe-deploy","feed-adobe-updater"]},
+  {"slug":"t2-combined","name":"T2 — t2.ru","description":"Основной и дополнительный списки мобильного оператора T2.","members":["feed-t2","feed-t2-ru"]},
+  {"slug":"auto-ru-combined","name":"Авто.ру — auto.ru","description":"Домены и сети Авто.ру из трёх списков.","members":["feed-auto","feed-yandex-auto","feed-autoru"]},
+  {"slug":"gemini-combined","name":"Gemini и Google AI Studio","description":"Домены и сети Gemini, Google AI Studio и связанных API.","members":["service-gemini","feed-google-gemini","feed-google-google-gemini","feed-aistudio","feed-google-aistudio"]},
+  {"slug":"notebooklm-combined","name":"NotebookLM — notebooklm.google","description":"Объединённые домены и сети NotebookLM.","members":["feed-notebooklm","feed-google-notebooklm"]},
+  {"slug":"android-combined","name":"Android — android.com","description":"Домены и сети Android из двух списков.","members":["feed-android","feed-google-android"]},
+  {"slug":"firebase-combined","name":"Firebase — firebase.google.com","description":"Домены и сети Firebase, включая Firebase Cloud Messaging.","members":["feed-firebase","feed-google-firebase","feed-google-googlefcm"]},
+  {"slug":"twitch-combined","name":"Twitch — twitch.tv","description":"Основной сайт, прямые трансляции, доставка видео и расширения Twitch.","members":["service-twitch","feed-twitch-amazonaws","feed-twitch-cloudfront","feed-twitch-ext-twitch","feed-twitch-live-video","feed-twitch-ttvnw"]},
+  {"slug":"github-combined","name":"GitHub — github.com","description":"Домены GitHub и опубликованные сети Web, API и Git.","members":["service-github","feed-github-core-official"]},
+  {"slug":"cloudfront-combined","name":"Amazon CloudFront — cloudfront.net","description":"Домены и сети CDN Amazon CloudFront.","members":["feed-amazon-cloudfront","feed-aws-cloudfront-official"]},
+  {"slug":"fastly-combined","name":"Fastly — сеть CDN","description":"Домены и сети CDN Fastly из опубликованных списков.","members":["feed-fastly","feed-fastly-edge-official"]}
+]

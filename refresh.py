@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
+from datetime import date, datetime, timezone
 import json
 import re
 from pathlib import Path
@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import catalog
+import dns_routes
 import official_feeds
 
 
@@ -168,6 +169,7 @@ def main():
     with ThreadPoolExecutor(max_workers=6) as pool:
         report["inventory"] = list(pool.map(inspect_inventory, sorted(inventory_targets(result["services"]).items())))
     report["official_sources"] = official_feeds.collect(today, {card["id"]: card for card in result["services"]})
+    report["dns_snapshots"] = dns_routes.scheduled(result, datetime.now(timezone.utc))
     args.output.write_bytes(catalog.json_bytes(result))
     args.report.write_bytes(catalog.json_bytes(report))
     print(report["counts"])

@@ -18,6 +18,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 SERVICE_NAMES = json.loads((ROOT / "data" / "service_names.json").read_text(encoding="utf-8"))
+SERVICE_GROUPS = json.loads((ROOT / "data" / "service_groups.json").read_text(encoding="utf-8"))
 REGIONS = {"foreign": "Иностранные", "russian": "Российские"}
 REQUIRED_INITIAL = {
     "foreign": frozenset("""
@@ -39,6 +40,7 @@ REQUIRED_INITIAL = {
 FORMATS = {"bat": ("BAT", ".bat"), "domains": ("Домены TXT", "_domen.txt"), "ip": ("IP-сети TXT", "_ip.txt")}
 PROVIDERS = {"rockblack": "RockBlack", "impdomain": "impDomain", "iplist": "iplist", "v2fly": "V2Fly",
              "cloudflare": "Cloudflare", "fastly": "Fastly", "aws": "AWS", "microsoft365": "Microsoft 365",
+             "google-dns": "Google Public DNS", "cloudflare-dns": "Cloudflare DNS",
              "robocyyp": "IP Routes RU", "hxehex": "Mobile Internet Whitelist", "github": "GitHub",
              "telegram": "Telegram", "zoom": "Zoom"}
 LICENSES = ("rockblack-license.txt", "iplist-license.txt", "v2fly-license.txt", "robocyyp-license.txt", "hxehex-license.txt")
@@ -114,11 +116,15 @@ def canonical_domain(value):
     return domain
 
 
+def bat_lines(networks):
+    return [f"route add {net.network_address} mask {net.netmask} 0.0.0.0\r\n"
+            for net in networks if net.version == 4]
+
+
 def file_bytes(prefixes, domains):
     networks = canonical_networks(prefixes)
     hostnames = sorted({canonical_domain(domain) for domain in domains})
-    bat = [f"route add {net.network_address} mask {net.netmask} 0.0.0.0\r\n"
-           for net in networks if net.version == 4]
+    bat = bat_lines(networks)
     files = {}
     if 0 < len(bat) <= BAT_LIMIT:
         files["bat"] = "".join(bat).encode("ascii")
@@ -164,6 +170,14 @@ def validate(raw):
             raise ValueError(f"Карточка без обязательного описания: {card_id}")
         if not isinstance(service["aliases"], list) or not all(isinstance(value, str) for value in service["aliases"]):
             raise ValueError(f"Некорректные поисковые имена: {card_id}")
+        if "dns_hosts" in service:
+            hosts = service["dns_hosts"]
+            allowed = {name for domain in service["domains"] for name in (domain, "www." + domain)}
+            if (not isinstance(hosts, list) or not 1 <= len(hosts) <= 4
+                    or not all(isinstance(host, str) for host in hosts) or not set(hosts) <= allowed
+                    or not service["prefixes"] or any(net.prefixlen != net.max_prefixlen
+                                                       for net in canonical_networks(service["prefixes"]))):
+                raise ValueError(f"Некорректный DNS-снимок: {card_id}")
         providers = set()
         for source in service["sources"]:
             address = urlsplit(source["url"])
@@ -176,6 +190,8 @@ def validate(raw):
         if not providers or (card_id in REQUIRED_INITIAL[region] and
                              (len(providers) < 2 or files.keys() != FORMATS.keys())):
             raise ValueError(f"Неполный комплект исходной карточки: {card_id}")
+        if "dns_hosts" in service and not {"google-dns", "cloudflare-dns"} <= providers:
+            raise ValueError(f"У DNS-снимка нет двух резолверов: {card_id}")
     return raw
 
 
@@ -194,31 +210,113 @@ def display_name(name):
     return name
 
 
+def service_title(service):
+    slug = service["slug"]
+    if slug in SERVICE_NAMES:
+        return SERVICE_NAMES[slug]
+    name = service["name"]
+    if DOMAIN.fullmatch(name.lower()):
+        label = name.lower().removeprefix("www.").split(".", 1)[0].replace("-", " ")
+        if not label.isdigit():
+            return f"{display_name(label)} — {name.lower()}"
+    if name == slug and "-" in name:
+        return display_name(name.replace("-", " "))
+    return display_name(name)
+
+
+def compact_bundle(members):
+    hosts = {canonical_domain(domain) for row in members for domain in row["domains"]}
+    domains = sorted(host for host in hosts if not any(
+        host.split(".", index)[-1] in hosts for index in range(1, host.count("."))))
+    buckets = {}
+    for row in members:
+        for net in canonical_networks(row["prefixes"]):
+            buckets.setdefault(net.supernet(new_prefix=16 if net.version == 4 else 32), set()).add(net)
+    prefixes = [str(net) for bucket in buckets.values() for net in ipaddress.collapse_addresses(bucket)]
+    return prefixes, domains
+
+
+def combined_cards(data):
+    cards = {card["id"]: card for card in data["services"]}
+    occupied = {(card["region"], card["slug"]) for card in cards.values()}
+    claimed = set()
+    for group in SERVICE_GROUPS:
+        member_ids = group["members"]
+        if (len(member_ids) < 2 or len(set(member_ids)) != len(member_ids)
+                or not set(member_ids) <= cards.keys() or claimed.intersection(member_ids)):
+            raise ValueError(f'Некорректный состав общей карточки: {group["slug"]}')
+        members = [cards[card_id] for card_id in member_ids]
+        first = members[0]
+        slug = group["slug"]
+        if not SLUG.fullmatch(slug) or (first["region"], slug) in occupied or f"bundle-{slug}" in cards:
+            raise ValueError(f"Повторяющийся адрес общей карточки: {slug}")
+        claimed.update(member_ids)
+        occupied.add((first["region"], slug))
+        prefixes, domains = compact_bundle(members)
+        sources = {(source["provider"], source["url"], source["sha256"]): source
+                   for member in members for source in member["sources"]}
+        yield {"id": f"bundle-{slug}", "slug": slug, "stem": slug, "name": group["name"],
+               "description": group["description"], "category": first["category"], "region": first["region"],
+               "aliases": sorted({value for member in members for value in (
+                   member["name"], service_title(member), *member["aliases"])}),
+               "updated": max(member["updated"] for member in members), "sources": list(sources.values()),
+               "prefixes": prefixes, "domains": domains,
+               "dns_hosts": sorted({host for member in members for host in member.get("dns_hosts", [])}),
+               "members": member_ids, "anchor": first["slug"],
+               "anchors": [member["slug"] for member in members[1:] if member["region"] == first["region"]]}
+
+
+def bundle_bat_parts(prefixes):
+    lines = bat_lines(canonical_networks(prefixes))
+    if len(lines) <= BAT_LIMIT:
+        return []
+    return ["".join(lines[start:start + BAT_LIMIT]).encode("ascii") for start in range(0, len(lines), BAT_LIMIT)]
+
+
+def write_export(destination, path, body, label):
+    saved = destination / path
+    saved.parent.mkdir(parents=True, exist_ok=True)
+    saved.write_bytes(body)
+    return {"path": path, "bytes": len(body), "sha256": sha256(body), "label": label}
+
+
 def make_manifest(data, destination):
     entries = []
-    for service in data["services"]:
+    for service in (*data["services"], *combined_cards(data)):
         contents = file_bytes(service["prefixes"], service["domains"])
         records = record_counts(contents)
         families = [family for family in (4, 6) if records[f"ipv{family}"]]
+        split = bundle_bat_parts(service["prefixes"]) if "members" in service and "bat" not in contents else []
+        if split:
+            contents["bat"] = split[0]
+            records["bat"] = sum(part.count(b"\n") for part in split)
         files = {}
         for key, (label, suffix) in FORMATS.items():
             if key not in contents:
                 continue
             path = relative_path(service, suffix)
-            saved = destination / path
-            saved.parent.mkdir(parents=True, exist_ok=True)
-            saved.write_bytes(contents[key])
-            files[key] = {"path": path, "bytes": len(contents[key]), "sha256": sha256(contents[key]),
-                          "label": label}
+            files[key] = write_export(destination, path, contents[key], f"BAT 1/{len(split)}" if key == "bat" and split else label)
+        extras = [write_export(destination, relative_path(service, f"_part{index}.bat"), body, f"BAT {index}/{len(split)}")
+                  for index, body in enumerate(split[1:], 2)]
         entries.append({
             **{key: service[key] for key in ("id", "slug", "region", "description", "category",
                                              "aliases", "updated", "sources")},
-            "name": SERVICE_NAMES.get(service["slug"], display_name(service["name"])),
+            "name": service_title(service),
             "hosts": sorted({canonical_domain(domain) for domain in service["domains"]}),
             "families": families, "bat_families": [4] if "bat" in files else [], "files": files, "records": records,
+            **({key: service[key] for key in ("members", "anchor", "anchors") if key in service}),
+            **({"dns_hosts": service["dns_hosts"]} if service.get("dns_hosts") else {}),
+            **({"bat_parts": extras} if extras else {}),
         })
     counts = dict(Counter(entry["region"] for entry in entries))
-    return {"schema": 1, "version": sha256(json_bytes(entries))[:16], "counts": counts, "services": entries}
+    visible = dict(Counter(entry["region"] for entry in visible_cards(entries)))
+    return {"schema": 1, "version": sha256(json_bytes(entries))[:16], "counts": counts, "visible_counts": visible,
+            "services": entries}
+
+
+def visible_cards(entries):
+    included = {member for entry in entries for member in entry.get("members", [])}
+    return [entry for entry in entries if entry["id"] not in included]
 
 
 def display_bytes(size):
@@ -230,7 +328,7 @@ def row(entry, base):
     files = entry["files"]
     name = h(entry["name"])
     attributes = {
-        "id": entry["slug"],
+        "id": entry.get("anchor", entry["slug"]),
         "data-name": entry["name"],
         "data-search": " ".join([entry["name"], *entry["aliases"], *entry["hosts"]]),
         "data-category": entry["category"],
@@ -242,43 +340,61 @@ def row(entry, base):
         "data-providers": " ".join(sorted({source["provider"] for source in entry["sources"]})),
     }
     attrs = " ".join(f'{key}="{h(value, quote=True)}"' for key, value in attributes.items())
+    downloads = list(files.items()) + [("bat", item) for item in entry.get("bat_parts", [])]
     links = "".join(
         f'<a class="file{" primary" if kind == "bat" else ""}" href="{h(base + item["path"])}" '
         f'download aria-label="Скачать {h(item["label"])} для {name}">{h(item["label"])}</a>'
-        for kind, item in files.items()
+        for kind, item in downloads
     )
     records = entry["records"]
     counts = {"bat": f'{records["bat"]} IPv4', "domains": f'записей {records["domains"]}',
               "ip": f'{records["ipv4"]} IPv4 · {records["ipv6"]} IPv6'}
-    stats = "".join(f'<p>{h(item["label"])} · {counts[kind]} · {display_bytes(item["bytes"])}</p>'
-                    for kind, item in files.items())
+    stats = []
+    bat_left = records["bat"]
+    for kind, item in downloads:
+        count = counts[kind]
+        if kind == "bat" and entry.get("bat_parts"):
+            part_count = min(BAT_LIMIT, bat_left)
+            bat_left -= part_count
+            count = f"{part_count} IPv4"
+        stats.append(f'<p>{h(item["label"])} · {count} · {display_bytes(item["bytes"])}</p>')
     if 4 in entry["families"] and "bat" not in files:
-        stats += f'<p>Список превышает {BAT_LIMIT} строк для импорта BAT.</p>'
+        stats.append(f'<p>Список превышает {BAT_LIMIT} строк для импорта BAT.</p>')
+    if entry.get("dns_hosts"):
+        stats.append('<p>Включены адреса из DNS-снимков. Они могут меняться и использоваться несколькими сайтами.</p>')
+    anchors = "".join(f'<span class="route-alias" id="{h(alias, quote=True)}" aria-hidden="true"></span>'
+                      for alias in entry.get("anchors", []))
+    split = " split" if entry.get("bat_parts") else ""
     return (
-        f'<li class="route" {attrs}><div class="summary"><h2><a href="#{entry["slug"]}">{name}</a></h2>'
+        f'<li class="route" {attrs}><div class="summary">{anchors}<h2><a href="#{attributes["id"]}">{name}</a></h2>'
         f'<p>{h(entry["description"])}</p><details class="route-details"><summary>О файлах</summary>'
-        f'{stats}'
+        f'{"".join(stats)}'
         f'<p>Изменено <time datetime="{entry["updated"]}">{entry["updated"]}</time></p>'
-        f'</details></div><div class="actions">{links}</div></li>'
+        f'</details></div><div class="actions{split}">{links}</div></li>'
     )
 
 
 def render_page(template, manifest, region, base, repo):
     h = html.escape
-    entries = [item for item in manifest["services"] if item["region"] == region]
+    entries = [item for item in visible_cards(manifest["services"]) if item["region"] == region]
     entries.sort(key=lambda item: (item["name"].casefold(), item["slug"]))
     tabs = []
     for key, label in REGIONS.items():
         current = ' aria-current="page"' if key == region else ""
         tabs.append(f'<a class="tab" data-region="{key}" href="{base}{key}/"{current}>'
-                    f'{label} <span>{manifest["counts"][key]}</span></a>')
+                    f'{label} <span>{manifest.get("visible_counts", manifest["counts"])[key]}</span></a>')
     categories = "".join(f"<option>{h(name)}</option>" for name in sorted(
         {item["category"] for item in manifest["services"]}))
     providers = "".join(f'<option value="{h(kind, quote=True)}">{h(PROVIDERS.get(kind, kind))}</option>' for kind in sorted(
         {source["provider"] for item in entries for source in item["sources"]}))
     github = f'<a class="text-button" href="https://github.com/{repo}/tree/catalog-data">GitHub ↗</a>' if repo else ""
+    by_id = {entry["id"]: entry for entry in manifest["services"]}
+    moved = "".join(f'<p class="moved-target" id="{h(member["slug"], quote=True)}"><a '
+                    f'href="{base}{group["region"]}/#{group["anchor"]}">{h(group["name"])}</a></p>'
+                    for group in manifest["services"] if group["region"] != region
+                    for card_id in group.get("members", []) if (member := by_id[card_id])["region"] == region)
     return template.substitute(base=base, region=region, tabs="".join(tabs), categories=categories, providers=providers, github=github,
-                               count=len(entries), rows="\n".join(row(item, base) for item in entries))
+                               count=len(entries), moved=moved, rows="\n".join(row(item, base) for item in entries))
 
 
 def verify(output):
@@ -291,6 +407,19 @@ def verify(output):
         for region, required in REQUIRED_INITIAL.items()
     ):
         raise ValueError("Состав карточек в выпуске неполный")
+    visible = dict(Counter(entry["region"] for entry in visible_cards(manifest["services"])))
+    if manifest.get("visible_counts", visible) != visible:
+        raise ValueError("Неверное количество видимых карточек")
+    individual = {entry["id"]: entry for entry in manifest["services"] if not entry.get("members")}
+    claimed = set()
+    for entry in manifest["services"]:
+        if not (members := entry.get("members")):
+            continue
+        if (len(members) < 2 or len(set(members)) != len(members) or not set(members) <= individual.keys()
+                or claimed.intersection(members) or entry["anchor"] != individual[members[0]]["slug"]
+                or entry["region"] != individual[members[0]]["region"]):
+            raise ValueError("Неверные участники общей карточки")
+        claimed.update(members)
     expected = {"manifest.json", "index.html", "style.css", "app.js", *LICENSES, ".nojekyll",
                 "foreign/index.html", "russian/index.html"}
     for entry in manifest["services"]:
@@ -309,11 +438,29 @@ def verify(output):
                 raise ValueError(f"Контрольная сумма не совпала: {path}")
             loaded[key] = content
             expected.add(path)
-        rebuilt = file_bytes(loaded.get("ip", b"").decode("ascii").splitlines(),
-                             loaded.get("domains", b"").decode("ascii").splitlines())
+        prefixes = loaded.get("ip", b"").decode("ascii").splitlines()
+        rebuilt = file_bytes(prefixes, loaded.get("domains", b"").decode("ascii").splitlines())
+        counts = record_counts(loaded)
+        extras = entry.get("bat_parts", [])
+        if entry.get("members") and counts["ipv4"] > BAT_LIMIT and not extras:
+            raise ValueError("Не хватает частей BAT общего списка")
+        if extras:
+            split = bundle_bat_parts(prefixes)
+            if not entry.get("members") or not split or len(extras) + 1 != len(split):
+                raise ValueError("Некорректные части BAT")
+            rebuilt["bat"] = split[0]
+            for index, (descriptor, expected_body) in enumerate(zip(extras, split[1:]), 2):
+                path = f'{entry["region"]}/{entry["slug"]}/{entry["slug"]}_part{index}.bat'
+                if descriptor["path"] != path:
+                    raise ValueError(f"Некорректное имя части BAT: {path}")
+                body = (output / path).read_bytes()
+                if body != expected_body or sha256(body) != descriptor["sha256"] or len(body) != descriptor["bytes"]:
+                    raise ValueError(f"Часть BAT отличается: {path}")
+                counts["bat"] += body.count(b"\n")
+                expected.add(path)
         if rebuilt != loaded:
             raise ValueError(f'Выгрузки карточки отличаются: {entry["id"]}')
-        if "records" in entry and entry["records"] != record_counts(loaded):
+        if "records" in entry and entry["records"] != counts:
             raise ValueError(f'Счётчики карточки отличаются: {entry["id"]}')
     actual = {file.relative_to(output).as_posix() for file in output.rglob("*")
               if file.is_file() and file != output / ".git"}
