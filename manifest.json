@@ -1,6 +1,6 @@
 {
   "counts": {
-    "foreign": 1660,
+    "foreign": 1668,
     "russian": 166
   },
   "schema": 1,
@@ -5472,7 +5472,7 @@
         "cloud.mail.ru"
       ],
       "id": "feed-mailru-cloud",
-      "name": "Mailru@cloud.mail.ru",
+      "name": "Облако Mail — Mailru@cloud.mail.ru",
       "records": {
         "bat": 1,
         "domains": 1,
@@ -5524,7 +5524,7 @@
         "news.mail.ru"
       ],
       "id": "feed-mailru-news",
-      "name": "Mailru@news.mail.ru",
+      "name": "Новости Mail — Mailru@news.mail.ru",
       "records": {
         "bat": 1,
         "domains": 1,
@@ -5602,7 +5602,7 @@
         "vfokuse.mail.ru"
       ],
       "id": "feed-mailru-other",
-      "name": "Mailru@other",
+      "name": "Mail — другие службы — Mailru@other",
       "records": {
         "bat": 9,
         "domains": 26,
@@ -5654,7 +5654,7 @@
         "otvet.mail.ru"
       ],
       "id": "feed-mailru-otvet",
-      "name": "Mailru@otvet.mail.ru",
+      "name": "Ответы Mail — Mailru@otvet.mail.ru",
       "records": {
         "bat": 2,
         "domains": 1,
@@ -7485,7 +7485,7 @@
         "vkplay.ru"
       ],
       "id": "feed-vkplay",
-      "name": "VK Play",
+      "name": "VK Play — VK@vkplay.ru",
       "records": {
         "bat": 16,
         "domains": 1,
@@ -7553,7 +7553,7 @@
         "vkvideo.ru"
       ],
       "id": "feed-vkvideo",
-      "name": "VK Видео",
+      "name": "VK Видео — VK@vkvideo.ru",
       "records": {
         "bat": 4,
         "domains": 5,
@@ -8071,7 +8071,7 @@
         "yastatic.net"
       ],
       "id": "feed-yandex-alice",
-      "name": "Yandex@alice",
+      "name": "Яндекс.Алиса — Yandex@alice",
       "records": {
         "bat": 13,
         "domains": 6,
@@ -8133,7 +8133,7 @@
         "static-mon.yandex.net"
       ],
       "id": "feed-yandex-auto",
-      "name": "Yandex@auto.ru",
+      "name": "Авто.ру — Yandex@auto.ru",
       "records": {
         "bat": 9,
         "domains": 10,
@@ -8208,7 +8208,7 @@
         "yastatic.net"
       ],
       "id": "feed-yandex-business",
-      "name": "Yandex@business",
+      "name": "Яндекс.Бизнес — Yandex@business",
       "records": {
         "bat": 9,
         "domains": 23,
@@ -8292,7 +8292,7 @@
         "yastatic.net"
       ],
       "id": "feed-yandex-cdn",
-      "name": "Yandex@cdn",
+      "name": "Яндекс — сеть доставки контента — Yandex@cdn",
       "records": {
         "bat": 36,
         "domains": 32,
@@ -8383,7 +8383,7 @@
         "yq2.yandex.cloud"
       ],
       "id": "feed-yandex-cloud",
-      "name": "Yandex@cloud",
+      "name": "Yandex Cloud — Yandex@cloud",
       "records": {
         "bat": 42,
         "domains": 39,
@@ -8448,7 +8448,7 @@
         "yastatic.net"
       ],
       "id": "feed-yandex-disk",
-      "name": "Yandex@disk",
+      "name": "Яндекс.Диск — Yandex@disk",
       "records": {
         "bat": 9,
         "domains": 14,
@@ -8514,7 +8514,7 @@
         "yastatic.net"
       ],
       "id": "feed-yandex-mail",
-      "name": "Yandex@mail",
+      "name": "Яндекс.Почта — Yandex@mail",
       "records": {
         "bat": 14,
         "domains": 15,
@@ -8593,7 +8593,7 @@
         "yastatic.net"
       ],
       "id": "feed-yandex-maps",
-      "name": "Yandex@maps",
+      "name": "Яндекс.Карты — Yandex@maps",
       "records": {
         "bat": 16,
         "domains": 28,
@@ -8667,7 +8667,7 @@
         "yastatic.net"
       ],
       "id": "feed-yandex-market",
-      "name": "Yandex@market",
+      "name": "Яндекс.Маркет — Yandex@market",
       "records": {
         "bat": 20,
         "domains": 23,
@@ -8726,7 +8726,7 @@
         "yastatic.net"
       ],
       "id": "feed-yandex-media",
-      "name": "Yandex@media",
+      "name": "Яндекс — медиасервисы — Yandex@media",
       "records": {
         "bat": 15,
         "domains": 7,
@@ -8784,7 +8784,7 @@
         "news.yandex.ru"
       ],
       "id": "feed-yandex-other",
-      "name": "Yandex@other",
+      "name": "Яндекс — другие службы — Yandex@other",
       "records": {
         "bat": 3,
         "domains": 6,
@@ -8838,7 +8838,7 @@
         "yandex.cloud"
       ],
       "id": "feed-yandex-smartcaptcha",
-      "name": "Yandex@smartcaptcha",
+      "name": "Яндекс.Каптча — Yandex@smartcaptcha",
       "records": {
         "bat": 4,
         "domains": 2,
@@ -8908,7 +8908,7 @@
         "yastatic.net"
       ],
       "id": "feed-yandex-tools",
-      "name": "Yandex@tools",
+      "name": "Яндекс — инструменты — Yandex@tools",
       "records": {
         "bat": 7,
         "domains": 18,
@@ -8984,7 +8984,7 @@
         "yaca.yandex.ru"
       ],
       "id": "feed-yandex-web",
-      "name": "Yandex@web",
+      "name": "Яндекс — веб-сервисы — Yandex@web",
       "records": {
         "bat": 5,
         "domains": 24,
@@ -15485,7 +15485,7 @@
         "vps-d9971686.vps.ovh.net"
       ],
       "id": "feed-jetbrains-cdn",
-      "name": "Jetbrains@cdn",
+      "name": "JetBrains — сеть доставки контента — JetBrains@cdn",
       "records": {
         "bat": 12,
         "domains": 24,
@@ -15552,7 +15552,7 @@
         "www.jetbrains.com"
       ],
       "id": "feed-jetbrains-grazie",
-      "name": "Jetbrains@grazie.ai",
+      "name": "JetBrains Grazie — JetBrains@grazie.ai",
       "records": {
         "bat": 53,
         "domains": 6,
@@ -24265,7 +24265,7 @@
         "wwis-dubc1-vip99.adobe.com"
       ],
       "id": "feed-adobe-activation",
-      "name": "Adobe@activation",
+      "name": "Adobe — активация — Adobe@activation",
       "records": {
         "bat": 66,
         "domains": 131,
@@ -24586,7 +24586,7 @@
         "umsdk-stg1.services.adobe.com"
       ],
       "id": "feed-adobe-admin",
-      "name": "Adobe@admin",
+      "name": "Adobe Admin Console — Adobe@admin",
       "records": {
         "bat": 68,
         "domains": 259,
@@ -24671,7 +24671,7 @@
         "www-prod.adobesunbreak.com"
       ],
       "id": "feed-adobe-authentication",
-      "name": "Adobe@authentication",
+      "name": "Adobe — вход в аккаунт — Adobe@authentication",
       "records": {
         "bat": 594,
         "domains": 23,
@@ -24739,7 +24739,7 @@
         "use.typekit.net"
       ],
       "id": "feed-adobe-behance",
-      "name": "Adobe@behance",
+      "name": "Behance — Adobe@behance",
       "records": {
         "bat": 224,
         "domains": 6,
@@ -24996,7 +24996,7 @@
         "xd-cdn.adobecces.com"
       ],
       "id": "feed-adobe-cloud",
-      "name": "Adobe@cloud",
+      "name": "Adobe Creative Cloud — Adobe@cloud",
       "records": {
         "bat": 407,
         "domains": 195,
@@ -25079,7 +25079,7 @@
         "swupmf.adobe.com"
       ],
       "id": "feed-adobe-deploy",
-      "name": "Adobe@deploy",
+      "name": "Adobe — развёртывание приложений — Adobe@deploy",
       "records": {
         "bat": 374,
         "domains": 21,
@@ -25151,7 +25151,7 @@
         "use.typekit.net"
       ],
       "id": "feed-adobe-podcast",
-      "name": "Adobe@podcast",
+      "name": "Adobe Podcast — Adobe@podcast",
       "records": {
         "bat": 117,
         "domains": 10,
@@ -25216,7 +25216,7 @@
         "armmf.adobe.com"
       ],
       "id": "feed-adobe-updater",
-      "name": "Adobe@updater",
+      "name": "Adobe — обновления — Adobe@updater",
       "records": {
         "bat": 168,
         "domains": 3,
@@ -25676,7 +25676,7 @@
         "cloudfront.net"
       ],
       "id": "feed-amazon-cloudfront",
-      "name": "Amazon@cloudfront.net",
+      "name": "Amazon CloudFront — Amazon@cloudfront.net",
       "records": {
         "bat": 12,
         "domains": 1,
@@ -25985,7 +25985,7 @@
         "video-edge-47127a.sjc05.hls.live-video.net"
       ],
       "id": "feed-amazon-hls",
-      "name": "Amazon@hls.live-video.net",
+      "name": "Amazon — HLS-видео — Amazon@hls.live-video.net",
       "records": {
         "bat": 333,
         "domains": 247,
@@ -26169,7 +26169,7 @@
         "web-broadcast.live-video.net"
       ],
       "id": "feed-amazon-live-video",
-      "name": "Amazon@live-video.net",
+      "name": "Amazon — прямые трансляции — Amazon@live-video.net",
       "records": {
         "bat": 257,
         "domains": 123,
@@ -26277,7 +26277,7 @@
         "usw24.playlist.live-video.net"
       ],
       "id": "feed-amazon-playlist",
-      "name": "Amazon@playlist.live-video.net",
+      "name": "Amazon — плейлисты трансляций — Amazon@playlist.live-video.net",
       "records": {
         "bat": 271,
         "domains": 47,
@@ -26339,7 +26339,7 @@
         "signin.aws"
       ],
       "id": "feed-amazon-signin",
-      "name": "Amazon@signin.aws",
+      "name": "AWS — вход в аккаунт — Amazon@signin.aws",
       "records": {
         "bat": 291,
         "domains": 1,
@@ -28102,7 +28102,7 @@
         "itms8-appstoreconnect.apple.com"
       ],
       "id": "feed-apple-appstore",
-      "name": "Apple@appstore.com",
+      "name": "App Store — Apple@appstore.com",
       "records": {
         "bat": 126,
         "domains": 17,
@@ -28616,7 +28616,7 @@
         "wellness-mdm.apple.com"
       ],
       "id": "feed-apple-device",
-      "name": "Apple@device",
+      "name": "Apple — службы устройств — Apple@device",
       "records": {
         "bat": 127,
         "domains": 452,
@@ -28760,7 +28760,7 @@
         "wwwicloud.com"
       ],
       "id": "feed-apple-icloud",
-      "name": "Apple@icloud.com",
+      "name": "Хранилище iCloud — Apple@icloud.com",
       "records": {
         "bat": 150,
         "domains": 82,
@@ -29069,7 +29069,7 @@
         "wwwitunes.com"
       ],
       "id": "feed-apple-itunes",
-      "name": "Apple@itunes.com",
+      "name": "Медиатека iTunes — Apple@itunes.com",
       "records": {
         "bat": 208,
         "domains": 247,
@@ -29311,7 +29311,7 @@
         "weather-analytics-events.apple.com"
       ],
       "id": "feed-apple-metrics",
-      "name": "Apple@metrics",
+      "name": "Apple — телеметрия — Apple@metrics",
       "records": {
         "bat": 121,
         "domains": 180,
@@ -29438,7 +29438,7 @@
         "wpewebkit.org"
       ],
       "id": "feed-apple-opensource",
-      "name": "Apple@opensource",
+      "name": "Apple Open Source — Apple@opensource",
       "records": {
         "bat": 5,
         "domains": 65,
@@ -31131,7 +31131,7 @@
         "zpple.com"
       ],
       "id": "feed-apple-other",
-      "name": "Apple@other",
+      "name": "Apple — другие службы — Apple@other",
       "records": {
         "bat": 481,
         "domains": 1631,
@@ -31197,7 +31197,7 @@
         "shazam.com"
       ],
       "id": "feed-apple-shazam",
-      "name": "Apple@shazam.com",
+      "name": "Shazam — Apple@shazam.com",
       "records": {
         "bat": 136,
         "domains": 4,
@@ -31869,7 +31869,7 @@
         "zaisd1-dns-004.aaplimg.com"
       ],
       "id": "feed-apple-tech",
-      "name": "Apple@tech",
+      "name": "Apple — технические службы — Apple@tech",
       "records": {
         "bat": 287,
         "domains": 610,
@@ -33180,7 +33180,7 @@
         "winter15.gosredirector.ea.com"
       ],
       "id": "feed-ea-com-battlefield1",
-      "name": "Ea.com@battlefield1",
+      "name": "Battlefield 1 — EA.com@battlefield1",
       "records": {
         "bat": 18,
         "domains": 14,
@@ -33242,7 +33242,7 @@
         "spring18.gosredirector.ea.com"
       ],
       "id": "feed-ea-com-battlefield2042",
-      "name": "Ea.com@battlefield2042",
+      "name": "Battlefield 2042 — EA.com@battlefield2042",
       "records": {
         "bat": 7,
         "domains": 6,
@@ -33311,7 +33311,7 @@
         "pub-bf-prod.ops.dice.se"
       ],
       "id": "feed-ea-com-cdn",
-      "name": "Ea.com@cdn",
+      "name": "EA — сеть доставки контента — EA.com@cdn",
       "records": {
         "bat": 188,
         "domains": 12,
@@ -34932,7 +34932,7 @@
         "webchannel-alkalimakersuite-pa.clients6.google.com"
       ],
       "id": "feed-google-aistudio",
-      "name": "Google@aistudio",
+      "name": "Google AI Studio — Google@aistudio",
       "records": {
         "bat": 41,
         "domains": 3,
@@ -35045,7 +35045,7 @@
         "voledevice-pa.googlapis.com"
       ],
       "id": "feed-google-android",
-      "name": "Google@android",
+      "name": "Android — Google@android",
       "records": {
         "bat": 185,
         "domains": 51,
@@ -35182,7 +35182,7 @@
         "blogspot.vn"
       ],
       "id": "feed-google-blogspot",
-      "name": "Google@blogspot",
+      "name": "Blogger — Google@blogspot",
       "records": {
         "bat": 54,
         "domains": 75,
@@ -35261,7 +35261,7 @@
         "firebaseremoteconfig.googleapis.com"
       ],
       "id": "feed-google-firebase",
-      "name": "Google@firebase",
+      "name": "Firebase — Google@firebase",
       "records": {
         "bat": 74,
         "domains": 17,
@@ -35763,7 +35763,7 @@
         "zukunftswerkstatt.de"
       ],
       "id": "feed-google-flutter",
-      "name": "Google@flutter.dev",
+      "name": "Flutter — Google@flutter.dev",
       "records": {
         "bat": 320,
         "domains": 440,
@@ -35882,7 +35882,7 @@
         "webchannel-alkalimakersuite-pa.clients6.google.com"
       ],
       "id": "feed-google-gemini",
-      "name": "Google@gemini",
+      "name": "Gemini — Google@gemini",
       "records": {
         "bat": 64,
         "domains": 55,
@@ -35957,7 +35957,7 @@
         "golang.org"
       ],
       "id": "feed-google-go",
-      "name": "Google@go.dev",
+      "name": "Go — Google@go.dev",
       "records": {
         "bat": 68,
         "domains": 8,
@@ -36063,7 +36063,7 @@
         "urchin.com"
       ],
       "id": "feed-google-google-ads",
-      "name": "Google@google-ads",
+      "name": "Google Ads — Google@google-ads",
       "records": {
         "bat": 55,
         "domains": 44,
@@ -36138,7 +36138,7 @@
         "proactivebackend-pa.googleapis.com"
       ],
       "id": "feed-google-google-gemini",
-      "name": "Google@google-gemini",
+      "name": "Google Gemini — Google@google-gemini",
       "records": {
         "bat": 53,
         "domains": 13,
@@ -36208,7 +36208,7 @@
         "xn--ngstr-lra8j.com"
       ],
       "id": "feed-google-google-play",
-      "name": "Google@google-play",
+      "name": "Google Play — Google@google-play",
       "records": {
         "bat": 56,
         "domains": 8,
@@ -36283,7 +36283,7 @@
         "xn--p8j9a0d9c9a.xn--q9jyb4c"
       ],
       "id": "feed-google-google-registry",
-      "name": "Google@google-registry",
+      "name": "Google Registry — Google@google-registry",
       "records": {
         "bat": 45,
         "domains": 13,
@@ -36421,7 +36421,7 @@
         "scholar.l.google.com"
       ],
       "id": "feed-google-google-scholar",
-      "name": "Google@google-scholar",
+      "name": "Google Академия — Google@google-scholar",
       "records": {
         "bat": 46,
         "domains": 76,
@@ -36489,7 +36489,7 @@
         "publicca.googleapis.com"
       ],
       "id": "feed-google-google-trust-services",
-      "name": "Google@google-trust-services",
+      "name": "Google Trust Services — Google@google-trust-services",
       "records": {
         "bat": 58,
         "domains": 6,
@@ -36552,7 +36552,7 @@
         "googleapis.com"
       ],
       "id": "feed-google-googleapis",
-      "name": "Google@googleapis.com",
+      "name": "Google API — Google@googleapis.com",
       "records": {
         "bat": 73,
         "domains": 1,
@@ -36626,7 +36626,7 @@
         "mtalk4.google.com"
       ],
       "id": "feed-google-googlefcm",
-      "name": "Google@googlefcm",
+      "name": "Firebase Cloud Messaging — Google@googlefcm",
       "records": {
         "bat": 78,
         "domains": 12,
@@ -36689,7 +36689,7 @@
         "googleusercontent.com"
       ],
       "id": "feed-google-googleusercontent",
-      "name": "Google@googleusercontent.com",
+      "name": "Google — пользовательский контент — Google@googleusercontent.com",
       "records": {
         "bat": 56,
         "domains": 1,
@@ -36738,7 +36738,7 @@
         "kaggleusercontent.com"
       ],
       "id": "feed-google-kaggle",
-      "name": "Google@kaggle",
+      "name": "Kaggle — Google@kaggle",
       "records": {
         "bat": 0,
         "domains": 4,
@@ -36797,7 +36797,7 @@
         "notebooklm.google.com"
       ],
       "id": "feed-google-notebooklm",
-      "name": "Google@notebooklm",
+      "name": "NotebookLM — Google@notebooklm",
       "records": {
         "bat": 38,
         "domains": 2,
@@ -36846,7 +36846,7 @@
         "opensourceinsights.dev"
       ],
       "id": "feed-google-opensourceinsights",
-      "name": "Google@opensourceinsights",
+      "name": "Open Source Insights — Google@opensourceinsights",
       "records": {
         "bat": 0,
         "domains": 4,
@@ -37343,7 +37343,7 @@
         "zukunftswerkstatt.de"
       ],
       "id": "feed-google-other",
-      "name": "Google@other",
+      "name": "Google — другие службы — Google@other",
       "records": {
         "bat": 338,
         "domains": 440,
@@ -37572,7 +37572,7 @@
         "video-edge-47127a.sjc05.hls.live-video.net"
       ],
       "id": "feed-kick-live-video",
-      "name": "Kick@live-video.net",
+      "name": "Kick — прямые трансляции — Kick@live-video.net",
       "records": {
         "bat": 151,
         "domains": 9,
@@ -38794,7 +38794,7 @@
         "windowsazurestatus.cn"
       ],
       "id": "feed-microsoft-azure",
-      "name": "Microsoft@azure",
+      "name": "Microsoft Azure — Microsoft@azure",
       "records": {
         "bat": 147,
         "domains": 143,
@@ -38885,7 +38885,7 @@
         "sprinklesapp.com"
       ],
       "id": "feed-microsoft-bing",
-      "name": "Microsoft@bing.com",
+      "name": "Bing — Microsoft@bing.com",
       "records": {
         "bat": 281,
         "domains": 29,
@@ -39027,7 +39027,7 @@
         "xamarin.com"
       ],
       "id": "feed-microsoft-dev",
-      "name": "Microsoft@dev",
+      "name": "Microsoft — инструменты разработчика — Microsoft@dev",
       "records": {
         "bat": 204,
         "domains": 78,
@@ -39100,7 +39100,7 @@
         "mojang.com"
       ],
       "id": "feed-microsoft-mojang",
-      "name": "Microsoft@mojang.com",
+      "name": "Mojang — Microsoft@mojang.com",
       "records": {
         "bat": 333,
         "domains": 6,
@@ -39180,7 +39180,7 @@
         "start.com"
       ],
       "id": "feed-microsoft-msn",
-      "name": "Microsoft@msn.com",
+      "name": "MSN — Microsoft@msn.com",
       "records": {
         "bat": 20,
         "domains": 19,
@@ -39293,7 +39293,7 @@
         "thegithubshop.com"
       ],
       "id": "feed-microsoft-npmjs",
-      "name": "Microsoft@npmjs.com",
+      "name": "Реестр npm — Microsoft@npmjs.com",
       "records": {
         "bat": 36,
         "domains": 56,
@@ -39365,7 +39365,7 @@
         "storage.live.com"
       ],
       "id": "feed-microsoft-onedrive",
-      "name": "Microsoft@onedrive.live.com",
+      "name": "OneDrive — Microsoft@onedrive.live.com",
       "records": {
         "bat": 9,
         "domains": 11,
@@ -39430,7 +39430,7 @@
         "www.microsoft.com"
       ],
       "id": "feed-microsoft-pki",
-      "name": "Microsoft@pki",
+      "name": "Microsoft — инфраструктура сертификатов — Microsoft@pki",
       "records": {
         "bat": 155,
         "domains": 6,
@@ -39535,7 +39535,7 @@
         "www.msftncsi.com"
       ],
       "id": "feed-microsoft-windowsupdate",
-      "name": "Microsoft@windowsupdate",
+      "name": "Центр обновления Windows — Microsoft@windowsupdate",
       "records": {
         "bat": 201,
         "domains": 38,
@@ -39621,7 +39621,7 @@
         "xbx.lv"
       ],
       "id": "feed-microsoft-xbox",
-      "name": "Microsoft@xbox.com",
+      "name": "Xbox — Microsoft@xbox.com",
       "records": {
         "bat": 208,
         "domains": 24,
@@ -40182,7 +40182,7 @@
         "cdn.frankerfacez.com"
       ],
       "id": "feed-twitch-7tv",
-      "name": "Twitch@7tv.app",
+      "name": "7TV для Twitch — Twitch@7tv.app",
       "records": {
         "bat": 11,
         "domains": 4,
@@ -40253,7 +40253,7 @@
         "s3-us-west-2-w.amazonaws.com"
       ],
       "id": "feed-twitch-amazonaws",
-      "name": "Twitch@amazonaws.com",
+      "name": "Twitch — площадки AWS — Twitch@amazonaws.com",
       "records": {
         "bat": 7,
         "domains": 10,
@@ -40334,7 +40334,7 @@
         "server-52-85-114-44.hel50.r.cloudfront.net"
       ],
       "id": "feed-twitch-cloudfront",
-      "name": "Twitch@cloudfront.net",
+      "name": "Twitch — доставка CloudFront — Twitch@cloudfront.net",
       "records": {
         "bat": 13,
         "domains": 25,
@@ -40415,7 +40415,7 @@
         "h6dtaffesjnw2704mr5om5dppejukg.ext-twitch.tv"
       ],
       "id": "feed-twitch-ext-twitch",
-      "name": "Twitch@ext-twitch.tv",
+      "name": "Twitch — расширения — Twitch@ext-twitch.tv",
       "records": {
         "bat": 12,
         "domains": 20,
@@ -40487,7 +40487,7 @@
         "video-edge-078f6e.atl01.hls.live-video.net"
       ],
       "id": "feed-twitch-live-video",
-      "name": "Twitch@live-video.net",
+      "name": "Twitch — прямые трансляции — Twitch@live-video.net",
       "records": {
         "bat": 130,
         "domains": 16,
@@ -40562,7 +40562,7 @@
         "www.ttvnw.net"
       ],
       "id": "feed-twitch-ttvnw",
-      "name": "Twitch@ttvnw.net",
+      "name": "Twitch — доставка видео — Twitch@ttvnw.net",
       "records": {
         "bat": 194,
         "domains": 14,
@@ -115267,7 +115267,544 @@
         }
       ],
       "updated": "2026-12-07"
+    },
+    {
+      "aliases": [],
+      "bat_families": [
+        4
+      ],
+      "category": "Инфраструктура и CDN",
+      "description": "Сети по официальной публикации владельца сервиса.",
+      "families": [
+        4,
+        6
+      ],
+      "files": {
+        "bat": {
+          "bytes": 1595,
+          "label": "BAT",
+          "path": "foreign/cloudflare-edge-official/cloudflare-edge-official.bat",
+          "sha256": "aa775696079af7ea7f6384407e7d75e729d480704d0c43b64de62fbe8a5a278d"
+        },
+        "ip": {
+          "bytes": 694,
+          "label": "IP-сети TXT",
+          "path": "foreign/cloudflare-edge-official/cloudflare-edge-official_ip.txt",
+          "sha256": "dbf9bc5dd9bbfc600d6d1a0a5e8446d2659ff3a2501866f28411471eafbbb457"
+        }
+      },
+      "hosts": [],
+      "id": "feed-cloudflare-edge-official",
+      "name": "Cloudflare — официальные сети CDN",
+      "records": {
+        "bat": 33,
+        "domains": 0,
+        "ipv4": 33,
+        "ipv6": 14
+      },
+      "region": "foreign",
+      "slug": "cloudflare-edge-official",
+      "sources": [
+        {
+          "provider": "cloudflare",
+          "sha256": "f3d0a35768afd4a9a8307aa1033d50b9fa011b73836c9235c170aa31acac5efd",
+          "url": "https://api.cloudflare.com/client/v4/ips"
+        }
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "aliases": [],
+      "bat_families": [
+        4
+      ],
+      "category": "Инфраструктура и CDN",
+      "description": "Сети по официальной публикации владельца сервиса.",
+      "families": [
+        4,
+        6
+      ],
+      "files": {
+        "bat": {
+          "bytes": 1055,
+          "label": "BAT",
+          "path": "foreign/fastly-edge-official/fastly-edge-official.bat",
+          "sha256": "c3eb4bb551d371550e18aed85bd12e2e278f1f6a6d5ee113530fcb0064dc1a89"
+        },
+        "ip": {
+          "bytes": 384,
+          "label": "IP-сети TXT",
+          "path": "foreign/fastly-edge-official/fastly-edge-official_ip.txt",
+          "sha256": "6b12269fefe9385a29c32ff4ebc501d01361013dca2a01494028ae24a0f8c6fb"
+        }
+      },
+      "hosts": [],
+      "id": "feed-fastly-edge-official",
+      "name": "Fastly — официальные сети CDN",
+      "records": {
+        "bat": 21,
+        "domains": 0,
+        "ipv4": 21,
+        "ipv6": 4
+      },
+      "region": "foreign",
+      "slug": "fastly-edge-official",
+      "sources": [
+        {
+          "provider": "fastly",
+          "sha256": "b5e8800ff76c2a8fdcedb7d9b27f23b6cb3158034b157540e594651d42b60bc6",
+          "url": "https://api.fastly.com/public-ip-list"
+        }
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "aliases": [],
+      "bat_families": [
+        4
+      ],
+      "category": "Инфраструктура и CDN",
+      "description": "Сети по официальной публикации владельца сервиса.",
+      "families": [
+        4,
+        6
+      ],
+      "files": {
+        "bat": {
+          "bytes": 10753,
+          "label": "BAT",
+          "path": "foreign/aws-cloudfront-official/aws-cloudfront-official.bat",
+          "sha256": "16a0b0343199541d2c0401b22a6dd77ed9d8b83b7d41fac69392a0f04ea55801"
+        },
+        "ip": {
+          "bytes": 3929,
+          "label": "IP-сети TXT",
+          "path": "foreign/aws-cloudfront-official/aws-cloudfront-official_ip.txt",
+          "sha256": "40a58eded6c23041ed7370882aeb9780e4affae6b1f51499dc116a2e397546a5"
+        }
+      },
+      "hosts": [],
+      "id": "feed-aws-cloudfront-official",
+      "name": "Amazon CloudFront — официальные сети CDN",
+      "records": {
+        "bat": 213,
+        "domains": 0,
+        "ipv4": 213,
+        "ipv6": 33
+      },
+      "region": "foreign",
+      "slug": "aws-cloudfront-official",
+      "sources": [
+        {
+          "provider": "aws",
+          "sha256": "3f97cf7ed7c96d1f1c5133d3f8035e32113a06d1eefebb00c4e92ae83d7c4105",
+          "url": "https://ip-ranges.amazonaws.com/ip-ranges.json"
+        }
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "aliases": [],
+      "bat_families": [
+        4
+      ],
+      "category": "Инфраструктура и CDN",
+      "description": "Сети и домены из официального списка конечных точек.",
+      "families": [
+        4,
+        6
+      ],
+      "files": {
+        "bat": {
+          "bytes": 6006,
+          "label": "BAT",
+          "path": "foreign/github-core-official/github-core-official.bat",
+          "sha256": "14392e6ad0b723273135fe36c19e923e176f33e33e31008f9f72b776f8dba0ed"
+        },
+        "domains": {
+          "bytes": 26,
+          "label": "Домены TXT",
+          "path": "foreign/github-core-official/github-core-official_domen.txt",
+          "sha256": "5712682d9bfc3aa013eb2c019d9029be6466bcbdd454fb4fbac0ff320cceb2ad"
+        },
+        "ip": {
+          "bytes": 2005,
+          "label": "IP-сети TXT",
+          "path": "foreign/github-core-official/github-core-official_ip.txt",
+          "sha256": "a5eece920265c0121e96d061bbcf7267521726dacaa66d5e87d58adb492ba003"
+        }
+      },
+      "hosts": [
+        "api.github.com",
+        "github.com"
+      ],
+      "id": "feed-github-core-official",
+      "name": "GitHub — сети Web, API и Git",
+      "records": {
+        "bat": 112,
+        "domains": 2,
+        "ipv4": 112,
+        "ipv6": 9
+      },
+      "region": "foreign",
+      "slug": "github-core-official",
+      "sources": [
+        {
+          "provider": "github",
+          "sha256": "7d0a4bd24d3162d633874eff3d2baa16820a330392b0c36e004e00408e7f9983",
+          "url": "https://api.github.com/meta"
+        }
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "aliases": [],
+      "bat_families": [
+        4
+      ],
+      "category": "Офис и совместная работа",
+      "description": "Сети и домены из официального списка конечных точек.",
+      "families": [
+        4,
+        6
+      ],
+      "files": {
+        "bat": {
+          "bytes": 707,
+          "label": "BAT",
+          "path": "foreign/m365-common/m365-common.bat",
+          "sha256": "5e150ecb49c016b4acb81c5c40d55f9f163eae47c25b32b2dd5762b3b3d7ee88"
+        },
+        "domains": {
+          "bytes": 2428,
+          "label": "Домены TXT",
+          "path": "foreign/m365-common/m365-common_domen.txt",
+          "sha256": "d8ff79c01a76e9b773ead0582c901404c4b1033bcc92a3f0616d29fae0c8d399"
+        },
+        "ip": {
+          "bytes": 848,
+          "label": "IP-сети TXT",
+          "path": "foreign/m365-common/m365-common_ip.txt",
+          "sha256": "a1434f3849f13054e19127b802ff0e8a402703767647c3e8cdd4ae6d8244fcca"
+        }
+      },
+      "hosts": [
+        "aadrm.com",
+        "account.activedirectory.windowsazure.com",
+        "accounts.accesscontrol.windows.net",
+        "activation.sls.microsoft.com",
+        "activity.windows.com",
+        "admin.microsoft.com",
+        "adminwebservice.microsoftonline.com",
+        "ajax.aspnetcdn.com",
+        "amp.azure.net",
+        "api.passwordreset.microsoftonline.com",
+        "apis.live.net",
+        "appsforoffice.microsoft.com",
+        "aria.microsoft.com",
+        "auth.microsoft.com",
+        "autologon.microsoftazuread-sso.com",
+        "azure-apim.net",
+        "azurerms.com",
+        "c1.microsoft.com",
+        "cacerts.digicert.com",
+        "ccs.login.microsoftonline.com",
+        "cdn.odc.officeapps.live.com",
+        "cdn.uci.officeapps.live.com",
+        "cert.int-x3.letsencrypt.org",
+        "clientconfig.microsoftonline-p.net",
+        "cloud.microsoft",
+        "companymanager.microsoftonline.com",
+        "compliance.microsoft.com",
+        "cortana.ai",
+        "crl.globalsign.com",
+        "crl.globalsign.net",
+        "crl.identrust.com",
+        "crl.microsoft.com",
+        "crl3.digicert.com",
+        "crl4.digicert.com",
+        "defender.microsoft.com",
+        "device.login.microsoftonline.com",
+        "dgps.support.microsoft.com",
+        "docs.microsoft.com",
+        "ecn.dev.virtualearth.net",
+        "enterpriseregistration.windows.net",
+        "entrust.net",
+        "events.data.microsoft.com",
+        "flow.microsoft.com",
+        "geotrust.com",
+        "go.microsoft.com",
+        "graph.microsoft.com",
+        "graph.windows.net",
+        "hip.live.com",
+        "informationprotection.azure.com",
+        "informationprotection.hosting.portal.azure.net",
+        "login-us.microsoftonline.com",
+        "login.microsoft.com",
+        "login.microsoftonline-p.com",
+        "login.microsoftonline.com",
+        "login.windows.net",
+        "logincert.microsoftonline.com",
+        "loginex.microsoftonline.com",
+        "microsoftonline-p.com",
+        "microsoftonline.com",
+        "msauth.net",
+        "msauthimages.net",
+        "mscrl.microsoft.com",
+        "msdn.microsoft.com",
+        "msecnd.net",
+        "msftauth.net",
+        "msftauthimages.net",
+        "msftidentity.com",
+        "nexus.microsoftonline-p.com",
+        "o15.officeredir.microsoft.com",
+        "o365weve.com",
+        "ocsp.digicert.com",
+        "ocsp.globalsign.com",
+        "ocsp2.globalsign.com",
+        "ocspx.digicert.com",
+        "office.com",
+        "office.live.com",
+        "office.net",
+        "office15client.microsoft.com",
+        "office365.com",
+        "officeapps.live.com",
+        "officecdn.microsoft.com",
+        "officeclient.microsoft.com",
+        "officepreviewredir.microsoft.com",
+        "officeredir.microsoft.com",
+        "omniroot.com",
+        "onenote.com",
+        "oneocsp.microsoft.com",
+        "online.office.com",
+        "otelrules.azureedge.net",
+        "passwordreset.microsoftonline.com",
+        "phonefactor.net",
+        "platform.linkedin.com",
+        "portal.cloudappsecurity.com",
+        "powerapps.com",
+        "powerautomate.com",
+        "protection.office.com",
+        "public-trust.com",
+        "purview.microsoft.com",
+        "r.office.microsoft.com",
+        "secure.globalsign.com",
+        "security.microsoft.com",
+        "shellprod.msocdn.com",
+        "static.microsoft",
+        "symcb.com",
+        "symcd.com",
+        "technet.microsoft.com",
+        "usercontent.microsoft",
+        "verisign.com",
+        "verisign.net",
+        "www.digicert.com",
+        "www.microsoft.com",
+        "www.microsoft365.com",
+        "www.onedrive.com"
+      ],
+      "id": "feed-m365-common",
+      "name": "Microsoft 365 — общие службы",
+      "records": {
+        "bat": 14,
+        "domains": 113,
+        "ipv4": 14,
+        "ipv6": 29
+      },
+      "region": "foreign",
+      "slug": "m365-common",
+      "sources": [
+        {
+          "provider": "microsoft365",
+          "sha256": "d63de88775d1f5556ea36e8891beef8cd79b27500600849e7d6888f9fb62bf1c",
+          "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=78b5a980-8567-5d6d-9f66-b25d7fcde7ab",
+          "version": "2026113000"
+        }
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "aliases": [],
+      "bat_families": [
+        4
+      ],
+      "category": "Офис и совместная работа",
+      "description": "Сети и домены из официального списка конечных точек.",
+      "families": [
+        4,
+        6
+      ],
+      "files": {
+        "bat": {
+          "bytes": 1445,
+          "label": "BAT",
+          "path": "foreign/m365-exchange/m365-exchange.bat",
+          "sha256": "7acce7de8ca67fc10e69b71de9468d43b9926e5d50edebcc08a83034c823a892"
+        },
+        "domains": {
+          "bytes": 141,
+          "label": "Домены TXT",
+          "path": "foreign/m365-exchange/m365-exchange_domen.txt",
+          "sha256": "e7af2c97203f0f2c1264ec35dcd1b0cae441d6713cc065cd1b6cb88c7eaece63"
+        },
+        "ip": {
+          "bytes": 673,
+          "label": "IP-сети TXT",
+          "path": "foreign/m365-exchange/m365-exchange_ip.txt",
+          "sha256": "e9f18f0f89fe619ab0573882be753be71f04ae9d29d696b4aa4b1a63166f9726"
+        }
+      },
+      "hosts": [
+        "mail.protection.outlook.com",
+        "mx.microsoft",
+        "outlook.cloud.microsoft",
+        "outlook.com",
+        "outlook.office.com",
+        "outlook.office365.com",
+        "protection.outlook.com"
+      ],
+      "id": "feed-m365-exchange",
+      "name": "Exchange Online — Microsoft 365",
+      "records": {
+        "bat": 30,
+        "domains": 7,
+        "ipv4": 30,
+        "ipv6": 14
+      },
+      "region": "foreign",
+      "slug": "m365-exchange",
+      "sources": [
+        {
+          "provider": "microsoft365",
+          "sha256": "d63de88775d1f5556ea36e8891beef8cd79b27500600849e7d6888f9fb62bf1c",
+          "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=78b5a980-8567-5d6d-9f66-b25d7fcde7ab",
+          "version": "2026113000"
+        }
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "aliases": [],
+      "bat_families": [
+        4
+      ],
+      "category": "Офис и совместная работа",
+      "description": "Сети и домены из официального списка конечных точек.",
+      "families": [
+        4,
+        6
+      ],
+      "files": {
+        "bat": {
+          "bytes": 393,
+          "label": "BAT",
+          "path": "foreign/m365-sharepoint/m365-sharepoint.bat",
+          "sha256": "6dd4345b58e8069c8d8b1b7290f22de81319922a636e550c7a7eda777f070a2f"
+        },
+        "domains": {
+          "bytes": 156,
+          "label": "Домены TXT",
+          "path": "foreign/m365-sharepoint/m365-sharepoint_domen.txt",
+          "sha256": "dabc9a9a991814a485f8866a5a3f5df7dc14369b49759830188651be2b3d660b"
+        },
+        "ip": {
+          "bytes": 216,
+          "label": "IP-сети TXT",
+          "path": "foreign/m365-sharepoint/m365-sharepoint_ip.txt",
+          "sha256": "1bb7806615c94275c638842ad11815df0242d9bec37afa4d8ce8bb64ce5b4feb"
+        }
+      },
+      "hosts": [
+        "admin.onedrive.com",
+        "g.live.com",
+        "officeclient.microsoft.com",
+        "oneclient.sfx.ms",
+        "sharepoint.com",
+        "sharepointonline.com",
+        "spoprod-a.akamaihd.net",
+        "svc.ms",
+        "wns.windows.com"
+      ],
+      "id": "feed-m365-sharepoint",
+      "name": "SharePoint Online и OneDrive — Microsoft 365",
+      "records": {
+        "bat": 8,
+        "domains": 9,
+        "ipv4": 8,
+        "ipv6": 5
+      },
+      "region": "foreign",
+      "slug": "m365-sharepoint",
+      "sources": [
+        {
+          "provider": "microsoft365",
+          "sha256": "d63de88775d1f5556ea36e8891beef8cd79b27500600849e7d6888f9fb62bf1c",
+          "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=78b5a980-8567-5d6d-9f66-b25d7fcde7ab",
+          "version": "2026113000"
+        }
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "aliases": [],
+      "bat_families": [
+        4
+      ],
+      "category": "Офис и совместная работа",
+      "description": "Сети и домены из официального списка конечных точек.",
+      "families": [
+        4,
+        6
+      ],
+      "files": {
+        "bat": {
+          "bytes": 282,
+          "label": "BAT",
+          "path": "foreign/m365-teams/m365-teams.bat",
+          "sha256": "0075b5d4590ef3e754d973cd1e99f58838ea78e71e850ed71508436dc66b7aeb"
+        },
+        "domains": {
+          "bytes": 142,
+          "label": "Домены TXT",
+          "path": "foreign/m365-teams/m365-teams_domen.txt",
+          "sha256": "81319992a9dba0b5e9708174226d77719e69d73bcf1b25b4ec3ece323f8f6fc0"
+        },
+        "ip": {
+          "bytes": 192,
+          "label": "IP-сети TXT",
+          "path": "foreign/m365-teams/m365-teams_ip.txt",
+          "sha256": "13f4bd0c45b46e2ea026b76c7a2c54b4bb33eaece5c80df25eeb3b3df839ee7f"
+        }
+      },
+      "hosts": [
+        "aka.ms",
+        "keydelivery.mediaservices.windows.net",
+        "lync.com",
+        "skype.com",
+        "streaming.mediaservices.windows.net",
+        "teams.cloud.microsoft",
+        "teams.microsoft.com"
+      ],
+      "id": "feed-m365-teams",
+      "name": "Microsoft Teams и Skype — Microsoft 365",
+      "records": {
+        "bat": 6,
+        "domains": 7,
+        "ipv4": 6,
+        "ipv6": 7
+      },
+      "region": "foreign",
+      "slug": "m365-teams",
+      "sources": [
+        {
+          "provider": "microsoft365",
+          "sha256": "d63de88775d1f5556ea36e8891beef8cd79b27500600849e7d6888f9fb62bf1c",
+          "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=78b5a980-8567-5d6d-9f66-b25d7fcde7ab",
+          "version": "2026113000"
+        }
+      ],
+      "updated": "2026-12-08"
     }
   ],
-  "version": "98a9130a8ba14fd9"
+  "version": "8490539378502c10"
 }
