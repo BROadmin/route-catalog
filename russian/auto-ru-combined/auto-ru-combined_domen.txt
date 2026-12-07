@@ -1,0 +1,13 @@
+apiauto.ru
+auto.ru
+auto.yandex
+autoru.me
+autoru.static-storage.net
+avatars.mds.yandex.net
+avto.ru
+cm.expert
+http-check-headers.yandex.ru
+mc.yandex.ru
+passport.yandex.ru
+sso.yandex.ru
+static-mon.yandex.net
