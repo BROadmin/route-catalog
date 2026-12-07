@@ -66,7 +66,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: Check both sources and accept only bounded changes
+      - name: Collect source records and apply bounded changes
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources)
         run: |
           python refresh.py --output "$RUNNER_TEMP/catalog.json" --report "$RUNNER_TEMP/catalog-review.json"
@@ -160,7 +160,7 @@ jobs:
       - name: Publish the moderation report
         if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources)) && success()
         run: |
-          if python -c 'import json,sys; r=json.load(open(sys.argv[1])); c=r["counts"]; sys.exit(not (c.get("review") or c.get("unavailable") or any(e["status"] != "unchanged" for e in r["inventory"])))' "$RUNNER_TEMP/catalog-review.json"; then
+          if python -c 'import json,sys; r=json.load(open(sys.argv[1])); c=r["counts"]; sys.exit(not (c.get("review") or c.get("unavailable") or any(e["status"] != "unchanged" for e in r["inventory"] + r["official_sources"])))' "$RUNNER_TEMP/catalog-review.json"; then
             if git ls-remote --exit-code origin refs/heads/catalog-review; then
               git fetch --no-tags origin refs/heads/catalog-review
               git worktree add --detach "$RUNNER_TEMP/catalog-review" FETCH_HEAD

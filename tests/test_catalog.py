@@ -59,7 +59,9 @@ class CatalogTests(unittest.TestCase):
             self.assertTrue(all("<a " not in detail for detail in details))
             telegram = next(entry for entry in manifest["services"] if entry["id"] == "telegram")
             self.assertIn(f'{telegram["records"]["ipv4"]} IPv4 · {telegram["records"]["ipv6"]} IPv6', foreign)
-            self.assertIn("Госуслуги", (target / "russian/index.html").read_text(encoding="utf-8"))
+            russian = (target / "russian/index.html").read_text(encoding="utf-8")
+            self.assertIn("Госуслуги", russian)
+            self.assertIn("Яндекс.Каптча — Yandex@smartcaptcha", russian)
 
     def test_domain_only_and_oversized_ip_export(self):
         self.assertEqual(catalog.file_bytes([], ["example.org"]), {"domains": b"example.org\n"})

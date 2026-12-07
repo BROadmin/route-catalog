@@ -17,6 +17,7 @@ from urllib.parse import urlsplit
 
 
 ROOT = Path(__file__).resolve().parent
+SERVICE_NAMES = json.loads((ROOT / "data" / "service_names.json").read_text(encoding="utf-8"))
 REGIONS = {"foreign": "Иностранные", "russian": "Российские"}
 REQUIRED_INITIAL = {
     "foreign": frozenset("""
@@ -37,6 +38,7 @@ REQUIRED_INITIAL = {
 }
 FORMATS = {"bat": ("BAT", ".bat"), "domains": ("Домены TXT", "_domen.txt"), "ip": ("IP-сети TXT", "_ip.txt")}
 PROVIDERS = {"rockblack": "RockBlack", "impdomain": "impDomain", "iplist": "iplist", "v2fly": "V2Fly",
+             "cloudflare": "Cloudflare", "fastly": "Fastly", "aws": "AWS", "microsoft365": "Microsoft 365",
              "robocyyp": "IP Routes RU", "hxehex": "Mobile Internet Whitelist", "github": "GitHub",
              "telegram": "Telegram", "zoom": "Zoom"}
 LICENSES = ("rockblack-license.txt", "iplist-license.txt", "v2fly-license.txt", "robocyyp-license.txt", "hxehex-license.txt")
@@ -211,7 +213,7 @@ def make_manifest(data, destination):
         entries.append({
             **{key: service[key] for key in ("id", "slug", "region", "description", "category",
                                              "aliases", "updated", "sources")},
-            "name": display_name(service["name"]),
+            "name": SERVICE_NAMES.get(service["slug"], display_name(service["name"])),
             "hosts": sorted({canonical_domain(domain) for domain in service["domains"]}),
             "families": families, "bat_families": [4] if "bat" in files else [], "files": files, "records": records,
         })

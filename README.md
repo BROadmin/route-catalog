@@ -27,6 +27,10 @@ python -m http.server 8765 --bind 127.0.0.1 --directory public
 | [impDomain](https://impdomain.com/) | Пары источников для стартовых карточек и дополнительные имена из публичного каталога |
 | [IP Routes RU](https://github.com/robocyyp/ip-routes-ru) | Отдельный сводный набор статических маршрутов Рунета |
 | [Mobile Internet Whitelist](https://github.com/hxehex/russia-mobile-internet-whitelist) | Отдельный сводный список доменов и CIDR |
+| [Cloudflare](https://developers.cloudflare.com/api/resources/ips/methods/list/) и [Fastly](https://www.fastly.com/documentation/reference/api/utils/public-ip-list/) | Официальные IPv4 и IPv6 сетей CDN в отдельных карточках |
+| [Amazon CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/LocationsOfEdgeServers.html) | Префиксы с меткой сервиса `CLOUDFRONT` |
+| [GitHub Meta](https://docs.github.com/en/rest/meta/meta) | Сети основных сервисов Web, API и Git |
+| [Microsoft 365](https://learn.microsoft.com/en-us/microsoft-365/enterprise/microsoft-365-ip-web-service?view=o365-worldwide) | Обязательные конечные точки Common, Exchange, SharePoint и Skype/Teams |
 
 Генератор отсекает служебные сети и объединяет дубли. Поддомены уже включённых имён не дублируются в новых выгрузках, поскольку Keenetic и Netcraze учитывают их автоматически. Публикация сохраняет лицензии исходных данных. [Маршруты DNS Keenetic](https://support.keenetic.com/carrier/kn-1721/en/51150-dns-based-routes.html) · [Маршруты DNS Netcraze](https://support.netcraze.ru/giga/nc-1013/ru/51150-dns-based-routes.html)
 
@@ -35,6 +39,8 @@ python refresh.py --output catalog.next.json --report catalog.review.json
 ```
 
 Для стартовых карточек проверка загружает сведения из двух источников. Автоматически принимается только удаление одного IPv4-адреса, который пропал в обоих источниках и оставляет не менее десяти подтверждённых префиксов. Для добавленных карточек проверяются контрольные суммы общих выгрузок и версии репозиториев поставщиков. Отчёт фиксирует новые версии, расхождения и недоступные источники. Принятые данные сохраняются до решения модератора.
+
+Публичные API Cloudflare, Fastly, AWS, GitHub и Microsoft 365 дополнительно опрашиваются при каждом запуске обновления. Полный список Microsoft 365 загружается при изменении опубликованной версии относительно принятой. В `official_sources` отчёта сохраняются контрольная сумма ответа или проверенная версия Microsoft 365, число сетей и доменов в каждом наборе и готовая карточка-кандидат при изменении нормализованных записей. Доменные шаблоны, которые нельзя выразить в списке Keenetic, указываются отдельно. Понятные названия для кодов с `@` редактируются в `data/service_names.json`.
 
 ## GitHub и сайт
 

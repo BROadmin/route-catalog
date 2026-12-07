@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import catalog
+import official_feeds
 
 
 MAX_BYTES = 2 * 1024 * 1024
@@ -46,11 +47,6 @@ class CheckedRedirect(HTTPRedirectHandler):
         if watch_provider(req.full_url) != watch_provider(newurl):
             raise ValueError("Источник перенаправил запрос к другому поставщику")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
-
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
 
 
 def fetch(url):
@@ -146,7 +142,7 @@ def inspect_inventory(target):
     entry = {"url": url, "accepted": sorted(accepted)}
     try:
         request = Request(url, headers={"User-Agent": "RouteCatalog/1.0"})
-        with build_opener(NoRedirect()).open(request, timeout=15) as response:
+        with build_opener(official_feeds.NoRedirect()).open(request, timeout=15) as response:
             body = response.read(INVENTORY_LIMIT + 1)
         if not body or len(body) > INVENTORY_LIMIT:
             raise ValueError("Пустая или слишком большая выгрузка")
@@ -167,9 +163,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    result, report = refresh(catalog.load_catalog(args.data), date.today().isoformat())
+    today = date.today().isoformat()
+    result, report = refresh(catalog.load_catalog(args.data), today)
     with ThreadPoolExecutor(max_workers=6) as pool:
         report["inventory"] = list(pool.map(inspect_inventory, sorted(inventory_targets(result["services"]).items())))
+    report["official_sources"] = official_feeds.collect(today, {card["id"]: card for card in result["services"]})
     args.output.write_bytes(catalog.json_bytes(result))
     args.report.write_bytes(catalog.json_bytes(report))
     print(report["counts"])
