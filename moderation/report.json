@@ -1,7 +1,7 @@
 {
   "counts": {
     "review": 34,
-    "snapshot": 1756,
+    "snapshot": 1764,
     "unavailable": 5,
     "unchanged": 31
   },
@@ -101,6 +101,140 @@
       "latest": "e57345aca3f090eeb0577245707adad21d8b4fe2de6453636bff71fcc557ecff",
       "status": "changed",
       "url": "https://russia.iplist.opencck.org/?format=json"
+    }
+  ],
+  "official_sources": [
+    {
+      "cards": [
+        {
+          "id": "feed-cloudflare-edge-official",
+          "records": {
+            "bat": 33,
+            "domains": 0,
+            "ipv4": 33,
+            "ipv6": 14
+          },
+          "status": "unchanged",
+          "unsupported_domain_patterns": []
+        }
+      ],
+      "provider": "cloudflare",
+      "sha256": "f3d0a35768afd4a9a8307aa1033d50b9fa011b73836c9235c170aa31acac5efd",
+      "status": "unchanged",
+      "url": "https://api.cloudflare.com/client/v4/ips"
+    },
+    {
+      "cards": [
+        {
+          "id": "feed-fastly-edge-official",
+          "records": {
+            "bat": 21,
+            "domains": 0,
+            "ipv4": 21,
+            "ipv6": 4
+          },
+          "status": "unchanged",
+          "unsupported_domain_patterns": []
+        }
+      ],
+      "provider": "fastly",
+      "sha256": "b5e8800ff76c2a8fdcedb7d9b27f23b6cb3158034b157540e594651d42b60bc6",
+      "status": "unchanged",
+      "url": "https://api.fastly.com/public-ip-list"
+    },
+    {
+      "cards": [
+        {
+          "id": "feed-aws-cloudfront-official",
+          "records": {
+            "bat": 213,
+            "domains": 0,
+            "ipv4": 213,
+            "ipv6": 33
+          },
+          "status": "unchanged",
+          "unsupported_domain_patterns": []
+        }
+      ],
+      "provider": "aws",
+      "sha256": "3f97cf7ed7c96d1f1c5133d3f8035e32113a06d1eefebb00c4e92ae83d7c4105",
+      "status": "unchanged",
+      "url": "https://ip-ranges.amazonaws.com/ip-ranges.json"
+    },
+    {
+      "cards": [
+        {
+          "id": "feed-github-core-official",
+          "records": {
+            "bat": 112,
+            "domains": 2,
+            "ipv4": 112,
+            "ipv6": 9
+          },
+          "status": "unchanged",
+          "unsupported_domain_patterns": []
+        }
+      ],
+      "provider": "github",
+      "sha256": "7d0a4bd24d3162d633874eff3d2baa16820a330392b0c36e004e00408e7f9983",
+      "status": "unchanged",
+      "url": "https://api.github.com/meta"
+    },
+    {
+      "cards": [
+        {
+          "id": "feed-m365-common",
+          "records": {
+            "bat": 14,
+            "domains": 113,
+            "ipv4": 14,
+            "ipv6": 29
+          },
+          "status": "unchanged",
+          "unsupported_domain_patterns": [
+            "*cdn.onenote.net"
+          ]
+        },
+        {
+          "id": "feed-m365-exchange",
+          "records": {
+            "bat": 30,
+            "domains": 7,
+            "ipv4": 30,
+            "ipv6": 14
+          },
+          "status": "unchanged",
+          "unsupported_domain_patterns": [
+            "autodiscover.*.onmicrosoft.com"
+          ]
+        },
+        {
+          "id": "feed-m365-sharepoint",
+          "records": {
+            "bat": 8,
+            "domains": 9,
+            "ipv4": 8,
+            "ipv6": 5
+          },
+          "status": "unchanged",
+          "unsupported_domain_patterns": []
+        },
+        {
+          "id": "feed-m365-teams",
+          "records": {
+            "bat": 6,
+            "domains": 7,
+            "ipv4": 6,
+            "ipv6": 7
+          },
+          "status": "unchanged",
+          "unsupported_domain_patterns": []
+        }
+      ],
+      "provider": "microsoft365",
+      "status": "unchanged",
+      "url": "https://endpoints.office.com/endpoints/worldwide?clientrequestid=78b5a980-8567-5d6d-9f66-b25d7fcde7ab",
+      "version": "2026113000"
     }
   ],
   "services": [
@@ -10585,6 +10719,46 @@
     {
       "id": "feed-auto",
       "name": "auto.ru",
+      "status": "snapshot"
+    },
+    {
+      "id": "feed-cloudflare-edge-official",
+      "name": "Cloudflare — официальные сети CDN",
+      "status": "snapshot"
+    },
+    {
+      "id": "feed-fastly-edge-official",
+      "name": "Fastly — официальные сети CDN",
+      "status": "snapshot"
+    },
+    {
+      "id": "feed-aws-cloudfront-official",
+      "name": "Amazon CloudFront — официальные сети CDN",
+      "status": "snapshot"
+    },
+    {
+      "id": "feed-github-core-official",
+      "name": "GitHub — сети Web, API и Git",
+      "status": "snapshot"
+    },
+    {
+      "id": "feed-m365-common",
+      "name": "Microsoft 365 — общие службы",
+      "status": "snapshot"
+    },
+    {
+      "id": "feed-m365-exchange",
+      "name": "Exchange Online — Microsoft 365",
+      "status": "snapshot"
+    },
+    {
+      "id": "feed-m365-sharepoint",
+      "name": "SharePoint Online и OneDrive — Microsoft 365",
+      "status": "snapshot"
+    },
+    {
+      "id": "feed-m365-teams",
+      "name": "Microsoft Teams и Skype — Microsoft 365",
       "status": "snapshot"
     }
   ]
