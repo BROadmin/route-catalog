@@ -45,6 +45,7 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.CATALOG_PUBLISH == 'true'
     runs-on: ubuntu-latest
     permissions:
+      actions: read
       contents: write
       pages: write
       id-token: write
@@ -100,8 +101,25 @@ jobs:
             git -C "$RUNNER_TEMP/catalog-mirror" push origin HEAD:refs/heads/catalog-data
           fi
       - uses: actions/upload-pages-artifact@v4
+        id: upload-pages
         with:
           path: public
+      - name: Confirm Pages artifact is visible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_ID: ${{ steps.upload-pages.outputs.artifact_id }}
+        run: |
+          test -n "$PAGES_ARTIFACT_ID"
+          for delay in 0 1 2 4 8 16; do
+            if [ "$delay" -gt 0 ]; then sleep "$delay"; fi
+            if artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages") &&
+                printf '%s' "$artifacts" | jq -e --arg id "$PAGES_ARTIFACT_ID" \
+                  '.artifacts | any((.id | tostring) == $id and (.expired | not))' >/dev/null; then
+              exit 0
+            fi
+          done
+          printf 'Pages artifact %s did not become visible for run %s\n' "$PAGES_ARTIFACT_ID" "$GITHUB_RUN_ID" >&2
+          exit 1
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Publish the moderation report
