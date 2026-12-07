@@ -47,9 +47,14 @@ class RefreshTests(unittest.TestCase):
     def test_hosting_and_endpoint_are_pinned_to_two_distinct_origins(self):
         self.assertEqual(refresh.watch_provider(card()["watch"][0]), "rockblack")
         self.assertEqual(refresh.watch_provider(card()["watch"][1]), "impdomain")
+        self.assertEqual(refresh.watch_provider(
+            "https://impdomain.com/api/v1/services/%D0%BC%D0%B2%D0%B4.%D1%80%D1%84/data/cidr4"
+        ), "impdomain")
         for bad in ("http://impdomain.com/api/v1/services/a/data/cidr4",
                     "https://github.com.evil.example/RockBlack-VPN/ip-address/main/x",
                     "https://impdomain.com/api/v1/services/../private",
+                    "https://impdomain.com/api/v1/services/%2E%2E/data/cidr4",
+                    "https://impdomain.com/api/v1/services/a%2Fb/data/cidr4",
                     "https://raw.githubusercontent.com/someone/another/main/test.bat"):
             with self.assertRaises(ValueError):
                 refresh.watch_provider(bad)

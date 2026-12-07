@@ -26,7 +26,7 @@ def watch_provider(url):
         return "rockblack"
     if uri.hostname == "rockbl.info" and path == "/resolve/":
         return "rockblack"
-    if uri.hostname == "impdomain.com" and re.fullmatch(r"/api/v1/services/[A-Za-z0-9._-]+/data/cidr4", path):
+    if uri.hostname == "impdomain.com" and re.fullmatch(r"/api/v1/services/[\w.-]+/data/cidr4", path):
         return "impdomain"
     raise ValueError("Адрес отсутствует в списке источников")
 
