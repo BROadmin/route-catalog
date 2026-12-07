@@ -253,7 +253,7 @@ def verify(output):
         for region, required in REQUIRED_INITIAL.items()
     ):
         raise ValueError("Состав карточек в выпуске неполный")
-    expected = {"manifest.json", "index.html", "style.css", "app.js", ".nojekyll",
+    expected = {"manifest.json", "index.html", "style.css", "app.js", "rockblack-license.txt", ".nojekyll",
                 "foreign/index.html", "russian/index.html"}
     for entry in manifest["services"]:
         if set(entry["files"]) != FORMATS.keys():
@@ -294,7 +294,7 @@ def build(data_path, output, web, repo=""):
         manifest = make_manifest(data, staged)
         (staged / "manifest.json").write_bytes(json_bytes(manifest))
         (staged / ".nojekyll").touch()
-        for asset in ("style.css", "app.js"):
+        for asset in ("style.css", "app.js", "rockblack-license.txt"):
             shutil.copyfile(web / asset, staged / asset)
         template = Template((web / "page.html").read_text(encoding="utf-8"))
         for region in REGIONS:

@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "23 */6 * * *"
   workflow_dispatch:
+    inputs:
+      refresh_sources:
+        description: Check live sources before publication
+        type: boolean
+        default: false
 
 concurrency:
   group: catalog-${{ github.event_name == 'pull_request' && github.ref || 'publication' }}
@@ -62,7 +67,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
       - name: Check both sources and accept only bounded changes
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources)
         run: |
           python refresh.py --output "$RUNNER_TEMP/catalog.json" --report "$RUNNER_TEMP/catalog-review.json"
           if ! cmp -s data/catalog.json "$RUNNER_TEMP/catalog.json"; then
@@ -101,7 +106,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
       - name: Update the moderation pull request
-        if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && success()
+        if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources)) && success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -125,7 +130,7 @@ jobs:
             fi
           fi
       - uses: actions/upload-artifact@v4
-        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        if: always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources))
         with:
           name: catalog-source-review
           path: ${{ runner.temp }}/catalog-review.json

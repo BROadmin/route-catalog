@@ -6,4 +6,5 @@
 *.json text eol=lf
 *.yml text eol=lf
 data/seed/*.txt text eol=lf
+web/rockblack-license.txt -text
 *.png binary
