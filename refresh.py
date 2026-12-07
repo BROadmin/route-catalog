@@ -4,6 +4,7 @@ import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
+import json
 import re
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -13,6 +14,15 @@ import catalog
 
 
 MAX_BYTES = 2 * 1024 * 1024
+INVENTORY_LIMIT = 12 * 1024 * 1024
+IPLIST_EXPORTS = {
+    f"https://{host}/?format=custom&data={part}&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
+    for host in ("iplist.opencck.org", "beta.iplist.opencck.org")
+    for part in ("cidr4", "cidr6", "domains")
+}
+INVENTORY_EXPORTS = IPLIST_EXPORTS | {"https://russia.iplist.opencck.org/?format=json", "https://impdomain.com/sitemap.xml"}
+INVENTORY_REPOS = {"RockBlack-VPN/ip-address": "main", "v2fly/domain-list-community": "master",
+                   "robocyyp/ip-routes-ru": "main", "hxehex/russia-mobile-internet-whitelist": "main"}
 
 
 def watch_provider(url):
@@ -36,6 +46,11 @@ class CheckedRedirect(HTTPRedirectHandler):
         if watch_provider(req.full_url) != watch_provider(newurl):
             raise ValueError("Источник перенаправил запрос к другому поставщику")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
 
 
 def fetch(url):
@@ -92,6 +107,8 @@ def compare(card, source_bytes, today):
 def check(card, today):
     try:
         urls = card["watch"]
+        if not urls:
+            return card, {"id": card["id"], "name": card["name"], "status": "snapshot"}
         if len(urls) != 2 or [watch_provider(url) for url in urls] != ["rockblack", "impdomain"]:
             raise ValueError("Нужны два независимых входа в согласованном порядке")
         return compare(card, tuple(fetch(url) for url in urls), today)
@@ -109,6 +126,41 @@ def refresh(data, today):
     return result, {"counts": counts, "services": list(report)}
 
 
+def inventory_targets(services):
+    targets = {}
+    for card in services:
+        for ref in card["sources"]:
+            address = ref["url"]
+            if address in INVENTORY_EXPORTS:
+                targets.setdefault(address, set()).add(ref["sha256"])
+            elif card["id"].startswith("feed-") and address.startswith("https://raw.githubusercontent.com/"):
+                parts = urlsplit(address).path.split("/")
+                repo = "/".join(parts[1:3])
+                if len(parts) > 3 and repo in INVENTORY_REPOS and re.fullmatch(r"[a-f0-9]{40}", parts[3]):
+                    targets.setdefault(f"https://api.github.com/repos/{repo}/commits/{INVENTORY_REPOS[repo]}", set()).add(parts[3])
+    return targets
+
+
+def inspect_inventory(target):
+    url, accepted = target
+    entry = {"url": url, "accepted": sorted(accepted)}
+    try:
+        request = Request(url, headers={"User-Agent": "RouteCatalog/1.0"})
+        with build_opener(NoRedirect()).open(request, timeout=15) as response:
+            body = response.read(INVENTORY_LIMIT + 1)
+        if not body or len(body) > INVENTORY_LIMIT:
+            raise ValueError("Пустая или слишком большая выгрузка")
+        if url.startswith("https://api.github.com/"):
+            latest = json.loads(body)["sha"]
+            if not isinstance(latest, str) or not re.fullmatch(r"[a-f0-9]{40}", latest):
+                raise ValueError("Некорректная версия источника")
+        else:
+            latest = catalog.sha256(body)
+        return {**entry, "latest": latest, "status": "unchanged" if latest in accepted else "changed"}
+    except (OSError, ValueError, KeyError) as error:
+        return {**entry, "status": "unavailable", "reason": str(error)[:200]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", type=Path, default=catalog.ROOT / "data" / "catalog.json")
@@ -116,6 +168,8 @@ def main():
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
     result, report = refresh(catalog.load_catalog(args.data), date.today().isoformat())
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        report["inventory"] = list(pool.map(inspect_inventory, sorted(inventory_targets(result["services"]).items())))
     args.output.write_bytes(catalog.json_bytes(result))
     args.report.write_bytes(catalog.json_bytes(report))
     print(report["counts"])

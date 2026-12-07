@@ -31,7 +31,7 @@
   select.control { padding-right: 28px }
   .toggle[aria-expanded=true] { color: var(--green); border-color: #38644f }
   .count { margin-left: 5px; font-size: 12px }
-  .filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; align-items: end; gap: 14px 20px; margin-top: 10px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 9px; background: #101718 }
+  .filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto auto; align-items: end; gap: 14px 20px; margin-top: 10px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 9px; background: #101718 }
   [hidden] { display: none !important }
   .field { font-size: 13px; color: var(--muted); display: grid; gap: 4px }
   .field select { width: 100%; color: var(--text) }

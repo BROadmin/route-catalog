@@ -9,6 +9,7 @@ import unittest
 import zipfile
 
 import catalog
+from tools.expand_catalog import compact_domains, geosite_hosts
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,10 +18,11 @@ ROOT = Path(__file__).resolve().parents[1]
 class CatalogTests(unittest.TestCase):
     def test_exact_roster(self):
         data = catalog.load_catalog(ROOT / "data/catalog.json")
-        self.assertEqual(len(data["services"]), 70)
-        self.assertEqual({group: sum(x["region"] == group for x in data["services"])
-                          for group in ("foreign", "russian")}, {"foreign": 46, "russian": 24})
-        self.assertTrue(all(len(item["sources"]) >= 2 for item in data["services"]))
+        originals = [item for item in data["services"] if item["id"] in catalog.REQUIRED_INITIAL[item["region"]]]
+        self.assertEqual(len(originals), 70)
+        self.assertTrue(all(len(item["sources"]) >= 2 for item in originals))
+        self.assertIn("feed-steam", {item["id"] for item in data["services"]})
+        self.assertIn("feed-2gis", {item["id"] for item in data["services"]})
         self.assertNotIn("service-facetime", {item["id"] for item in data["services"]})
         self.assertNotIn("service-hornet", {item["id"] for item in data["services"]})
 
@@ -37,12 +39,13 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(result["bat"], b"route add 149.154.160.0 mask 255.255.240.0 0.0.0.0\r\n")
 
     def test_build_integrity_and_scope(self):
+        data = catalog.load_catalog(ROOT / "data/catalog.json")
         with tempfile.TemporaryDirectory() as temp:
             target = Path(temp) / "site"
             catalog.build(ROOT / "data/catalog.json", target, ROOT / "web")
             manifest = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
-            self.assertEqual(manifest["counts"], {"foreign": 46, "russian": 24})
-            self.assertEqual(sum(len(x["files"]) for x in manifest["services"]), 210)
+            self.assertEqual(len(manifest["services"]), len(data["services"]))
+            self.assertEqual(sum(manifest["counts"].values()), len(data["services"]))
             for entry in manifest["services"]:
                 for file in entry["files"].values():
                     content = (target / file["path"]).read_bytes()
@@ -50,6 +53,17 @@ class CatalogTests(unittest.TestCase):
                     self.assertEqual(hashlib.sha256(content).hexdigest(), file["sha256"])
             self.assertIn("YouTube_ip.txt", (target / "foreign/index.html").read_text(encoding="utf-8"))
             self.assertIn("Госуслуги", (target / "russian/index.html").read_text(encoding="utf-8"))
+
+    def test_domain_only_and_oversized_ip_export(self):
+        self.assertEqual(catalog.file_bytes([], ["example.org"]), {"domains": b"example.org\n"})
+        prefixes = [f"23.36.{index // 256}.{index % 256}/32" for index in range(catalog.BAT_LIMIT + 1)]
+        self.assertEqual(catalog.file_bytes(prefixes, []).keys(), {"ip"})
+
+    def test_domain_compaction_does_not_invent_suffixes(self):
+        sources = {"test": b"include:other\ninclude:category-wide\nwww.example.org\nregexp:.*\n",
+                   "other": b"domain:example.org\nfull:edge.example.net\nad.example.net @ads\ninclude:test\n",
+                   "category-wide": b"unrelated.com\n"}
+        self.assertEqual(compact_domains(geosite_hosts(sources, "test")), ["edge.example.net", "example.org"])
 
     def test_incomplete_roster_is_rejected(self):
         data = json.loads((ROOT / "data/catalog.json").read_text(encoding="utf-8"))

@@ -107,7 +107,7 @@ jobs:
       - name: Publish the moderation report
         if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources)) && success()
         run: |
-          if python -c 'import json,sys; c=json.load(open(sys.argv[1]))["counts"]; sys.exit(not (c.get("review") or c.get("unavailable")))' "$RUNNER_TEMP/catalog-review.json"; then
+          if python -c 'import json,sys; r=json.load(open(sys.argv[1])); c=r["counts"]; sys.exit(not (c.get("review") or c.get("unavailable") or any(e["status"] != "unchanged" for e in r["inventory"])))' "$RUNNER_TEMP/catalog-review.json"; then
             if git ls-remote --exit-code origin refs/heads/catalog-review; then
               git fetch --no-tags origin refs/heads/catalog-review
               git worktree add --detach "$RUNNER_TEMP/catalog-review" FETCH_HEAD

@@ -7,6 +7,7 @@ const query = get("query");
 const sort = get("sort");
 const category = get("category");
 const format = get("format");
+const provider = get("provider");
 const ipv6 = get("ipv6");
 const toggle = get("toggle");
 const filters = get("filters");
@@ -28,7 +29,7 @@ function alphabetical(a, b) {
 const compare = {
   name: alphabetical,
   updated: (a, b) => b.dataset.updated.localeCompare(a.dataset.updated) || alphabetical(a, b),
-  size: (a, b) => Number(a.dataset.batSize) - Number(b.dataset.batSize) || alphabetical(a, b),
+  size: (a, b) => (Number(a.dataset.batSize) || Infinity) - (Number(b.dataset.batSize) || Infinity) || alphabetical(a, b),
 };
 
 function expand(value) {
@@ -39,7 +40,8 @@ function expand(value) {
 function restore() {
   const params = new URLSearchParams(location.search);
   query.value = (params.get("q") || "").slice(0, 160);
-  for (const [select, key, fallback] of [[category, "category", ""], [format, "format", ""], [sort, "sort", "name"]]) {
+  for (const [select, key, fallback] of [[category, "category", ""], [format, "format", ""],
+                                         [provider, "provider", ""], [sort, "sort", "name"]]) {
     const value = params.get(key);
     select.value = Array.from(select.options).some(option => option.value === value) ? value : fallback;
   }
@@ -49,6 +51,7 @@ function restore() {
 function parameters() {
   const params = new URLSearchParams();
   for (const [key, value] of [["q", query.value.trim()], ["category", category.value], ["format", format.value],
+                              ["provider", provider.value],
                               ["ip", ipv6.checked ? "ipv6" : ""], ["sort", sort.value === "name" ? "" : sort.value]]) {
     if (value) params.set(key, value);
   }
@@ -57,13 +60,14 @@ function parameters() {
 
 function render() {
   const term = normalize(query.value);
-  const applied = Number(Boolean(category.value)) + Number(Boolean(format.value)) + Number(ipv6.checked);
+  const applied = [category.value, format.value, provider.value, ipv6.checked].filter(Boolean).length;
   get("filter-count").textContent = applied ? "(" + applied + ")" : "";
   let matches = 0;
   for (const row of rows) {
     const item = row.dataset;
     row.hidden = !(item.search.includes(term) && (!category.value || item.category === category.value)
       && (!format.value || item.formats.split(" ").includes(format.value))
+      && (!provider.value || item.providers.split(" ").includes(provider.value))
       && (!ipv6.checked || item.ipv6 === "true"));
     if (!row.hidden) matches++;
   }
@@ -98,10 +102,10 @@ expand(matchMedia("(min-width: 701px)").matches);
 render();
 toggle.addEventListener("click", () => expand(filters.hidden));
 query.addEventListener("input", () => change("replace"));
-for (const input of [sort, category, format, ipv6]) input.addEventListener("change", () => change("push"));
+for (const input of [sort, category, format, provider, ipv6]) input.addEventListener("change", () => change("push"));
 for (const button of reset) {
   button.addEventListener("click", () => {
-    category.value = format.value = "";
+    category.value = format.value = provider.value = "";
     ipv6.checked = false;
     change("push");
     if (empty.hidden && button.closest("#empty")) query.focus();

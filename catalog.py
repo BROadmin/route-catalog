@@ -36,6 +36,11 @@ REQUIRED_INITIAL = {
     """.split()),
 }
 FORMATS = {"bat": ("BAT", ".bat"), "domains": ("Домены TXT", "_domen.txt"), "ip": ("IP-сети TXT", "_ip.txt")}
+PROVIDERS = {"rockblack": "RockBlack", "impdomain": "impDomain", "iplist": "iplist", "v2fly": "V2Fly",
+             "robocyyp": "IP Routes RU", "hxehex": "Mobile Internet Whitelist", "github": "GitHub",
+             "telegram": "Telegram", "zoom": "Zoom"}
+LICENSES = ("rockblack-license.txt", "iplist-license.txt", "v2fly-license.txt", "robocyyp-license.txt", "hxehex-license.txt")
+BAT_LIMIT = 1024
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,62}\Z")
 STEM = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,62}\Z")
 DOMAIN = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\Z")
@@ -112,13 +117,16 @@ def file_bytes(prefixes, domains):
     hostnames = sorted({canonical_domain(domain) for domain in domains})
     bat = [f"route add {net.network_address} mask {net.netmask} 0.0.0.0\r\n"
            for net in networks if net.version == 4]
-    if not bat or not hostnames:
-        raise ValueError("Для публикации требуются IPv4 BAT и список доменов")
-    return {
-        "bat": "".join(bat).encode("ascii"),
-        "domains": "".join(domain + "\n" for domain in hostnames).encode("ascii"),
-        "ip": "".join(str(net) + "\n" for net in networks).encode("ascii"),
-    }
+    files = {}
+    if 0 < len(bat) <= BAT_LIMIT:
+        files["bat"] = "".join(bat).encode("ascii")
+    if hostnames:
+        files["domains"] = "".join(domain + "\n" for domain in hostnames).encode("ascii")
+    if networks:
+        files["ip"] = "".join(str(net) + "\n" for net in networks).encode("ascii")
+    if not files:
+        raise ValueError("Карточка не содержит маршрутов или доменов")
+    return files
 
 
 def validate(raw):
@@ -155,9 +163,10 @@ def validate(raw):
             if not re.fullmatch(r"[a-f0-9]{64}", source["sha256"]):
                 raise ValueError(f"Некорректная контрольная сумма источника: {card_id}")
             providers.add(source["provider"])
-        if len(providers) < 2:
-            raise ValueError(f"Нужны два источника: {card_id}")
-        file_bytes(service["prefixes"], service["domains"])
+        files = file_bytes(service["prefixes"], service["domains"])
+        if not providers or (card_id in REQUIRED_INITIAL[region] and
+                             (len(providers) < 2 or files.keys() != FORMATS.keys())):
+            raise ValueError(f"Неполный комплект исходной карточки: {card_id}")
     return raw
 
 
@@ -176,6 +185,8 @@ def make_manifest(data, destination):
         families = sorted({public_prefix(prefix).version for prefix in service["prefixes"]})
         files = {}
         for key, (label, suffix) in FORMATS.items():
+            if key not in contents:
+                continue
             path = relative_path(service, suffix)
             saved = destination / path
             saved.parent.mkdir(parents=True, exist_ok=True)
@@ -186,7 +197,7 @@ def make_manifest(data, destination):
             **{key: service[key] for key in ("id", "slug", "region", "name", "description", "category",
                                              "aliases", "updated", "sources")},
             "hosts": sorted({canonical_domain(domain) for domain in service["domains"]}),
-            "families": families, "bat_families": [4], "files": files,
+            "families": families, "bat_families": [4] if "bat" in files else [], "files": files,
         })
     counts = dict(Counter(entry["region"] for entry in entries))
     return {"schema": 1, "version": sha256(json_bytes(entries))[:16], "counts": counts, "services": entries}
@@ -206,9 +217,10 @@ def row(entry, base):
         "data-search": " ".join([entry["name"], *entry["aliases"], *entry["hosts"]]),
         "data-category": entry["category"],
         "data-updated": entry["updated"],
-        "data-bat-size": str(files["bat"]["bytes"]),
+        "data-bat-size": str(files.get("bat", {}).get("bytes", 0)),
         "data-ipv6": str(6 in entry["families"]).lower(),
         "data-formats": " ".join(files),
+        "data-providers": " ".join(sorted({source["provider"] for source in entry["sources"]})),
     }
     attrs = " ".join(f'{key}="{h(value, quote=True)}"' for key, value in attributes.items())
     links = "".join(
@@ -218,10 +230,17 @@ def row(entry, base):
     )
     sizes = " · ".join(f'{item["label"]} {display_bytes(item["bytes"])}' for item in files.values())
     versions = " и ".join("IPv" + str(family) for family in entry["families"])
+    sources = []
+    for kind in sorted({source["provider"] for source in entry["sources"]}):
+        url = next(source["url"] for source in entry["sources"] if source["provider"] == kind)
+        sources.append(f'<a href="{h(url, quote=True)}">{h(PROVIDERS.get(kind, kind))}</a>')
+    networks = f'<p>IP TXT — {versions}</p>' if versions else ""
+    if 4 in entry["families"] and "bat" not in files:
+        networks += f'<p>Список превышает {BAT_LIMIT} строк для импорта BAT.</p>'
     return (
         f'<li class="route" {attrs}><div class="summary"><h2><a href="#{entry["slug"]}">{name}</a></h2>'
         f'<p>{h(entry["description"])}</p><details class="route-details"><summary>О файлах</summary>'
-        f'<p>{h(sizes)}</p><p>IP TXT — {versions} · BAT — IPv4</p>'
+        f'<p>{h(sizes)}</p>{networks}<p>{" · ".join(sources)}</p>'
         f'<p>Изменено <time datetime="{entry["updated"]}">{entry["updated"]}</time></p>'
         f'</details></div><div class="actions">{links}</div></li>'
     )
@@ -238,8 +257,10 @@ def render_page(template, manifest, region, base, repo):
                     f'{label} <span>{manifest["counts"][key]}</span></a>')
     categories = "".join(f"<option>{h(name)}</option>" for name in sorted(
         {item["category"] for item in manifest["services"]}))
+    providers = "".join(f'<option value="{h(kind, quote=True)}">{h(PROVIDERS.get(kind, kind))}</option>' for kind in sorted(
+        {source["provider"] for item in entries for source in item["sources"]}))
     github = f'<a class="text-button" href="https://github.com/{repo}/tree/catalog-data">GitHub ↗</a>' if repo else ""
-    return template.substitute(base=base, region=region, tabs="".join(tabs), categories=categories, github=github,
+    return template.substitute(base=base, region=region, tabs="".join(tabs), categories=categories, providers=providers, github=github,
                                count=len(entries), rows="\n".join(row(item, base) for item in entries))
 
 
@@ -253,10 +274,11 @@ def verify(output):
         for region, required in REQUIRED_INITIAL.items()
     ):
         raise ValueError("Состав карточек в выпуске неполный")
-    expected = {"manifest.json", "index.html", "style.css", "app.js", "rockblack-license.txt", ".nojekyll",
+    expected = {"manifest.json", "index.html", "style.css", "app.js", *LICENSES, ".nojekyll",
                 "foreign/index.html", "russian/index.html"}
     for entry in manifest["services"]:
-        if set(entry["files"]) != FORMATS.keys():
+        if (not entry["files"] or not set(entry["files"]) <= FORMATS.keys() or
+                (entry["id"] in REQUIRED_INITIAL[entry["region"]] and entry["files"].keys() != FORMATS.keys())):
             raise ValueError(f'Карточка без полного набора файлов: {entry["id"]}')
         loaded = {}
         for key, file in entry["files"].items():
@@ -270,8 +292,8 @@ def verify(output):
                 raise ValueError(f"Контрольная сумма не совпала: {path}")
             loaded[key] = content
             expected.add(path)
-        rebuilt = file_bytes(loaded["ip"].decode("ascii").splitlines(),
-                             loaded["domains"].decode("ascii").splitlines())
+        rebuilt = file_bytes(loaded.get("ip", b"").decode("ascii").splitlines(),
+                             loaded.get("domains", b"").decode("ascii").splitlines())
         if rebuilt != loaded:
             raise ValueError(f'Выгрузки карточки отличаются: {entry["id"]}')
     actual = {file.relative_to(output).as_posix() for file in output.rglob("*")
@@ -294,7 +316,7 @@ def build(data_path, output, web, repo=""):
         manifest = make_manifest(data, staged)
         (staged / "manifest.json").write_bytes(json_bytes(manifest))
         (staged / ".nojekyll").touch()
-        for asset in ("style.css", "app.js", "rockblack-license.txt"):
+        for asset in ("style.css", "app.js", *LICENSES):
             shutil.copyfile(web / asset, staged / asset)
         template = Template((web / "page.html").read_text(encoding="utf-8"))
         for region in REGIONS:

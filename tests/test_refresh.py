@@ -59,6 +59,18 @@ class RefreshTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 refresh.watch_provider(bad)
 
+    def test_snapshot_uses_bounded_inventory_without_marking_card_unavailable(self):
+        item = {**card(), "id": "feed-example", "name": "Example", "watch": []}
+        pins = "f" * 40
+        item["sources"] = [{"url": f"https://raw.githubusercontent.com/v2fly/domain-list-community/{pins}/data/example"},
+                           {"url": "https://impdomain.com/sitemap.xml", "sha256": "1" * 64},
+                           {"url": "https://impdomain.com/sitemap.xml?other", "sha256": "2" * 64}]
+        self.assertEqual(refresh.check(item, "2026-12-07")[1]["status"], "snapshot")
+        self.assertEqual(refresh.inventory_targets([item]), {
+            "https://api.github.com/repos/v2fly/domain-list-community/commits/master": {pins},
+            "https://impdomain.com/sitemap.xml": {"1" * 64},
+        })
+
 
 if __name__ == "__main__":
     unittest.main()

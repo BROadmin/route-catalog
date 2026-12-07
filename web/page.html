@@ -32,6 +32,7 @@
     <div class="filters" id="filters" hidden>
       <label class="field">Категория<select id="category" class="control"><option value="">Все категории</option>${categories}</select></label>
       <label class="field">Формат файла<select id="format" class="control"><option value="">Все форматы</option><option value="bat">BAT</option><option value="domains">Домены TXT</option><option value="ip">IP-сети TXT</option></select></label>
+      <label class="field">Источник<select id="provider" class="control"><option value="">Все источники</option>${providers}</select></label>
       <label class="check"><input id="ipv6" type="checkbox">IPv6 в IP-списке</label>
       <button type="button" class="text-button" data-reset>Сбросить фильтры</button>
     </div>
@@ -42,7 +43,8 @@
       <summary>Как загрузить на роутер</summary>
       <p>Для IPv4-маршрутов скачайте BAT. В веб-интерфейсе роутера откройте «Маршрутизация», выберите загрузку из файла и укажите нужный интерфейс.</p>
       <p>«Домены TXT» содержит список имён, а «IP-сети TXT» — сети IPv4 и подтверждённые IPv6 в формате CIDR, по одной на строку.</p>
-      <p><a href="${base}manifest.json">Манифест файлов и SHA-256</a> · <a href="${base}rockblack-license.txt">Лицензия источника RockBlack</a></p>
+      <p><a href="${base}manifest.json">Манифест файлов и SHA-256</a></p>
+      <p>Лицензии данных <a href="${base}rockblack-license.txt">RockBlack</a> · <a href="${base}iplist-license.txt">iplist</a> · <a href="${base}v2fly-license.txt">V2Fly</a> · <a href="${base}robocyyp-license.txt">IP Routes RU</a> · <a href="${base}hxehex-license.txt">Mobile Internet Whitelist</a></p>
     </details></footer>
   </main>
 </div>
