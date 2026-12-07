@@ -70,6 +70,11 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(len(adobe["bat_parts"]), 1)
             self.assertTrue(all(len((target / part["path"]).read_bytes().splitlines()) <= catalog.BAT_LIMIT
                                 for part in [adobe["files"]["bat"], *adobe["bat_parts"]]))
+            adobe_row = re.search(r'<li class="route" id="adobe".+?</li>', foreign).group()
+            bat_size = sum(part["bytes"] for part in [adobe["files"]["bat"], *adobe["bat_parts"]])
+            self.assertIn(f'data-bat-size="{bat_size}"', adobe_row)
+            self.assertEqual(re.findall(r'download aria-label="[^"]+">([^<]+)</a>', adobe_row),
+                             ["BAT 1/2", "BAT 2/2", "Домены TXT", "IP-сети TXT"])
             self.assertNotIn('class="route" id="adobe-activation"', foreign)
             self.assertIn('class="route-alias" id="adobe-activation"', foreign)
 

@@ -326,6 +326,8 @@ def display_bytes(size):
 def row(entry, base):
     h = html.escape
     files = entry["files"]
+    bat_parts = entry.get("bat_parts", [])
+    bat_size = files.get("bat", {}).get("bytes", 0) + sum(part["bytes"] for part in bat_parts)
     name = h(entry["name"])
     attributes = {
         "id": entry.get("anchor", entry["slug"]),
@@ -333,14 +335,18 @@ def row(entry, base):
         "data-search": " ".join([entry["name"], *entry["aliases"], *entry["hosts"]]),
         "data-category": entry["category"],
         "data-updated": entry["updated"],
-        "data-bat-size": str(files.get("bat", {}).get("bytes", 0)),
+        "data-bat-size": str(bat_size),
         "data-ipv4": str(4 in entry["families"]).lower(),
         "data-ipv6": str(6 in entry["families"]).lower(),
         "data-formats": " ".join(files),
         "data-providers": " ".join(sorted({source["provider"] for source in entry["sources"]})),
     }
     attrs = " ".join(f'{key}="{h(value, quote=True)}"' for key, value in attributes.items())
-    downloads = list(files.items()) + [("bat", item) for item in entry.get("bat_parts", [])]
+    downloads = []
+    for kind, file in files.items():
+        downloads.append((kind, file))
+        if kind == "bat":
+            downloads.extend((kind, part) for part in bat_parts)
     links = "".join(
         f'<a class="file{" primary" if kind == "bat" else ""}" href="{h(base + item["path"])}" '
         f'download aria-label="Скачать {h(item["label"])} для {name}">{h(item["label"])}</a>'
@@ -353,7 +359,7 @@ def row(entry, base):
     bat_left = records["bat"]
     for kind, item in downloads:
         count = counts[kind]
-        if kind == "bat" and entry.get("bat_parts"):
+        if kind == "bat" and bat_parts:
             part_count = min(BAT_LIMIT, bat_left)
             bat_left -= part_count
             count = f"{part_count} IPv4"
@@ -364,7 +370,7 @@ def row(entry, base):
         stats.append('<p>Включены адреса из DNS-снимков. Они могут меняться и использоваться несколькими сайтами.</p>')
     anchors = "".join(f'<span class="route-alias" id="{h(alias, quote=True)}" aria-hidden="true"></span>'
                       for alias in entry.get("anchors", []))
-    split = " split" if entry.get("bat_parts") else ""
+    split = " split" if bat_parts else ""
     return (
         f'<li class="route" {attrs}><div class="summary">{anchors}<h2><a href="#{attributes["id"]}">{name}</a></h2>'
         f'<p>{h(entry["description"])}</p><details class="route-details"><summary>О файлах</summary>'
