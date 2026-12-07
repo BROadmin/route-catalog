@@ -129,6 +129,13 @@ def file_bytes(prefixes, domains):
     return files
 
 
+def record_counts(files):
+    ip_records = files.get("ip", b"").splitlines()
+    ipv6 = sum(b":" in value for value in ip_records)
+    return {"bat": files.get("bat", b"").count(b"\n"), "domains": files.get("domains", b"").count(b"\n"),
+            "ipv4": len(ip_records) - ipv6, "ipv6": ipv6}
+
+
 def validate(raw):
     if raw.get("schema") != 1 or not isinstance(raw.get("services"), list):
         raise ValueError("Неподдерживаемая схема каталога")
@@ -178,11 +185,19 @@ def relative_path(entry, suffix):
     return f"{entry['region']}/{entry['slug']}/{entry['stem']}{suffix}"
 
 
+def display_name(name):
+    for index, character in enumerate(name):
+        if character.isalpha():
+            return name[:index] + character.upper() + name[index + 1:]
+    return name
+
+
 def make_manifest(data, destination):
     entries = []
     for service in data["services"]:
         contents = file_bytes(service["prefixes"], service["domains"])
-        families = sorted({public_prefix(prefix).version for prefix in service["prefixes"]})
+        records = record_counts(contents)
+        families = [family for family in (4, 6) if records[f"ipv{family}"]]
         files = {}
         for key, (label, suffix) in FORMATS.items():
             if key not in contents:
@@ -194,10 +209,11 @@ def make_manifest(data, destination):
             files[key] = {"path": path, "bytes": len(contents[key]), "sha256": sha256(contents[key]),
                           "label": label}
         entries.append({
-            **{key: service[key] for key in ("id", "slug", "region", "name", "description", "category",
+            **{key: service[key] for key in ("id", "slug", "region", "description", "category",
                                              "aliases", "updated", "sources")},
+            "name": display_name(service["name"]),
             "hosts": sorted({canonical_domain(domain) for domain in service["domains"]}),
-            "families": families, "bat_families": [4] if "bat" in files else [], "files": files,
+            "families": families, "bat_families": [4] if "bat" in files else [], "files": files, "records": records,
         })
     counts = dict(Counter(entry["region"] for entry in entries))
     return {"schema": 1, "version": sha256(json_bytes(entries))[:16], "counts": counts, "services": entries}
@@ -218,6 +234,7 @@ def row(entry, base):
         "data-category": entry["category"],
         "data-updated": entry["updated"],
         "data-bat-size": str(files.get("bat", {}).get("bytes", 0)),
+        "data-ipv4": str(4 in entry["families"]).lower(),
         "data-ipv6": str(6 in entry["families"]).lower(),
         "data-formats": " ".join(files),
         "data-providers": " ".join(sorted({source["provider"] for source in entry["sources"]})),
@@ -228,19 +245,17 @@ def row(entry, base):
         f'download aria-label="Скачать {h(item["label"])} для {name}">{h(item["label"])}</a>'
         for kind, item in files.items()
     )
-    sizes = " · ".join(f'{item["label"]} {display_bytes(item["bytes"])}' for item in files.values())
-    versions = " и ".join("IPv" + str(family) for family in entry["families"])
-    sources = []
-    for kind in sorted({source["provider"] for source in entry["sources"]}):
-        url = next(source["url"] for source in entry["sources"] if source["provider"] == kind)
-        sources.append(f'<a href="{h(url, quote=True)}">{h(PROVIDERS.get(kind, kind))}</a>')
-    networks = f'<p>IP TXT — {versions}</p>' if versions else ""
+    records = entry["records"]
+    counts = {"bat": f'{records["bat"]} IPv4', "domains": f'записей {records["domains"]}',
+              "ip": f'{records["ipv4"]} IPv4 · {records["ipv6"]} IPv6'}
+    stats = "".join(f'<p>{h(item["label"])} · {counts[kind]} · {display_bytes(item["bytes"])}</p>'
+                    for kind, item in files.items())
     if 4 in entry["families"] and "bat" not in files:
-        networks += f'<p>Список превышает {BAT_LIMIT} строк для импорта BAT.</p>'
+        stats += f'<p>Список превышает {BAT_LIMIT} строк для импорта BAT.</p>'
     return (
         f'<li class="route" {attrs}><div class="summary"><h2><a href="#{entry["slug"]}">{name}</a></h2>'
         f'<p>{h(entry["description"])}</p><details class="route-details"><summary>О файлах</summary>'
-        f'<p>{h(sizes)}</p>{networks}<p>{" · ".join(sources)}</p>'
+        f'{stats}'
         f'<p>Изменено <time datetime="{entry["updated"]}">{entry["updated"]}</time></p>'
         f'</details></div><div class="actions">{links}</div></li>'
     )
@@ -296,6 +311,8 @@ def verify(output):
                              loaded.get("domains", b"").decode("ascii").splitlines())
         if rebuilt != loaded:
             raise ValueError(f'Выгрузки карточки отличаются: {entry["id"]}')
+        if "records" in entry and entry["records"] != record_counts(loaded):
+            raise ValueError(f'Счётчики карточки отличаются: {entry["id"]}')
     actual = {file.relative_to(output).as_posix() for file in output.rglob("*")
               if file.is_file() and file != output / ".git"}
     if actual != expected:

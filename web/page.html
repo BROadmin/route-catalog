@@ -31,9 +31,14 @@
     </div>
     <div class="filters" id="filters" hidden>
       <label class="field">Категория<select id="category" class="control"><option value="">Все категории</option>${categories}</select></label>
-      <label class="field">Формат файла<select id="format" class="control"><option value="">Все форматы</option><option value="bat">BAT</option><option value="domains">Домены TXT</option><option value="ip">IP-сети TXT</option></select></label>
       <label class="field">Источник<select id="provider" class="control"><option value="">Все источники</option>${providers}</select></label>
-      <label class="check"><input id="ipv6" type="checkbox">IPv6 в IP-списке</label>
+      <fieldset class="file-filters"><legend>Содержимое</legend><div class="file-options">
+        <label class="check"><input id="filter-bat" type="checkbox" value="bat">BAT</label>
+        <label class="check"><input id="filter-domains" type="checkbox" value="domains">Домены</label>
+        <label class="check"><input id="filter-ip" type="checkbox" value="ip">IP TXT</label>
+        <label class="check"><input id="ipv4" type="checkbox" value="ipv4">IPv4</label>
+        <label class="check"><input id="ipv6" type="checkbox" value="ipv6">IPv6</label>
+      </div></fieldset>
       <button type="button" class="text-button" data-reset>Сбросить фильтры</button>
     </div>
     <p id="results" class="results" role="status">Наборов: ${count}</p>

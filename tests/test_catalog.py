@@ -2,6 +2,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -51,13 +52,25 @@ class CatalogTests(unittest.TestCase):
                     content = (target / file["path"]).read_bytes()
                     self.assertEqual(len(content), file["bytes"])
                     self.assertEqual(hashlib.sha256(content).hexdigest(), file["sha256"])
-            self.assertIn("YouTube_ip.txt", (target / "foreign/index.html").read_text(encoding="utf-8"))
+            foreign = (target / "foreign/index.html").read_text(encoding="utf-8")
+            self.assertIn("YouTube_ip.txt", foreign)
+            details = re.findall(r'<details class="route-details">(.*?)</details>', foreign)
+            self.assertEqual(len(details), manifest["counts"]["foreign"])
+            self.assertTrue(all("<a " not in detail for detail in details))
+            telegram = next(entry for entry in manifest["services"] if entry["id"] == "telegram")
+            self.assertIn(f'{telegram["records"]["ipv4"]} IPv4 · {telegram["records"]["ipv6"]} IPv6', foreign)
             self.assertIn("Госуслуги", (target / "russian/index.html").read_text(encoding="utf-8"))
 
     def test_domain_only_and_oversized_ip_export(self):
         self.assertEqual(catalog.file_bytes([], ["example.org"]), {"domains": b"example.org\n"})
         prefixes = [f"23.36.{index // 256}.{index % 256}/32" for index in range(catalog.BAT_LIMIT + 1)]
         self.assertEqual(catalog.file_bytes(prefixes, []).keys(), {"ip"})
+
+    def test_record_counts_and_initial_letter(self):
+        files = catalog.file_bytes(["149.154.160.0/20", "2001:b28:f23d::/48"], ["Telegram.org", "telegram.org"])
+        self.assertEqual(catalog.record_counts(files), {"bat": 1, "domains": 1, "ipv4": 1, "ipv6": 1})
+        for before, after in (("telegram", "Telegram"), ("яндекс", "Яндекс"), ("GitHub", "GitHub"), ("4pda", "4Pda")):
+            self.assertEqual(catalog.display_name(before), after)
 
     def test_domain_compaction_does_not_invent_suffixes(self):
         sources = {"test": b"include:other\ninclude:category-wide\nwww.example.org\nregexp:.*\n",

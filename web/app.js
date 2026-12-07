@@ -6,9 +6,13 @@ const rows = Array.from(list.children);
 const query = get("query");
 const sort = get("sort");
 const category = get("category");
-const format = get("format");
 const provider = get("provider");
-const ipv6 = get("ipv6");
+const choices = {
+  format: [get("filter-bat"), get("filter-domains"), get("filter-ip")],
+  ip: [get("ipv4"), get("ipv6")],
+};
+const checks = Object.values(choices).flat();
+const selected = group => choices[group].filter(input => input.checked).map(input => input.value);
 const toggle = get("toggle");
 const filters = get("filters");
 const empty = get("empty");
@@ -40,19 +44,21 @@ function expand(value) {
 function restore() {
   const params = new URLSearchParams(location.search);
   query.value = (params.get("q") || "").slice(0, 160);
-  for (const [select, key, fallback] of [[category, "category", ""], [format, "format", ""],
-                                         [provider, "provider", ""], [sort, "sort", "name"]]) {
+  for (const [select, key, fallback] of [[category, "category", ""], [provider, "provider", ""], [sort, "sort", "name"]]) {
     const value = params.get(key);
     select.value = Array.from(select.options).some(option => option.value === value) ? value : fallback;
   }
-  ipv6.checked = params.get("ip") === "ipv6";
+  for (const [key, inputs] of Object.entries(choices)) {
+    const values = (params.get(key) || "").split(",");
+    for (const input of inputs) input.checked = values.includes(input.value);
+  }
 }
 
 function parameters() {
   const params = new URLSearchParams();
-  for (const [key, value] of [["q", query.value.trim()], ["category", category.value], ["format", format.value],
-                              ["provider", provider.value],
-                              ["ip", ipv6.checked ? "ipv6" : ""], ["sort", sort.value === "name" ? "" : sort.value]]) {
+  for (const [key, value] of [["q", query.value.trim()], ["category", category.value], ["provider", provider.value],
+                              ["format", selected("format").join(",")], ["ip", selected("ip").join(",")],
+                              ["sort", sort.value === "name" ? "" : sort.value]]) {
     if (value) params.set(key, value);
   }
   return params.toString();
@@ -60,15 +66,17 @@ function parameters() {
 
 function render() {
   const term = normalize(query.value);
-  const applied = [category.value, format.value, provider.value, ipv6.checked].filter(Boolean).length;
+  const formats = selected("format");
+  const families = selected("ip");
+  const applied = formats.length + families.length + [category.value, provider.value].filter(Boolean).length;
   get("filter-count").textContent = applied ? "(" + applied + ")" : "";
   let matches = 0;
   for (const row of rows) {
     const item = row.dataset;
     row.hidden = !(item.search.includes(term) && (!category.value || item.category === category.value)
-      && (!format.value || item.formats.split(" ").includes(format.value))
+      && formats.every(format => item.formats.split(" ").includes(format))
       && (!provider.value || item.providers.split(" ").includes(provider.value))
-      && (!ipv6.checked || item.ipv6 === "true"));
+      && families.every(family => item[family] === "true"));
     if (!row.hidden) matches++;
   }
   const sorting = compare[sort.value];
@@ -102,11 +110,11 @@ expand(matchMedia("(min-width: 701px)").matches);
 render();
 toggle.addEventListener("click", () => expand(filters.hidden));
 query.addEventListener("input", () => change("replace"));
-for (const input of [sort, category, format, provider, ipv6]) input.addEventListener("change", () => change("push"));
+for (const input of [sort, category, provider, ...checks]) input.addEventListener("change", () => change("push"));
 for (const button of reset) {
   button.addEventListener("click", () => {
-    category.value = format.value = provider.value = "";
-    ipv6.checked = false;
+    category.value = provider.value = "";
+    for (const input of checks) input.checked = false;
     change("push");
     if (empty.hidden && button.closest("#empty")) query.focus();
   });

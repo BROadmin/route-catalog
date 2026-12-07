@@ -121,7 +121,42 @@ jobs:
           printf 'Pages artifact %s did not become visible for run %s\n' "$PAGES_ARTIFACT_ID" "$GITHUB_RUN_ID" >&2
           exit 1
       - id: deployment
-        uses: actions/deploy-pages@v4
+        name: Deploy the verified Pages artifact
+        uses: actions/github-script@v8
+        env:
+          PAGES_ARTIFACT_ID: ${{ steps.upload-pages.outputs.artifact_id }}
+        with:
+          script: |
+            const artifact = Number(process.env.PAGES_ARTIFACT_ID);
+            if (!Number.isSafeInteger(artifact) || artifact < 1) throw new Error('Invalid Pages artifact ID');
+            let deployment;
+            try {
+              const {data} = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
+                ...context.repo,
+                artifact_id: artifact,
+                environment: 'github-pages',
+                pages_build_version: context.sha,
+                oidc_token: await core.getIDToken(),
+              });
+              deployment = data;
+            } catch (error) {
+              throw new Error(`Could not create Pages deployment (HTTP ${error.status ?? 'unavailable'})`);
+            }
+            if (!deployment.id || !deployment.page_url) throw new Error('Invalid Pages deployment response');
+            for (let attempt = 0; attempt < 60; attempt++) {
+              const {data} = await github.request('GET /repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}', {
+                ...context.repo, pages_deployment_id: deployment.id,
+              });
+              if (data.status === 'succeed') {
+                core.setOutput('page_url', deployment.page_url);
+                return;
+              }
+              if (/^deployment_(failed|perms_error|content_failed|cancelled|lost)$/.test(data.status)) {
+                throw new Error(`Pages deployment ${deployment.id} ended with ${data.status}`);
+              }
+              if (attempt < 59) await new Promise(resolve => setTimeout(resolve, 5000));
+            }
+            throw new Error(`Pages deployment ${deployment.id} did not finish in time`);
       - name: Publish the moderation report
         if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources)) && success()
         run: |
