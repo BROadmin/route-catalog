@@ -1,8 +1,12 @@
 import hashlib
+import io
 import json
 from pathlib import Path
+import shutil
+import subprocess
 import tempfile
 import unittest
+import zipfile
 
 import catalog
 
@@ -59,6 +63,27 @@ class CatalogTests(unittest.TestCase):
             path.write_text(json.dumps(data), encoding="utf-8")
             with self.assertRaises(ValueError):
                 catalog.load_catalog(path)
+
+    @unittest.skipUnless(shutil.which("git"), "Нужен Git")
+    def test_mirror_keeps_lf_and_crlf(self):
+        contents = catalog.file_bytes(["149.154.160.0/20"], ["telegram.org"])
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(path), *args], stderr=subprocess.STDOUT)
+
+            git("init", "--initial-branch=catalog-data")
+            git("config", "core.autocrlf", "true")
+            for kind, body in contents.items():
+                (path / (kind + ".txt")).write_bytes(body)
+            git("-c", "core.autocrlf=false", "add", "--all")
+            git("-c", "user.name=Catalog test", "-c", "user.email=catalog-test@example.invalid",
+                "commit", "--no-gpg-sign", "-m", "Verify files")
+            data = git("-c", "core.autocrlf=false", "archive", "--format=zip", "HEAD")
+            with zipfile.ZipFile(io.BytesIO(data)) as archive:
+                for kind, body in contents.items():
+                    self.assertEqual(archive.read(kind + ".txt"), body)
 
 
 if __name__ == "__main__":

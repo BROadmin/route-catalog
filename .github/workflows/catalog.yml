@@ -91,7 +91,7 @@ jobs:
           if ! git -C "$RUNNER_TEMP/catalog-mirror" diff --cached --quiet; then
             git -C "$RUNNER_TEMP/catalog-mirror" commit -m "Publish verified route files"
             mkdir "$RUNNER_TEMP/catalog-mirror-tree"
-            git -C "$RUNNER_TEMP/catalog-mirror" archive HEAD | tar -x -C "$RUNNER_TEMP/catalog-mirror-tree"
+            git -C "$RUNNER_TEMP/catalog-mirror" -c core.autocrlf=false archive HEAD | tar -x -C "$RUNNER_TEMP/catalog-mirror-tree"
             python catalog.py verify "$RUNNER_TEMP/catalog-mirror-tree"
             git -C "$RUNNER_TEMP/catalog-mirror" push origin HEAD:refs/heads/catalog-data
           fi
