@@ -1,0 +1,1712 @@
+{
+  "counts": {
+    "review": 34,
+    "unavailable": 5,
+    "unchanged": 31
+  },
+  "services": [
+    {
+      "confirmed": 0,
+      "disputed": [
+        "18.66.147.59/32",
+        "18.66.147.62/32",
+        "18.66.147.87/32",
+        "18.66.147.97/32"
+      ],
+      "id": "service-warehouse",
+      "name": "3D Warehouse (SketchUp)",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "23d82c6ea2315b1a024b2a8557b1b4d1c7de658570821312805b4c17a5beb3dc",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/3dwarehouse.sketchup.com/3dwarehouse.sketchup.com.bat"
+        },
+        {
+          "sha256": "a3e0fa92e1d940b0e1b768ed284d83d8c6cda76799ac2947a2897321c07c1809",
+          "url": "https://impdomain.com/api/v1/services/3dwarehouse.sketchup.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [
+        "23.36.163.27/32",
+        "23.50.131.121/32"
+      ],
+      "id": "service-adobe",
+      "name": "Adobe",
+      "new_count": 1,
+      "new_sample": [
+        "185.225.250.0/24"
+      ],
+      "sources": [
+        {
+          "sha256": "b7305f90c22a87c252523aa5a0fab1bf7faf97b3543e26e775740d508dc76b04",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/adobe/adobe.bat"
+        },
+        {
+          "sha256": "4952136d14b34371b62fe6d998d6b0fed6f2ec9225552501b5956461f63e46b5",
+          "url": "https://impdomain.com/api/v1/services/adobe.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [
+        "104.18.30.170/32",
+        "104.18.31.170/32"
+      ],
+      "id": "service-anydesk",
+      "name": "AnyDesk",
+      "new_count": 2,
+      "new_sample": [
+        "8.6.112.0/24",
+        "8.47.69.0/24"
+      ],
+      "sources": [
+        {
+          "sha256": "065b95fff6f05db294bb6bc157d21b8762f2256236201123d9293cedef581447",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/anydesk/anydesk.bat"
+        },
+        {
+          "sha256": "c9da30b3d59f7ff4d5f1606f17bd71f86ea183af62a4fdb9127c7a4a968860b8",
+          "url": "https://impdomain.com/api/v1/services/anydesk.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [
+        "23.21.189.113/32"
+      ],
+      "id": "service-autodesk",
+      "name": "Autodesk",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "94ba4da6fa2931debbaba2a34b1121989d7f975e6a3117f742b8e7f1f361bd23",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Autodesk/autodesk.bat"
+        },
+        {
+          "sha256": "215e076c4e7cfc0ab05e4e18d81361b1d766670c0f4fc335fb94514ff6c0fda3",
+          "url": "https://impdomain.com/api/v1/services/autodesk.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [
+        "3.114.146.17/32",
+        "18.176.109.13/32",
+        "18.181.132.102/32"
+      ],
+      "id": "service-binance",
+      "name": "Binance",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "8a6b80ffc84b722c51b54dc7480c1eb2d479741c80f4d492ee9b3f62a0fdb3e8",
+          "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
+        },
+        {
+          "sha256": "d2aa6c1f83764a55276622877cd0090def9fa40c76def05e43df099c9657497f",
+          "url": "https://impdomain.com/api/v1/services/binance.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 4,
+      "disputed": [
+        "162.159.140.245/32",
+        "162.159.200.1/32",
+        "172.64.154.0/24",
+        "172.64.155.0/24",
+        "172.65.90.0/24",
+        "172.66.0.243/32"
+      ],
+      "id": "chatgpt",
+      "name": "ChatGPT (OpenAI)",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "d8db5002b1128c161bc82cd7604aace91d86b4e6ccedf92a9b466dfadff9e9ce",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/ChatGPT%28OpenAI%29/ChatGPT%28OpenAI%29_0.0.6.bat"
+        },
+        {
+          "sha256": "beae25e2ef44fcdaf0d4872886aa6dedc87b1868aa53055289d149360cd86f64",
+          "url": "https://impdomain.com/api/v1/services/chatgpt.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 2,
+      "disputed": [],
+      "id": "claude",
+      "name": "Claude",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "8cbd1ffbd602242e6d2e44a422ebd202e228ab1a7fee7245fc50f6e61317dde5",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/claude/claude.bat"
+        },
+        {
+          "sha256": "eba2d3aa33e1245fa5987268af60d799e4bf5b164780885c2894c21547743843",
+          "url": "https://impdomain.com/api/v1/services/claude.ai/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [],
+      "id": "service-discord",
+      "name": "Discord",
+      "new_count": 4,
+      "new_sample": [
+        "8.6.112.0/24",
+        "8.47.69.0/24",
+        "143.204.0.0/16",
+        "198.41.128.0/17"
+      ],
+      "sources": [
+        {
+          "sha256": "cc32063f90c81301253fb181b19037cdd7e878ca3adf9f171ad00f15f8162def",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Discord/Discord.bat"
+        },
+        {
+          "sha256": "4359c9b89cce76ae65ee150298c26f0e2eaadc8b5cd3db7b47685f2c79bc732a",
+          "url": "https://impdomain.com/api/v1/services/discord.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": [
+        "162.159.128.233/32",
+        "162.159.135.232/32",
+        "162.159.136.232/32",
+        "162.159.137.232/32",
+        "162.159.138.232/32"
+      ]
+    },
+    {
+      "confirmed": 0,
+      "disputed": [
+        "104.20.39.237/32",
+        "172.66.165.154/32"
+      ],
+      "id": "service-element",
+      "name": "Element",
+      "new_count": 2,
+      "new_sample": [
+        "8.6.112.0/24",
+        "8.47.69.0/24"
+      ],
+      "sources": [
+        {
+          "sha256": "a19ce36288490432494ad37409bb3c82f745dfe23cffce169561a515ebfcfe06",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Element/element.bat"
+        },
+        {
+          "sha256": "ccdaf012350e898c809dcfa287b2bdc14e19192bb207772122e092820a9efec8",
+          "url": "https://impdomain.com/api/v1/services/element.io/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [
+        "104.16.239.191/32",
+        "104.18.208.202/32"
+      ],
+      "id": "service-envato",
+      "name": "Envato",
+      "new_count": 2,
+      "new_sample": [
+        "8.6.112.0/24",
+        "8.47.69.0/24"
+      ],
+      "sources": [
+        {
+          "sha256": "7a01c0ed4e6f7a0192bfaa285caf124ba3436bfa678bdde65bc7659b9c8a27ce",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/envato.com/envato.com.bat"
+        },
+        {
+          "sha256": "e5963f0974a38dbf858e891d26dbb61aab5e45f0a6252851d6c5740b47896ab5",
+          "url": "https://impdomain.com/api/v1/services/envato.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 11,
+      "disputed": [],
+      "id": "facebook",
+      "name": "Facebook",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "4c7dc3e8c97b6771cb14a0a682f34ee0885e0eb7a7f71679995be91cbbd2a346",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Facebook/Facebook.bat"
+        },
+        {
+          "sha256": "7b92056d1823adf762228a67ae60820468e58092401a869f8fd4ef8bfab7ccbc",
+          "url": "https://impdomain.com/api/v1/services/facebook.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [
+        "18.173.205.18/32",
+        "18.173.205.77/32",
+        "18.173.205.100/32",
+        "18.173.205.115/32"
+      ],
+      "id": "service-figma",
+      "name": "Figma",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "751a9173711a9afc2e55f01049e6b0ff9454f7268c1d603d78619de1d04f6699",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/figma/figma.com.bat"
+        },
+        {
+          "sha256": "e6589ad426e390f3071ea484dbf688f3270b5d00002dad1c296350bec31dc5bf",
+          "url": "https://impdomain.com/api/v1/services/figma.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [],
+      "id": "service-gemini",
+      "name": "Gemini / Google AI Studio",
+      "new_count": 42,
+      "new_sample": [
+        "34.3.3.0/24",
+        "34.3.16.0/20",
+        "34.4.4.0/24",
+        "34.5.0.0/16",
+        "57.140.192.0/18",
+        "66.22.228.0/23",
+        "66.102.0.0/20",
+        "66.249.64.0/19",
+        "70.32.128.0/19",
+        "72.14.192.0/18",
+        "74.114.24.0/21",
+        "74.125.0.0/16",
+        "108.170.192.0/18",
+        "108.177.0.0/17",
+        "136.22.160.0/20",
+        "136.22.176.0/21",
+        "136.22.184.0/23",
+        "136.22.186.0/24",
+        "136.23.39.0/24",
+        "136.23.48.0/20",
+        "152.65.208.0/22",
+        "152.65.214.0/23",
+        "152.65.218.0/23",
+        "152.65.222.0/23",
+        "152.65.224.0/19",
+        "162.120.128.0/17",
+        "172.110.32.0/21",
+        "172.217.0.0/16",
+        "172.253.0.0/16",
+        "173.194.0.0/16",
+        "192.104.160.0/23",
+        "193.186.4.0/24",
+        "199.36.154.0/23",
+        "199.36.156.0/24",
+        "200.226.0.0/16",
+        "207.223.160.0/20",
+        "208.68.108.0/22",
+        "209.85.128.0/17",
+        "216.58.192.0/19",
+        "216.73.80.0/20"
+      ],
+      "sources": [
+        {
+          "sha256": "57a793312b1302324dcca80d20b9f11eb9cf0d824ff90fd32849614f285f9040",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/gemini/gemini.bat"
+        },
+        {
+          "sha256": "d79a62c0c80c0fab198b2bfb43a63d8cf4a0b68e961a0dadfd2ae2373f2d699f",
+          "url": "https://impdomain.com/api/v1/services/gemini.google.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": [
+        "142.251.150.2/32",
+        "142.251.151.2/32",
+        "142.251.152.2/32",
+        "142.251.153.2/32",
+        "142.251.154.2/32",
+        "142.251.155.2/32",
+        "142.251.156.2/32",
+        "142.251.157.2/32"
+      ]
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-github",
+      "name": "GitHub",
+      "new_count": 3,
+      "new_sample": [
+        "143.55.64.0/20",
+        "185.199.108.0/22",
+        "192.30.252.0/22"
+      ],
+      "sources": [
+        {
+          "sha256": "0ede124a1968e9b84d66ab06c88ba933a9a83bf8b78f3fe1eb58593a9b1b1d7b",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/github/github.com.bat"
+        },
+        {
+          "sha256": "ecb766cdce226647eed9659137b463845b0c7a1983f05ec44b8308338ef76821",
+          "url": "https://impdomain.com/api/v1/services/github.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [
+        "104.18.18.80/32",
+        "104.18.19.80/32",
+        "104.18.28.234/32",
+        "104.18.29.234/32"
+      ],
+      "id": "service-grok",
+      "name": "Grok",
+      "new_count": 2,
+      "new_sample": [
+        "8.6.112.0/24",
+        "8.47.69.0/24"
+      ],
+      "sources": [
+        {
+          "sha256": "d6ff88aa469783240f4fb65104c301a5558e9d3635b4f703f84a908b9649cfcc",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/grok/Grok.bat"
+        },
+        {
+          "sha256": "050e2725fc97ede198285cbeda176a6088a8be1e82e3b3a79c1206e45b9b388a",
+          "url": "https://impdomain.com/api/v1/services/grok.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 2,
+      "disputed": [],
+      "id": "service-hetzner",
+      "name": "Hetzner",
+      "new_count": 70,
+      "new_sample": [
+        "2.31.0.0/16",
+        "5.9.0.0/16",
+        "5.75.128.0/17",
+        "23.88.0.0/17",
+        "31.58.88.0/24",
+        "37.27.0.0/16",
+        "45.15.99.0/24",
+        "45.145.227.0/24",
+        "46.4.0.0/16",
+        "46.62.128.0/17",
+        "62.238.0.0/17",
+        "65.21.0.0/16",
+        "77.42.0.0/17",
+        "78.138.62.0/24",
+        "85.10.192.0/18",
+        "85.93.20.0/24",
+        "88.99.0.0/16",
+        "88.198.0.0/16",
+        "89.167.0.0/17",
+        "91.107.128.0/17",
+        "91.190.240.0/21",
+        "94.130.0.0/16",
+        "128.140.0.0/17",
+        "135.181.0.0/16",
+        "136.243.0.0/16",
+        "138.199.128.0/17",
+        "138.201.0.0/16",
+        "142.132.128.0/17",
+        "144.76.0.0/16",
+        "148.251.0.0/16",
+        "157.90.0.0/16",
+        "157.180.0.0/17",
+        "159.69.0.0/16",
+        "162.55.0.0/16",
+        "167.233.0.0/16",
+        "167.235.0.0/16",
+        "168.119.0.0/16",
+        "171.25.225.0/24",
+        "176.9.0.0/16",
+        "178.63.0.0/16"
+      ],
+      "sources": [
+        {
+          "sha256": "5047dd2944f10fab5272e32085cf2ddfc6c39b19a888e03fcf8a50ef73fcd3ef",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/hetzner/hetzner.bat"
+        },
+        {
+          "sha256": "600500b60db71b03b0b26ff3dbffa13f9077709fa7de817b26231a3746574afd",
+          "url": "https://impdomain.com/api/v1/services/hetzner.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 22,
+      "disputed": [],
+      "id": "instagram",
+      "name": "Instagram",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "b0eabab8142a4974f5a837c9324ca512f3b5271e7ba7677f37d5b780eebdcf86",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Instagram/Instagram.bat"
+        },
+        {
+          "sha256": "7b92056d1823adf762228a67ae60820468e58092401a869f8fd4ef8bfab7ccbc",
+          "url": "https://impdomain.com/api/v1/services/instagram.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [
+        "13.249.8.20/32",
+        "13.249.8.77/32",
+        "13.249.8.122/32",
+        "13.249.8.124/32"
+      ],
+      "id": "service-jetbrains",
+      "name": "JetBrains",
+      "new_count": 6,
+      "new_sample": [
+        "76.223.0.0/17",
+        "99.84.0.0/16",
+        "99.86.0.0/16",
+        "143.204.0.0/16",
+        "185.199.108.0/22",
+        "216.137.32.0/19"
+      ],
+      "sources": [
+        {
+          "sha256": "cb4e240bc78a47b60c44aaf1db52b01654b5dd56b4fafccffec436cefb2e9ad2",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/jetbrains.com/jetbrains.com.bat"
+        },
+        {
+          "sha256": "2e778af38bb2a29e86e2edaff38542d44eabe64a5f6c3f64f79f7f8f90c6b4ab",
+          "url": "https://impdomain.com/api/v1/services/jetbrains.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-linkedin",
+      "name": "LinkedIn",
+      "new_count": 8,
+      "new_sample": [
+        "103.20.92.0/22",
+        "144.2.9.0/24",
+        "144.2.12.0/22",
+        "144.2.16.0/24",
+        "144.2.177.0/24",
+        "144.2.178.0/23",
+        "144.2.180.0/22",
+        "144.2.185.0/24"
+      ],
+      "sources": [
+        {
+          "sha256": "a1a1d5b3d64404cf39a7a82aaec7e2b790b77b0a3080f73a068cc2b94dfef269",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/LinkedIn/LinkedIn_0.0.3.bat"
+        },
+        {
+          "sha256": "2588159ed423d648023bc2033fdc896cf0b42ab0c8412053f760c53e02329372",
+          "url": "https://impdomain.com/api/v1/services/linkedin.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [
+        "3.164.68.57/32",
+        "3.164.68.58/32",
+        "3.164.68.73/32",
+        "3.164.68.84/32",
+        "108.157.229.63/32",
+        "108.157.229.87/32",
+        "108.157.229.109/32",
+        "108.157.229.118/32"
+      ],
+      "id": "service-manus",
+      "name": "Manus",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "c87beb4847535fb5c0b40d8d230b9b828a26be37a7a05234365f5c22562575d2",
+          "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
+        },
+        {
+          "sha256": "0225e766e4be305f2458c6e91708c88a1f82a1c900ef48babb938c8b6e0dc6c0",
+          "url": "https://impdomain.com/api/v1/services/manus.im/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 21,
+      "disputed": [],
+      "id": "meta",
+      "name": "Meta",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "9cc3d9089c0c572dcf6c163cc2a8daf1b0f76598cb4d664589cc81ace3b4de58",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Meta/Meta.bat"
+        },
+        {
+          "sha256": "7b92056d1823adf762228a67ae60820468e58092401a869f8fd4ef8bfab7ccbc",
+          "url": "https://impdomain.com/api/v1/services/meta.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 21,
+      "disputed": [],
+      "id": "netflix",
+      "name": "Netflix",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "104b65f64f27f82ab858df1e24a6c337418734a84d3760730b81859b68638113",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Netflix/Netflix.bat"
+        },
+        {
+          "sha256": "d7de15c71c70c98c6de639eaafc9d9611663bb873bd202536e8c22a61b021d13",
+          "url": "https://impdomain.com/api/v1/services/netflix.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [],
+      "id": "service-patreon",
+      "name": "Patreon",
+      "new_count": 11,
+      "new_sample": [
+        "103.21.244.0/22",
+        "103.22.200.0/22",
+        "103.31.4.0/22",
+        "108.162.192.0/18",
+        "131.0.72.0/22",
+        "141.101.64.0/18",
+        "173.245.48.0/20",
+        "188.114.96.0/20",
+        "190.93.240.0/20",
+        "197.234.240.0/22",
+        "198.41.128.0/17"
+      ],
+      "sources": [
+        {
+          "sha256": "47245b35c60e1e2d0b85f0cea5690739be2acd8eed859e87932729fc7bbed202",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/patreon/patreon.bat"
+        },
+        {
+          "sha256": "1a9c69d957415827d71b38cbc40e5b42531b7f24755bd0497f7a5b1dc6e6f548",
+          "url": "https://impdomain.com/api/v1/services/patreon.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": [
+        "104.16.24.14/32",
+        "104.16.25.14/32"
+      ]
+    },
+    {
+      "confirmed": 4,
+      "disputed": [],
+      "id": "service-pinterest",
+      "name": "Pinterest",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "fd86fe7f54d6e0e79b47f672c1620fb1b1a70b8d1e89fb2605f6572dd132e2ce",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Pinterest/pinterest.bat"
+        },
+        {
+          "sha256": "2fb44cd653686646822f01534556b3c866f93042ae9d6abf67af5ba1fb8528a1",
+          "url": "https://impdomain.com/api/v1/services/pinterest.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "id": "service-protonmail",
+      "name": "Proton Mail",
+      "reason": "HTTP Error 404: Not Found",
+      "sources": [
+        "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/protonmail/protonmail.bat",
+        "https://impdomain.com/api/v1/services/protonmail.com/data/cidr4?format=keenetic_bat&download=1"
+      ],
+      "status": "unavailable"
+    },
+    {
+      "confirmed": 2,
+      "disputed": [],
+      "id": "service-qoder",
+      "name": "Qoder",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "46113ded8bd904aa073f721c529a95ece115ba14da8cfa88de150461bb477d60",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/qoder/qoder.bat"
+        },
+        {
+          "sha256": "aa7a91a640cf7ee1827a3557b5fd125e70d95bad4472852eebd0d1f88aefe7bf",
+          "url": "https://impdomain.com/api/v1/services/qoder.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-roblox",
+      "name": "Roblox",
+      "new_count": 16,
+      "new_sample": [
+        "15.158.0.0/16",
+        "16.182.0.0/16",
+        "23.173.192.0/24",
+        "99.84.0.0/16",
+        "99.86.0.0/16",
+        "103.140.28.0/23",
+        "128.116.0.0/17",
+        "141.101.64.0/18",
+        "141.193.3.0/24",
+        "143.204.0.0/16",
+        "198.41.128.0/17",
+        "204.9.184.0/24",
+        "204.13.168.0/22",
+        "204.13.172.0/23",
+        "205.201.62.0/24",
+        "216.137.32.0/19"
+      ],
+      "sources": [
+        {
+          "sha256": "2a4038d9a1b2b7006f91ae1b1701cae831ab5a0b4db1126e99b19ce3b4e24493",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Roblox/Roblox.bat"
+        },
+        {
+          "sha256": "6292e2543af925c1a5ed3261d1221e9d4d211ad3f99526029a3bf05dcf5853e8",
+          "url": "https://impdomain.com/api/v1/services/roblox.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [
+        "104.18.10.47/32",
+        "104.18.11.47/32"
+      ],
+      "id": "service-signal",
+      "name": "Signal",
+      "new_count": 2,
+      "new_sample": [
+        "8.6.112.0/24",
+        "8.47.69.0/24"
+      ],
+      "sources": [
+        {
+          "sha256": "1f5c59f1c2d39c75de285504d59664102faa09a80a8a6e4652cb430aca3ec8b7",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Signal/signal.bat"
+        },
+        {
+          "sha256": "ab09c5c29d50063c238e476704bac1d30ddd60e81e141d067a819492c0c60420",
+          "url": "https://impdomain.com/api/v1/services/signal.org/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-snapchat",
+      "name": "Snapchat",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "869a127971c4b955c4c2615179bff580793ef6fafc2379e99c05ef482a37f712",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/snapchat/snapchat.bat"
+        },
+        {
+          "sha256": "1fa62501e3a3788e81a3e65c0b4a8aeddb9f46c44ccff33ff2c6cefb2ec809fd",
+          "url": "https://impdomain.com/api/v1/services/snapchat.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [],
+      "id": "service-soundcloud",
+      "name": "SoundCloud",
+      "new_count": 2,
+      "new_sample": [
+        "99.86.0.0/16",
+        "143.204.0.0/16"
+      ],
+      "sources": [
+        {
+          "sha256": "1edb4679e3fbba0ed6e527fb6a7a3413546ee022cc252c03cdde7f1c34e3ca97",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/SoundCloud/SoundCloud.bat"
+        },
+        {
+          "sha256": "ef2f6eb3d411c12f6f599a7e1e086948328da391f7f25ee9b65afdf4614f0cf0",
+          "url": "https://impdomain.com/api/v1/services/soundcloud.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": [
+        "52.84.150.35/32",
+        "52.84.150.39/32",
+        "52.84.150.52/32",
+        "52.84.150.57/32"
+      ]
+    },
+    {
+      "confirmed": 2,
+      "disputed": [],
+      "id": "speedtest",
+      "name": "Speedtest",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "5fdaf2b5ca48e68b86358203a18a5c107a61e951888b7002e0ade33c747c0a1f",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/speedtest/speedtest.bat"
+        },
+        {
+          "sha256": "60bd4b0aba3c245480ddc19372c713cb866eb82caf4748ece44fbe7c9e9f350a",
+          "url": "https://impdomain.com/api/v1/services/speedtest.net/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-spotify",
+      "name": "Spotify",
+      "new_count": 3,
+      "new_sample": [
+        "146.75.0.0/16",
+        "151.101.0.0/16",
+        "199.232.0.0/16"
+      ],
+      "sources": [
+        {
+          "sha256": "bd584851be58cf78156d998d7d93e7eac22f6510ea90c1fb3e93cbef01d38b93",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Spotify/Spotify_0.0.4.bat"
+        },
+        {
+          "sha256": "29f510faed6206aad0bc7a1ce9900eb11bf179de23f5fc6f3d414777cd5cf2ff",
+          "url": "https://impdomain.com/api/v1/services/spotify.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 11,
+      "disputed": [],
+      "id": "telegram",
+      "name": "Telegram",
+      "new_count": 3,
+      "new_sample": [
+        "8.6.112.0/24",
+        "8.47.69.0/24",
+        "95.161.64.0/20"
+      ],
+      "sources": [
+        {
+          "sha256": "6c59ca39cd62acf90c1bdc8f6264bedd07807366e0d54aa9533fc730d4cda226",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Telegram/telegram.bat"
+        },
+        {
+          "sha256": "a466a52c44071bbe9de0eaee4c025723316132f4342b003b719f874093bbe522",
+          "url": "https://impdomain.com/api/v1/services/telegram.org/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 102,
+      "disputed": [
+        "104.70.112.0/21",
+        "104.119.40.0/21",
+        "184.30.8.0/21"
+      ],
+      "id": "tiktok",
+      "name": "TikTok",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "7ccc5b496224f4c822e9b60c1c228eef6cb929cb64edaf086c0a1b99a6b8f26e",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/TikTok/TikTok_0.0.3.bat"
+        },
+        {
+          "sha256": "3e035ed9fca52505f8fa2f20e3649d7d3e064462ee96b92ad2dd7460b7ea6867",
+          "url": "https://impdomain.com/api/v1/services/tiktok.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "id": "service-tor",
+      "name": "Tor",
+      "reason": "HTTP Error 404: Not Found",
+      "sources": [
+        "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/tor/tor.bat",
+        "https://impdomain.com/api/v1/services/torproject.org/data/cidr4?format=keenetic_bat&download=1"
+      ],
+      "status": "unavailable"
+    },
+    {
+      "confirmed": 0,
+      "disputed": [
+        "2.16.56.48/32",
+        "2.16.56.213/32"
+      ],
+      "id": "service-trae",
+      "name": "TRAE",
+      "new_count": 1,
+      "new_sample": [
+        "139.177.248.0/24"
+      ],
+      "sources": [
+        {
+          "sha256": "bcd45188688bd897cc6480e39fb6f4751c85a074a9800cec96c922f0288acace",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/trae.ai/trae.ai.bat"
+        },
+        {
+          "sha256": "d367627784c14e8b3e0f71459c5c77b7871e866a7591685988ef6d24637e79a7",
+          "url": "https://impdomain.com/api/v1/services/trae.ai/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-tuta",
+      "name": "Tuta Mail",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "d9d3e46e4216f542e4a9390fd6bee0ede343fe7d82a7677fbf1b3629fe9412e2",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/tuta.io/tuta.bat"
+        },
+        {
+          "sha256": "8ce0fa962c896b5812256b6cb8c6b9ab1472f6fd78f1f93b5d2a9d052be9d69f",
+          "url": "https://impdomain.com/api/v1/services/tuta.io/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 4,
+      "disputed": [],
+      "id": "service-twitch",
+      "name": "Twitch",
+      "new_count": 8,
+      "new_sample": [
+        "13.35.0.0/16",
+        "13.249.0.0/16",
+        "54.192.0.0/16",
+        "54.218.0.0/16",
+        "99.86.0.0/16",
+        "143.204.0.0/16",
+        "146.75.0.0/16",
+        "151.101.0.0/16"
+      ],
+      "sources": [
+        {
+          "sha256": "0e3c8a1e70691a8777fee6025e5f974db9c23885ade983877827c4bf001e5e29",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/twitch/twitch.bat"
+        },
+        {
+          "sha256": "3041936c22e003596b921c17e05afd825fadeac1774e8d44f4de355daa51bd79",
+          "url": "https://impdomain.com/api/v1/services/twitch.tv/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 0,
+      "disputed": [],
+      "id": "service-viber",
+      "name": "Viber",
+      "new_count": 3,
+      "new_sample": [
+        "13.35.0.0/16",
+        "54.230.0.0/17",
+        "198.41.128.0/17"
+      ],
+      "sources": [
+        {
+          "sha256": "97cde1b09a1e42d90c887d0a6cc377d455c84349f2edccf91ce9e84ade7d1cfa",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Viber/Viber.bat"
+        },
+        {
+          "sha256": "6b7435ceb1b499fefa8ad34ad822e150601df56430889077cc8164b37e66d755",
+          "url": "https://impdomain.com/api/v1/services/viber.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": [
+        "18.214.190.233/32"
+      ]
+    },
+    {
+      "confirmed": 2,
+      "disputed": [
+        "43.163.178.44/32",
+        "43.163.178.94/32",
+        "43.163.181.74/32"
+      ],
+      "id": "service-wechat",
+      "name": "WeChat",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "3a6e8f2828f432bade2774ca0cf6e327a7db5f04cc2c23d52ad613e0442fafc6",
+          "url": "https://rockbl.info/resolve/?format=bat&data=ip4&domains=wechat.com%2Cweixin.qq.com%2Cwx.qq.com"
+        },
+        {
+          "sha256": "7ce19e7106cc36b23e0b4f6d77d9b4ab17969524c77d2ae3b31b58301d26afdb",
+          "url": "https://impdomain.com/api/v1/services/wechat.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 16,
+      "disputed": [],
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "1e4d6286808702909380f4fe94037014b93fe496d38406aca314963bb085030a",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Whatsapp/Whatsapp.bat"
+        },
+        {
+          "sha256": "4726436656132ce5388a6b4fcf370fde6c36c15cde3f63692423cba30fa7a85a",
+          "url": "https://impdomain.com/api/v1/services/whatsapp.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 3,
+      "disputed": [],
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "a704788b81fd068e1fe45f20a1491864a9916e65f65062f0d5812c5711021700",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/wikipedia/wikipedia.bat"
+        },
+        {
+          "sha256": "c5cdb60e1663f6bede67d101e74cc117347b0074f1bde357dd0fce7a7cdb293e",
+          "url": "https://impdomain.com/api/v1/services/wikipedia.org/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "id": "service-windsurf",
+      "name": "Windsurf",
+      "reason": "HTTP Error 404: Not Found",
+      "sources": [
+        "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/windsurf/windsurf.bat",
+        "https://impdomain.com/api/v1/services/windsurf.com/data/cidr4?format=keenetic_bat&download=1"
+      ],
+      "status": "unavailable"
+    },
+    {
+      "id": "service-x",
+      "name": "X (Twitter)",
+      "reason": "HTTP Error 404: Not Found",
+      "sources": [
+        "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Twitter/Twitter.bat",
+        "https://impdomain.com/api/v1/services/x.com/data/cidr4?format=keenetic_bat&download=1"
+      ],
+      "status": "unavailable"
+    },
+    {
+      "confirmed": 67,
+      "disputed": [],
+      "id": "youtube",
+      "name": "YouTube",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "54a8d3bd93678d5db9e6cda28ae6dfa60b16eb7917f941b9d7ea65ff2f3715a4",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/Youtube/Youtube.bat"
+        },
+        {
+          "sha256": "78560f5bef934a33f186a41a87e07f3174ed496030541c68d22313abf89a3bdf",
+          "url": "https://impdomain.com/api/v1/services/youtube.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 8,
+      "disputed": [
+        "3.7.35.0/25",
+        "15.220.80.0/24",
+        "15.220.81.0/25",
+        "18.254.23.128/25",
+        "18.254.61.0/25",
+        "20.203.158.80/28",
+        "20.203.190.192/26",
+        "52.61.100.128/25",
+        "64.224.32.0/19",
+        "101.36.167.0/24",
+        "111.33.115.0/25",
+        "111.33.181.0/25",
+        "115.110.154.192/26",
+        "115.114.56.192/26",
+        "115.114.115.0/26",
+        "115.114.131.0/26",
+        "121.244.146.0/27",
+        "134.224.0.0/16",
+        "137.66.128.0/17",
+        "149.137.0.0/17",
+        "156.45.0.0/17",
+        "160.1.56.128/25",
+        "161.199.136.0/22",
+        "162.12.232.0/22",
+        "162.255.36.0/22",
+        "168.140.0.0/17",
+        "170.114.0.0/16",
+        "173.231.80.0/20",
+        "198.251.128.0/17",
+        "203.200.219.128/27",
+        "204.80.104.0/21",
+        "221.122.63.0/24",
+        "221.122.64.0/24",
+        "221.122.88.64/27",
+        "221.122.88.128/25",
+        "221.122.89.128/25",
+        "221.123.139.192/27"
+      ],
+      "id": "service-zoom",
+      "name": "Zoom Meetings",
+      "new_count": 3,
+      "new_sample": [
+        "38.99.124.0/24",
+        "38.111.222.0/24",
+        "38.145.72.0/21"
+      ],
+      "sources": [
+        {
+          "sha256": "4bb0ec5a7bf1618eb7ec2276bb438cd634f7ba641a8b5d4ab9c3584246c4f271",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/Global/zoom/zoom.bat"
+        },
+        {
+          "sha256": "5e29b9b1ced92f182621465cd89f18669805047214f075eb83916733071d8bca",
+          "url": "https://impdomain.com/api/v1/services/zoom.us/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": [
+        "3.235.82.0/23",
+        "3.235.96.26/31",
+        "3.235.96.158/31",
+        "101.36.170.0/23",
+        "103.122.166.0/23"
+      ]
+    },
+    {
+      "confirmed": 6,
+      "disputed": [],
+      "id": "service-aeroflot",
+      "name": "Аэрофлот",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "fa51316031829e8c00425318a5f6ce8cf37093f7cc4395338540cf90e0bd7ff7",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/aeroflot.ru.bat"
+        },
+        {
+          "sha256": "a1dd7bbcbb8bbc944f6f32145ad77093b8ec77fd1c9b1947057f2d1477a15544",
+          "url": "https://impdomain.com/api/v1/services/aeroflot.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 6,
+      "disputed": [],
+      "id": "service-vk",
+      "name": "ВКонтакте",
+      "new_count": 7,
+      "new_sample": [
+        "79.137.139.0/24",
+        "79.137.164.0/24",
+        "79.137.180.0/24",
+        "79.137.183.0/24",
+        "87.240.128.0/18",
+        "93.186.224.0/20",
+        "95.142.192.0/20"
+      ],
+      "sources": [
+        {
+          "sha256": "794d0c4a30f49dd902015fe37bc5d3b7bc59ad21e9408eb40ab335835699911f",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/vk/vk.bat"
+        },
+        {
+          "sha256": "97d8792b62b580a12db8d757e36f9b225e29ca1c95319f3494ab35986ba32af5",
+          "url": "https://impdomain.com/api/v1/services/vk.com/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 2,
+      "disputed": [],
+      "id": "service-gosuslugi",
+      "name": "Госуслуги",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "2aabc36761fd3d2516e4afb4e00579649722c4df3a51824e1453896a1274fa92",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/gosuslugi.bat"
+        },
+        {
+          "sha256": "aecaa14ba1395bc4521b01d048fe7c067f7d40ef7768245cfd259ca15c654a18",
+          "url": "https://impdomain.com/api/v1/services/gosuslugi.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-dzen",
+      "name": "Дзен",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "576ae043b79f9decc056a86585d462eee0df0e25350818456ad49a50d352b266",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/dzen.ru.bat"
+        },
+        {
+          "sha256": "778caa934e2b587bae4d06fd5708a1454ee4db7917cfe3dd7343e2943e173549",
+          "url": "https://impdomain.com/api/v1/services/dzen.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 2,
+      "disputed": [],
+      "id": "service-ivi",
+      "name": "Иви",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "b61227c0fade703ed75435740a01cdd531c048b802417f8fedc3e6ed43915373",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/ivi.ru.bat"
+        },
+        {
+          "sha256": "d2b37475b2883cbde03ee12a8258743e40be9af2d05c1473fe49894b122bfba6",
+          "url": "https://impdomain.com/api/v1/services/ivi.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-kinopoisk",
+      "name": "Кинопоиск",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "2e4ef78dfcf1043e687fbd1bdd5b7a5a7b131cc17b98b4eb841b4234b502d681",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/kinopoisk.ru.bat"
+        },
+        {
+          "sha256": "8b2330678a63406f65324ef7fc237acd4c66ed07eec4b9309703eb0f835a8542",
+          "url": "https://impdomain.com/api/v1/services/kinopoisk.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 2,
+      "disputed": [],
+      "id": "service-mvd",
+      "name": "МВД России",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "e8690e31ffc333eb77e59edc97f2aca6e610c5446fa4a2e40028444d3926639a",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/%D0%BC%D0%B2%D0%B4.%D1%80%D1%84.bat"
+        },
+        {
+          "sha256": "75e1853404f5c50756c432ed28c50244b899b6f8e6242ddc79d65fa3a05845a6",
+          "url": "https://impdomain.com/api/v1/services/%D0%BC%D0%B2%D0%B4.%D1%80%D1%84/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-mos",
+      "name": "Мос.ру",
+      "new_count": 2,
+      "new_sample": [
+        "94.79.51.0/24",
+        "212.45.30.0/24"
+      ],
+      "sources": [
+        {
+          "sha256": "5957b72cb4df61eb942744fd9372664e5539f38509c9c1d2219bf03006eda321",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/mos.ru.bat"
+        },
+        {
+          "sha256": "81c7de02d16e726e19f1c128c548d47d8ce634c5a60c64c4d5e51c7a15556549",
+          "url": "https://impdomain.com/api/v1/services/mos.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "id": "service-ok",
+      "name": "Одноклассники",
+      "reason": "HTTP Error 404: Not Found",
+      "sources": [
+        "https://rockbl.info/resolve/?format=bat&data=ip4&domains=ok.ru",
+        "https://impdomain.com/api/v1/services/ok.ru/data/cidr4?format=keenetic_bat&download=1"
+      ],
+      "status": "unavailable"
+    },
+    {
+      "confirmed": 3,
+      "disputed": [],
+      "id": "service-mail",
+      "name": "Почта Mail",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "93d901ec33041691e24a2b44ff4785ce425bfa443c925dfff4da182a6053d11b",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/mail.ru.bat"
+        },
+        {
+          "sha256": "b87b61ed1743cbe082f991cef589aae6ea074be793f8ec43a6e0ef2da4e6ecb5",
+          "url": "https://impdomain.com/api/v1/services/mail.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 14,
+      "disputed": [],
+      "id": "service-rzd",
+      "name": "РЖД",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "64a0a5a43b22190c30b69965af379653a297a4a5ba23ea67693c385228670f85",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/rzd.ru.bat"
+        },
+        {
+          "sha256": "ab256403e9916b0c4c2f423343138fddb0e63543fd495efcbeb9af58bde7e21d",
+          "url": "https://impdomain.com/api/v1/services/rzd.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-rosreestr",
+      "name": "Росреестр",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "7eb3ac594c28fe54f991b3c6cddfbaae8c3c54ca9cc815174266e0e758f9aec3",
+          "url": "https://rockbl.info/resolve/?format=bat&data=ip4&domains=rosreestr.gov.ru"
+        },
+        {
+          "sha256": "e2e000c4f35d610d779a44f4531f938ade60d2ce987f3c6340d17824685610c4",
+          "url": "https://impdomain.com/api/v1/services/rosreestr.gov.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-smotrim",
+      "name": "Смотрим",
+      "new_count": 4,
+      "new_sample": [
+        "91.231.236.0/22",
+        "93.171.230.0/24",
+        "151.236.64.0/20",
+        "217.19.121.0/24"
+      ],
+      "sources": [
+        {
+          "sha256": "d52880a9cec7621c91ed800a8f5962efd47b624df08da0cefbeaf226c8d68ddb",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/smotrim.ru.bat"
+        },
+        {
+          "sha256": "0a17cf52852e7324d9b7da7f2681871a7fa820e02de6661835e365a6c5b0a717",
+          "url": "https://impdomain.com/api/v1/services/smotrim.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-sfr",
+      "name": "Социальный фонд России (СФР)",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "69b5b60d7546fd61c07987b44611e4710a1f2d4af03a04ce297c66923b7494ed",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/sfr.gov.ru.bat"
+        },
+        {
+          "sha256": "9049c3e7699acb07cc1775277a081898ed00c10c401285a2a6426dccd22a37da",
+          "url": "https://impdomain.com/api/v1/services/sfr.gov.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-nalog",
+      "name": "ФНС России",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "e19d8555727d63e0d93a5073d002f4f418809540e7340cd08e04446e81193b53",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/nalog.ru.bat"
+        },
+        {
+          "sha256": "d367d2f73ec12ff17c90e8d2bae03cb8c55b27181f2bf43157addd148259a3ec",
+          "url": "https://impdomain.com/api/v1/services/nalog.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 3,
+      "disputed": [],
+      "id": "service-yandex",
+      "name": "Яндекс",
+      "new_count": 14,
+      "new_sample": [
+        "5.45.192.0/18",
+        "5.255.192.0/18",
+        "37.9.64.0/18",
+        "37.140.128.0/18",
+        "45.138.0.0/24",
+        "77.88.0.0/18",
+        "84.252.160.0/19",
+        "87.250.224.0/19",
+        "92.255.112.0/20",
+        "93.158.128.0/18",
+        "95.108.128.0/17",
+        "141.8.128.0/18",
+        "178.154.128.0/18",
+        "213.180.192.0/19"
+      ],
+      "sources": [
+        {
+          "sha256": "c69b00b3575dd325816116670826f06c906b7e9c7a004cdaeee2dc449c4d7aef",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/yandex.bat"
+        },
+        {
+          "sha256": "8b2330678a63406f65324ef7fc237acd4c66ed07eec4b9309703eb0f835a8542",
+          "url": "https://impdomain.com/api/v1/services/yandex.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 3,
+      "disputed": [],
+      "id": "service-keenetic",
+      "name": "Keenetic",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "6285834971589489702c3368e74da357e52aaf78407931fdf99e518ca332fe3a",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/keenetic.ru.bat"
+        },
+        {
+          "sha256": "57278a04b37e6fb7a2af9813f65f3f001c6771f6372576a6fffa8f88a80e6524",
+          "url": "https://impdomain.com/api/v1/services/keenetic.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-kion",
+      "name": "KION",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "e588c661155a1030f4afb16ad652ff1ee1d76cba36008068e2afbb1653e559d1",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/kion.ru.bat"
+        },
+        {
+          "sha256": "e00a636f5cc6abf2448bc1593c1eb90116ea4fd79c5ee251454a47035c4138ad",
+          "url": "https://impdomain.com/api/v1/services/kion.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-okko",
+      "name": "Okko",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "5783df515a1050753ca387f3399f2fce188c5726f38d51d3f347d8af4cb53f9d",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/okko.ru.bat"
+        },
+        {
+          "sha256": "16c7efa75f378e3bde6acdf3da73792677711a88017a7609d7c2d70d240435fd",
+          "url": "https://impdomain.com/api/v1/services/okko.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 2,
+      "disputed": [],
+      "id": "service-premier",
+      "name": "PREMIER",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "b9e0ac999f5ff6fa84c82a20767c8ce8e813453dafabb1af5319603a506f21fc",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/premiere.one.bat"
+        },
+        {
+          "sha256": "cb792ff515b424a071fd0681955e1dfa7ddc550b2f27b4b242f1ca97712c4bb7",
+          "url": "https://impdomain.com/api/v1/services/premiere.one/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-rockblack",
+      "name": "RockBlack",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "718cc1c115a925f19ab42f49864aea34924c818e6d16b4d1bc8966f5aa6e0c9e",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/rockblack.su.bat"
+        },
+        {
+          "sha256": "c7392fe596d2d7e243291fa7430de6c0d6433da1ddf23d3f984e07d03f849ee0",
+          "url": "https://impdomain.com/api/v1/services/rockblack.su/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 2,
+      "disputed": [],
+      "id": "service-rutube",
+      "name": "RUTUBE",
+      "new_count": 1,
+      "new_sample": [
+        "89.248.230.0/24"
+      ],
+      "sources": [
+        {
+          "sha256": "e91ce4d8fcd258c2130577140831483b3f639078e1cec6654562861730f2f212",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/rutube/rutube.bat"
+        },
+        {
+          "sha256": "e43aedb0e9471864986d8a3eea0d075489e0b9e9804225b8d4ac3bdcaf7b45f1",
+          "url": "https://impdomain.com/api/v1/services/rutube.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "review",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 1,
+      "disputed": [],
+      "id": "service-viju",
+      "name": "viju",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "8ab566cc5ca0311593acc8416db632b7d58a6c139ee7ce162f78ae9602689ab5",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/viju.ru.bat"
+        },
+        {
+          "sha256": "05be6112489d1664350c792c3b49b2659e1f599d64c9d6585fc318087ffc24ac",
+          "url": "https://impdomain.com/api/v1/services/viju.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    },
+    {
+      "confirmed": 8,
+      "disputed": [],
+      "id": "service-wink",
+      "name": "Wink",
+      "new_count": 0,
+      "new_sample": [],
+      "sources": [
+        {
+          "sha256": "05d8e102851940983a3fb0ef0335bad3d9c18431e35b9586752f2e542cf4776a",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/RU-RU/wink.ru.bat"
+        },
+        {
+          "sha256": "eb71efc0cd1b7c8b870182f500b627ac0fdcbcdb4b12ab50eb66f55a43376af4",
+          "url": "https://impdomain.com/api/v1/services/wink.ru/data/cidr4?format=keenetic_bat&download=1"
+        }
+      ],
+      "status": "unchanged",
+      "withdrawn": []
+    }
+  ]
+}
