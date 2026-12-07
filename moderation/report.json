@@ -5,6 +5,1840 @@
     "unavailable": 5,
     "unchanged": 31
   },
+  "dns_snapshots": [
+    {
+      "errors": [],
+      "hosts": [
+        "aviasales.ru"
+      ],
+      "id": "feed-aviasales",
+      "prefixes": [
+        "52.85.193.114/32",
+        "52.85.193.121/32",
+        "52.85.193.64/32",
+        "52.85.193.77/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "f086a8fdabb9ea1538d37462c06094e88dd2aec63833a4c4cd745b4421f2c829",
+          "url": "https://dns.google/resolve?name=aviasales.ru&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "1268bab583af7cd01ea8c4aab920a3692387c239210dfc435423fba71420a451",
+          "url": "https://cloudflare-dns.com/dns-query?name=aviasales.ru&type=1"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "avmoo.com"
+      ],
+      "id": "feed-avmoo",
+      "prefixes": [
+        "104.21.95.92/32",
+        "172.67.144.19/32",
+        "2606:4700:3030::ac43:9013/128",
+        "2606:4700:3036::6815:5f5c/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "caf81c6e71860a05d6921b9300f4405a9c14fb9c8e2cf444f6581a1144bb5f1f",
+          "url": "https://dns.google/resolve?name=avmoo.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "8c2946a3ab5714be18a45c8bfdeda98300ec9ae83444a52f870b5f43b1551d3f",
+          "url": "https://cloudflare-dns.com/dns-query?name=avmoo.com&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "79a7f4dbed0f4818202a3840baafb78400d6e58c13ab082027a2064ab7ae22a2",
+          "url": "https://dns.google/resolve?name=avmoo.com&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "7afb8a1593432e2190635ca9dc781dbf6fccf11b2c24ccc03ad7116b123f4f2b",
+          "url": "https://cloudflare-dns.com/dns-query?name=avmoo.com&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "awempire.com"
+      ],
+      "id": "feed-awempire",
+      "prefixes": [
+        "20.160.60.141/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "47fbeeb4fe7a9dc7970e669af935a12ccb0f652effcafcbc43d2179b7e6e4b10",
+          "url": "https://dns.google/resolve?name=awempire.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "8ca5fa756cf7068cab371576b197a391481f186f40c137902cf9298cb6c304a0",
+          "url": "https://cloudflare-dns.com/dns-query?name=awempire.com&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "aws.com"
+      ],
+      "id": "feed-aws",
+      "prefixes": [
+        "52.85.193.114/32",
+        "52.85.193.19/32",
+        "52.85.193.21/32",
+        "52.85.193.45/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "2978ffc8bc201394f2c098348b20f2d716bd91fed9fdc158e7e09156f856df08",
+          "url": "https://dns.google/resolve?name=aws.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "232a658965d1e567ff9e81925fe94867b103d030016d495cff470e253b4e9908",
+          "url": "https://cloudflare-dns.com/dns-query?name=aws.com&type=1"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "amazonaws.cn"
+      ],
+      "id": "feed-aws-cn",
+      "prefixes": [
+        "140.179.122.235/32",
+        "43.192.37.20/32",
+        "52.81.170.225/32",
+        "52.83.128.157/32",
+        "52.83.70.25/32",
+        "54.223.86.57/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "2c5f960b255a61bc076e4cf597e28d1f7ee9fced46768a567a9ad801d340f202",
+          "url": "https://dns.google/resolve?name=amazonaws.cn&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "b06bf579d429d528d35259c07fd16c63a43b9ad6623a8941204a727f6af9fac4",
+          "url": "https://cloudflare-dns.com/dns-query?name=amazonaws.cn&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "azure.cn"
+      ],
+      "id": "feed-azure",
+      "prefixes": [
+        "159.27.240.0/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "e874450ddbf1a30872f19dff3c8e3fbec29999d5de61f69fbaf6ab3a81f70cc2",
+          "url": "https://dns.google/resolve?name=azure.cn&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "c99928c2217a47bf891a0e8a7936304f45286c31e3261c9bab2a3264fb09b33c",
+          "url": "https://cloudflare-dns.com/dns-query?name=azure.cn&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "b3log.org"
+      ],
+      "id": "feed-b3log",
+      "prefixes": [
+        "104.21.36.48/32",
+        "172.67.185.146/32",
+        "2606:4700:3034::ac43:b992/128",
+        "2606:4700:3035::6815:2430/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "fc77d8bdea2a98a5ef52d9df67fafee3d34e5ca89676d841193970d37ee9048e",
+          "url": "https://dns.google/resolve?name=b3log.org&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "7f781cecc742f70c0dd6208c0d8a5ac2404352f80a522736045d751ad35f1fbd",
+          "url": "https://cloudflare-dns.com/dns-query?name=b3log.org&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "457f071f4ab691c00cbeec534139bd15b060cacaa452dba150650d74d1ef111d",
+          "url": "https://dns.google/resolve?name=b3log.org&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "edc83295d5248503e13cfd5d61d7e3ab28c74fc35c1d7f12a2c7a2b0b89d0df5",
+          "url": "https://cloudflare-dns.com/dns-query?name=b3log.org&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bahamut.akamaized.net"
+      ],
+      "id": "feed-bahamut",
+      "prefixes": [
+        "23.15.3.69/32",
+        "23.15.3.88/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "2f96f83b1c9fbe65c29ca4ff630c239703bcc1d58b0c83f11d17a2bf8bb931bb",
+          "url": "https://dns.google/resolve?name=bahamut.akamaized.net&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "3e994b2d8760c9d89feba07def74c34f2589f40b0c11852067991b15d4013efe",
+          "url": "https://cloudflare-dns.com/dns-query?name=bahamut.akamaized.net&type=1"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "baidu.cn"
+      ],
+      "id": "feed-baidu",
+      "prefixes": [
+        "220.181.7.203/32",
+        "39.156.70.37/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "8b75bfdaa1ea5f7012484947a27e2c0af0dff177d1cc684a3fc2e3e3be46474e",
+          "url": "https://dns.google/resolve?name=baidu.cn&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "79ee837aa016111a7d41e23ca718eb16d0b030e7bc95a7c7ad3bd34433969c7a",
+          "url": "https://cloudflare-dns.com/dns-query?name=baidu.cn&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "baishancloud.com"
+      ],
+      "id": "feed-baishancloud",
+      "prefixes": [
+        "203.107.60.192/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "0e61fa0453650ac47f4ada98143f403278f8516ab8b10cb3895c7cdd51201a04",
+          "url": "https://dns.google/resolve?name=baishancloud.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "73c9fc8439a2800d2c438204d054189b39dd143a78cf3222c47b7d912bf2f512",
+          "url": "https://cloudflare-dns.com/dns-query?name=baishancloud.com&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "baltamatica.cn"
+      ],
+      "id": "feed-baltamatica",
+      "prefixes": [
+        "203.107.45.167/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "82768ce506a0c1079822fe6ddaebc588f6be0e7948d27cec72fc7277d7616dfd",
+          "url": "https://dns.google/resolve?name=baltamatica.cn&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "33eb5562b50e254f39a2cc2277e47f0dcac4306e144185e86c482c5e89050e0c",
+          "url": "https://cloudflare-dns.com/dns-query?name=baltamatica.cn&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bamtech.net"
+      ],
+      "id": "feed-bamtech",
+      "prefixes": [
+        "198.202.211.1/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "37234ab85e282e86231b4bd0dd0b8e5093a7c0553497286ad34618edd6572643",
+          "url": "https://dns.google/resolve?name=bamtech.net&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "d646c2bcbff3bc5d9cb9839f0db4ffb2e6a5aa9c6f3cbd3e5b5320913c9d2dbb",
+          "url": "https://cloudflare-dns.com/dns-query?name=bamtech.net&type=1"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bandcamp.com"
+      ],
+      "id": "feed-bandcamp",
+      "prefixes": [
+        "151.101.1.91/32",
+        "151.101.129.91/32",
+        "151.101.193.91/32",
+        "151.101.65.91/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "8a5bde3d6a1d62fbf494400a63dff533e238151ebbfc14011f0df8b79b2de3c9",
+          "url": "https://dns.google/resolve?name=bandcamp.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "baa9d319e875921c912bd2ca1b73a352f60028fc3ad1f96fc308fa732517cefc",
+          "url": "https://cloudflare-dns.com/dns-query?name=bandcamp.com&type=1"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bandwagonhost.com"
+      ],
+      "id": "feed-bandwagonhost",
+      "prefixes": [
+        "104.20.32.76/32",
+        "172.66.173.225/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "ab57c619251ee613fa126988c4d1b0caa69ff9ae7f3f9eabea50b71f5bb8cdf8",
+          "url": "https://dns.google/resolve?name=bandwagonhost.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "c5ccb8af1bc88017ff7d734c250c59c479f9a620c21593995f68faea16ddf02d",
+          "url": "https://cloudflare-dns.com/dns-query?name=bandwagonhost.com&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bangumi.tv"
+      ],
+      "id": "feed-bangumi",
+      "prefixes": [
+        "178.79.181.137/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "b262dcb5e47ff112ab55ebef2ffcb2aa34ac642ccd82573b68717ea093042f98",
+          "url": "https://dns.google/resolve?name=bangumi.tv&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "a0a64a3b696e8265252e8570e04d6e595266911da62aafe44d8592b71248b15d",
+          "url": "https://cloudflare-dns.com/dns-query?name=bangumi.tv&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "barrons.com"
+      ],
+      "id": "feed-barrons",
+      "prefixes": [
+        "3.171.38.121/32",
+        "3.171.38.64/32",
+        "3.171.38.92/32",
+        "3.171.38.97/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "9d6558f85733304f16d1516b05011f1e5c95ac8ebff3e1abbf70950edcfa77d6",
+          "url": "https://dns.google/resolve?name=barrons.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "6aab1ed2da4d0e6a5d636252b7b0fa85688ffc82779f64176799b4748cb078ff",
+          "url": "https://cloudflare-dns.com/dns-query?name=barrons.com&type=1"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bdsm123.xyz"
+      ],
+      "id": "feed-bdsmhub",
+      "prefixes": [
+        "104.21.47.209/32",
+        "172.67.172.170/32",
+        "2606:4700:3031::6815:2fd1/128",
+        "2606:4700:3037::ac43:acaa/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "1ea8db872dbb64621a0593384a0f1e3febed048737e54a90af860069f1e9a48a",
+          "url": "https://dns.google/resolve?name=bdsm123.xyz&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "7c282065697d4ad5c3b5dc6fc0580f50f609a2a6bfbacf3a4353d5d8157c041b",
+          "url": "https://cloudflare-dns.com/dns-query?name=bdsm123.xyz&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "983897ae6ec11a163fd7617c60dca6b64dd34d4f62868bbc8447f7a9fb7b5e22",
+          "url": "https://dns.google/resolve?name=bdsm123.xyz&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "2dd9180b6ccc69fedb4954aebae77bf121536fdb99294d741489e826c99d93c9",
+          "url": "https://cloudflare-dns.com/dns-query?name=bdsm123.xyz&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "ubnw.net"
+      ],
+      "id": "feed-beats",
+      "prefixes": [
+        "17.172.224.29/32",
+        "17.178.96.7/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "73c011f362f9d4df19b45cad7f492482259d5c7d2ff84de51d5756e29fcb96f6",
+          "url": "https://dns.google/resolve?name=ubnw.net&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "121dc80429715603c70ecb4a91c3f7af4e2267ece3c37a91f474db009f152a3c",
+          "url": "https://cloudflare-dns.com/dns-query?name=ubnw.net&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "beget.de"
+      ],
+      "id": "feed-beget",
+      "prefixes": [
+        "193.168.47.254/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "0e56dd7081e301dd100c16d9b813a9fe30a4c2efaaa5c72400e91e7a3357e4b6",
+          "url": "https://dns.google/resolve?name=beget.de&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "fa2ed19082ea30c46c5ae47234b9c70a50821a154fcc23da47422e771076fbc8",
+          "url": "https://cloudflare-dns.com/dns-query?name=beget.de&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "beisen.cn"
+      ],
+      "id": "feed-beisen",
+      "prefixes": [
+        "101.52.137.11/32",
+        "101.52.137.12/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "b3265d2bc7ff76340d8d338f5043fef07d740911db5c270f8379f2705e914e46",
+          "url": "https://dns.google/resolve?name=beisen.cn&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "3d4bac165aafdd413c72748b8133e8c0ef8945bfd402efaadd1b8bf9f08f1c17",
+          "url": "https://cloudflare-dns.com/dns-query?name=beisen.cn&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bestbuy.cn",
+        "bestbuy.com",
+        "bestbuy.info"
+      ],
+      "id": "feed-bestbuy",
+      "prefixes": [
+        "23.202.152.226/32",
+        "3.33.139.32/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "d42e3e7b554e84250c6f053a8fb16e40535c9884da2618923123e9e608cf2f4c",
+          "url": "https://dns.google/resolve?name=bestbuy.cn&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "aa64c24b96375905ccb48d3f047561f7dd1f87cee79b484c6dba5e1291ce202f",
+          "url": "https://cloudflare-dns.com/dns-query?name=bestbuy.cn&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "e5e364d72c74dbc9e1df5384e7fae18a73ac899a39ef91447dc296788517fca0",
+          "url": "https://dns.google/resolve?name=bestbuy.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "c66ef5654dc844c7a2f398f0fae2415c9af3bdfe54a19b1e4a42c3ed3d132c4f",
+          "url": "https://cloudflare-dns.com/dns-query?name=bestbuy.com&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "f294bcc0d131d9e4086bbe95457d1ca3c957c0ebc7ddbe62b01362afaed43b8d",
+          "url": "https://dns.google/resolve?name=bestbuy.info&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "7e50de354e55695ab24a3eeb1294e5919a4ea8fc42c49f1fd34e0182ac6c8bb0",
+          "url": "https://cloudflare-dns.com/dns-query?name=bestbuy.info&type=1"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "lppz.com"
+      ],
+      "id": "feed-bestore",
+      "prefixes": [
+        "47.102.154.36/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "6807847a39f145d476aeb62102b5c03b7e916d67d6fd9b009d4a62e70b10a4bb",
+          "url": "https://dns.google/resolve?name=lppz.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "567484e104c7ac5dd52e50454fff46c62718455ab113d716547cb3a4208d3212",
+          "url": "https://cloudflare-dns.com/dns-query?name=lppz.com&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bestv.com.cn"
+      ],
+      "id": "feed-bestv",
+      "prefixes": [
+        "54.223.36.247/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "2af0116d7ad3e26c20e107d1e834d2edcae7dce9ea1507ea5664f6da89a2d2fb",
+          "url": "https://dns.google/resolve?name=bestv.com.cn&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "ce9b3fd4ef3adac2323f0a00ee0c0dd467f69fe509d089eb1106a4f7708f660b",
+          "url": "https://cloudflare-dns.com/dns-query?name=bestv.com.cn&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "betboom.ru"
+      ],
+      "id": "feed-betboom",
+      "prefixes": [
+        "178.248.232.165/32",
+        "178.248.232.25/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "1ab04e312e0a194514e23d1ce02a32be30af7eb0d0e61df8660fbd0159e99ea4",
+          "url": "https://dns.google/resolve?name=betboom.ru&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "3a92c85c0714daac99ab23fd0aa029cf563e461aafc178776eb5e95dc6734ef5",
+          "url": "https://cloudflare-dns.com/dns-query?name=betboom.ru&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "betterexplained.com"
+      ],
+      "id": "feed-betterexplained",
+      "prefixes": [
+        "104.21.82.170/32",
+        "172.67.159.214/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "c82d8b37b31b11c9e9fc25c30dce821407c04ec565e4561aa84f207c70e50db9",
+          "url": "https://dns.google/resolve?name=betterexplained.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "55eada4bc724a8e2aa44c5123323796dad847c6316d1861d4ca7db4bab504f1a",
+          "url": "https://cloudflare-dns.com/dns-query?name=betterexplained.com&type=1"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bilibili.cc"
+      ],
+      "id": "feed-bilibili",
+      "prefixes": [
+        "212.64.117.140/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "1ffcee3222a35dd09f1e0e8d362a47e9b9d93937ec648afc2a49cbd6a5071145",
+          "url": "https://dns.google/resolve?name=bilibili.cc&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "abba2e986c3a457b2efc1b797abc64117dee8a5efe339c5925648dc417f3c329",
+          "url": "https://cloudflare-dns.com/dns-query?name=bilibili.cc&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "mincdn.com"
+      ],
+      "id": "feed-bilibili-cdn",
+      "prefixes": [
+        "61.130.181.19/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "8acd422088fd12b967cac0a5e3481d353f64152b003b5c8286aef5547720e5f7",
+          "url": "https://dns.google/resolve?name=mincdn.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "d951026a5ac8ddcf57bffd2fa12447ef72b82d7cf290807cfb2724d0916d9e88",
+          "url": "https://cloudflare-dns.com/dns-query?name=mincdn.com&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "biligame.com"
+      ],
+      "id": "feed-bilibili-game",
+      "prefixes": [
+        "212.64.117.140/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "e6dbba583f32bb593db7ac96de2892a16fe8eabb98999400d07221bb5ca14cdf",
+          "url": "https://dns.google/resolve?name=biligame.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "f68596b3ed3adeee404201829f53a7666f0906e3fe2e940aabda41f292f1da3a",
+          "url": "https://cloudflare-dns.com/dns-query?name=biligame.com&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bili888.com"
+      ],
+      "id": "feed-bilibili2",
+      "prefixes": [
+        "47.90.164.246/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "b47eab9d81597e51729d12e8c001d059fb20526f404510b423c2f155d3ab9688",
+          "url": "https://dns.google/resolve?name=bili888.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "a440a23e5583166738169ada095ff16c5dd168aa65b84d49d2b225e7a0b22ad5",
+          "url": "https://cloudflare-dns.com/dns-query?name=bili888.com&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bitauto.com"
+      ],
+      "id": "feed-bitauto",
+      "prefixes": [
+        "43.169.32.231/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "f78d0dcf4de5cd6db1279bee60f54c5d35561874754c82d3ca054ae25b5396b2",
+          "url": "https://dns.google/resolve?name=bitauto.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "dfaf77572f1aa63c13977a1e7b056dc7f7e0d36b0c37fa0864ee195df14b0725",
+          "url": "https://cloudflare-dns.com/dns-query?name=bitauto.com&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bitflyer.jp"
+      ],
+      "id": "feed-bitflyer",
+      "prefixes": [
+        "23.214.226.122/32",
+        "2600:1408:c400:f80::2644/128",
+        "2600:1408:c400:f94::2644/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "3f03455ae602019a2418f5a0db5ba0e97cd3492e74357baac6bd34b22af4f9e2",
+          "url": "https://dns.google/resolve?name=bitflyer.jp&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "0a9cb71051d52d4dba3090ccee38544376265668335516d801b0c26590def3c6",
+          "url": "https://cloudflare-dns.com/dns-query?name=bitflyer.jp&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "a59d5ba72d2b53bf1fb8d075179d7a45458855f5eb7f9e6faa169c654f6602ea",
+          "url": "https://dns.google/resolve?name=bitflyer.jp&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "a93a1ad7999664461aab6b23845563e3a566a760fab53ef7f1b69d5c42ddb3b8",
+          "url": "https://cloudflare-dns.com/dns-query?name=bitflyer.jp&type=28"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bitly.is",
+        "bitly.com",
+        "bit.ly"
+      ],
+      "id": "feed-bitly",
+      "prefixes": [
+        "67.199.248.10/32",
+        "67.199.248.11/32",
+        "67.199.248.12/32",
+        "67.199.248.13/32",
+        "67.199.248.14/32",
+        "67.199.248.15/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "3e8b894fcfc2d61ee6e64360f9d82cc9703d5c945b30f7ecc9c74b6cea7932b5",
+          "url": "https://dns.google/resolve?name=bitly.is&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "5703b9f83e48dc540cc76688d65b0878520734adcc132814d3be1bbb80267b91",
+          "url": "https://cloudflare-dns.com/dns-query?name=bitly.is&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "593e93dfc96f0dca996e6d29b2a5abb6c0947c8f1fc0dc7b7b4b938e6d6e6f9c",
+          "url": "https://dns.google/resolve?name=bitly.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "e4d13cb24150fd0b6ace30e4233dab86178ffd11bd2b4d48154d4441e946946a",
+          "url": "https://cloudflare-dns.com/dns-query?name=bitly.com&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "9f3ff2b3ede1d784ce84fea44272d192df6e7be1c15ef53bde08659093ee495b",
+          "url": "https://dns.google/resolve?name=bit.ly&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "dd3803326a3a811b27feabf89da62236825100f005e90d6185bda9c42e13bd1a",
+          "url": "https://cloudflare-dns.com/dns-query?name=bit.ly&type=1"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bitrix.info"
+      ],
+      "id": "feed-bitrix",
+      "prefixes": [
+        "217.16.19.172/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "4f248ffca4053fe8eddaa0f7d636faab4c9fd9099cfc1e615048ac7da70789b4",
+          "url": "https://dns.google/resolve?name=bitrix.info&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "81b36219f69db9bfcbf884efa246c6fe15e581175ed56182fc7321fe13ee0c21",
+          "url": "https://cloudflare-dns.com/dns-query?name=bitrix.info&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bitsquare.io"
+      ],
+      "id": "feed-bitsquare",
+      "prefixes": [
+        "192.64.119.243/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "080477c56329bc29e89cd4019cdb2aaabc3208e59a4ddebdae450e62d5f66a68",
+          "url": "https://dns.google/resolve?name=bitsquare.io&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "70f8966de71edce99684efa4cdc716d49f7966cbc86e28a9dfe03c37893e7c70",
+          "url": "https://cloudflare-dns.com/dns-query?name=bitsquare.io&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bitwarden.eu"
+      ],
+      "id": "feed-bitwarden",
+      "prefixes": [
+        "104.21.25.95/32",
+        "172.67.133.248/32",
+        "2606:4700:3033::6815:195f/128",
+        "2606:4700:3033::ac43:85f8/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "9e96ec385f7c86c7255a14ad9bdf5798931244aece5dd056efef604c6f130a14",
+          "url": "https://dns.google/resolve?name=bitwarden.eu&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "a210e8e43f5240f13081198ceb07dd6d1dc837baee71699b71c334d65c4a3485",
+          "url": "https://cloudflare-dns.com/dns-query?name=bitwarden.eu&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "263464e7fe0c6b44a1bac789c2a95ef3c904e669d0475a767129853f3d4d0b4f",
+          "url": "https://dns.google/resolve?name=bitwarden.eu&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "538a5e66e29a0cd78605b6a2b205ae880947d54fe6bf7c743173f8352f36115f",
+          "url": "https://cloudflare-dns.com/dns-query?name=bitwarden.eu&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bjyouth.net"
+      ],
+      "id": "feed-bjyouth",
+      "prefixes": [
+        "103.83.45.242/32",
+        "2403:e7c0:1::ae/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "d31e7dfb94b74cf138ab91648fd8cba631e99a1bd1899481e87e36c2e0392fcf",
+          "url": "https://dns.google/resolve?name=bjyouth.net&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "fb77da5b1a6020369397d99818979792cd3cee2a1774f331b5fbdc4e03d6611c",
+          "url": "https://cloudflare-dns.com/dns-query?name=bjyouth.net&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "33bca755c4521f1f0ab05d86186af70ca2291cf0aea27aff40bbc80f72c9c227",
+          "url": "https://dns.google/resolve?name=bjyouth.net&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "163f59235755215532a19693e99feac4e54e623931b57b63715c005cab4a67a6",
+          "url": "https://cloudflare-dns.com/dns-query?name=bjyouth.net&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "blender.org"
+      ],
+      "id": "feed-blender",
+      "prefixes": [
+        "104.20.41.146/32",
+        "172.66.172.236/32",
+        "2606:4700:10::6814:2992/128",
+        "2606:4700:10::ac42:acec/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "70bc5a80eac85aacbf940d4421eac1f6887977790a99a338caeeb6f04511e107",
+          "url": "https://dns.google/resolve?name=blender.org&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "72be494a8d814f8c2cbbc0841a7e754cd81be3c99fe4c22da62c6877eb3e00f8",
+          "url": "https://cloudflare-dns.com/dns-query?name=blender.org&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "4ea7f03aa5af77f3a316c7998600e7f6c542599d690fbdc6d4bd5beaf1f60b08",
+          "url": "https://dns.google/resolve?name=blender.org&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "28b21e351277b6924875cc28108e3e8de332175444d7ce816f178d0e501f5aa2",
+          "url": "https://cloudflare-dns.com/dns-query?name=blender.org&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "blogspot.ba"
+      ],
+      "id": "feed-blogspot",
+      "prefixes": [],
+      "shared_excluded": 0,
+      "sources": [],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bloomberg.cn"
+      ],
+      "id": "feed-bloomberg",
+      "prefixes": [
+        "15.197.146.156/32",
+        "3.33.146.110/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "440de85588ffde6c92be331586ebc5222464baaad159bbe8f7cb85a5f9672d25",
+          "url": "https://dns.google/resolve?name=bloomberg.cn&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "6847432f26fb35fed80ae49494b973fa1a085686c937c9a8094b87c470bfd96e",
+          "url": "https://cloudflare-dns.com/dns-query?name=bloomberg.cn&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bluearchive.jp"
+      ],
+      "id": "feed-bluearchive",
+      "prefixes": [
+        "47.238.3.21/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "1526372a4f41a51e79919fc1d662d1d9129f561ea7d2edc144de7ff79b992b71",
+          "url": "https://dns.google/resolve?name=bluearchive.jp&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "888b3a383356b56d6522270148d7f5e8207a935e01f1b5f4a7183418b67adddd",
+          "url": "https://cloudflare-dns.com/dns-query?name=bluearchive.jp&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bluepoch.com"
+      ],
+      "id": "feed-bluepoch",
+      "prefixes": [
+        "119.188.219.122/32",
+        "2408:8719:100:b6::41/128",
+        "2408:8738:b000:1c:6a::/128",
+        "2408:873c:5011:0:70::14/128",
+        "2408:8740:d4fc:335::1a/128",
+        "2408:8744:d05:12::84/128",
+        "2408:874c:0:74:4c::/128",
+        "2408:8764:22:1f:70::16/128",
+        "2409:8c14:f1a:1045::22/128",
+        "240e:90c:1301:14a::22/128",
+        "49.74.197.156/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "d000c894c121050cb082a49733315b6c2285c3f9327e10e895f6e6ea4e9efbc8",
+          "url": "https://dns.google/resolve?name=bluepoch.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "3fa7aef139fe7f84b166af9242c2c5056e83a7743842243cf133139aa60c9f29",
+          "url": "https://cloudflare-dns.com/dns-query?name=bluepoch.com&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "9975da28fdecf78490c75f44d4dbfb050d20773103be55c27c786f17d5616be0",
+          "url": "https://dns.google/resolve?name=bluepoch.com&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "414a7fd86f4ff3f8ca745c6f2f26d247ae76428cf7ae478b74c87629a76ab3ec",
+          "url": "https://cloudflare-dns.com/dns-query?name=bluepoch.com&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "sl916.com"
+      ],
+      "id": "feed-bluepoch-games",
+      "prefixes": [
+        "119.188.219.122/32",
+        "2408:8719:100:b6::41/128",
+        "2408:8738:b000:1c:6a::/128",
+        "2408:873c:5011:0:70::14/128",
+        "2408:8740:d4fc:335::1a/128",
+        "2408:8744:d05:12::84/128",
+        "2408:874c:0:74:4c::/128",
+        "2408:8764:22:1f:70::16/128",
+        "2409:8c14:f1a:1045::22/128",
+        "240e:90c:1301:14a::22/128",
+        "49.74.197.156/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "a843d905adb924db87f69e53eae20aa6b8e52a8d9a06537f26fc8c8b3115ffc6",
+          "url": "https://dns.google/resolve?name=sl916.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "16a924a41b4a0fe47cc75ef597965a5de6d62b9807d2fde58759ee02fcae9180",
+          "url": "https://cloudflare-dns.com/dns-query?name=sl916.com&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "9c7bab1852a7f89c15e07a2560a7298e5e770f1d00f113676e23992aee84d151",
+          "url": "https://dns.google/resolve?name=sl916.com&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "516b7495b078a53e5ea85c8fca7c6836df8641294a63bc3ddf34b520d3b170bd",
+          "url": "https://cloudflare-dns.com/dns-query?name=sl916.com&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bsky.app"
+      ],
+      "id": "feed-bluesky",
+      "prefixes": [
+        "18.226.175.13/32",
+        "3.133.250.106/32",
+        "3.23.206.144/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "5f8abd71416c6e1668124cb43d78bb6af2375a0ac86259e7dcd483808f36b7a1",
+          "url": "https://dns.google/resolve?name=bsky.app&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "a43b7b2fef0cb7f0c5ff5c6019c3e5a0687e9372bd48d16767fc3f1e6dc89acb",
+          "url": "https://cloudflare-dns.com/dns-query?name=bsky.app&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "blurams.app",
+        "blurams.com",
+        "www.blurams.com"
+      ],
+      "id": "feed-blurams",
+      "prefixes": [
+        "104.18.6.181/32",
+        "104.18.7.181/32",
+        "104.21.36.245/32",
+        "172.67.201.99/32",
+        "2606:4700:3031::ac43:c963/128",
+        "2606:4700:3033::6815:24f5/128",
+        "2606:4700::6812:6b5/128",
+        "2606:4700::6812:7b5/128",
+        "44.240.126.58/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "e1958161c38e321b2566ffc2aa3fab2e33675093329c7e6481cf104908e3cead",
+          "url": "https://dns.google/resolve?name=blurams.app&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "25e327ede6469270a5c4d1909a505d29ecf07ed76d51416cf8eefeded45b0ad7",
+          "url": "https://cloudflare-dns.com/dns-query?name=blurams.app&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "85162d46c5b2efe34fdb06b434ea17b0ed3b5d95430a2a8b03caf5ccd6f87e16",
+          "url": "https://dns.google/resolve?name=blurams.app&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "8eb7545865a64efac0e3df99d45fa4ce5218ef154a32b695fdc64ab217c7e1ab",
+          "url": "https://cloudflare-dns.com/dns-query?name=blurams.app&type=28"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "e2182ef87d389a8295ff42ef730b978d5cb657cd44ec40268438576905764246",
+          "url": "https://dns.google/resolve?name=blurams.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "a0248dacfcc7c6fdab81121bcbb8d47bc304e38677df268fa3de15f356f755ac",
+          "url": "https://cloudflare-dns.com/dns-query?name=blurams.com&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "e1246adc491b4818040885474ee182c0112355ce9dcd0b1c5408cb603d246663",
+          "url": "https://dns.google/resolve?name=www.blurams.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "3cb771aa02d11ba7b549ab24350a2b8efd1c6f344a99a09f7bcf14811acac1e1",
+          "url": "https://cloudflare-dns.com/dns-query?name=www.blurams.com&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "4e1d092610db9cf3bc1f093d7c8c01f42011068281d954e153e4dde9f78673a3",
+          "url": "https://dns.google/resolve?name=www.blurams.com&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "d5150cb29316c849ffc43840a053c44eba0535849c52e5cd97fdd50b87646d26",
+          "url": "https://cloudflare-dns.com/dns-query?name=www.blurams.com&type=28"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bmw.am",
+        "bmw.at",
+        "bmw.az"
+      ],
+      "id": "feed-bmw",
+      "prefixes": [
+        "104.21.2.216/32",
+        "160.46.226.165/32",
+        "172.67.129.184/32",
+        "2606:4700:3035::6815:2d8/128",
+        "2606:4700:3035::ac43:81b8/128",
+        "89.147.254.3/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "d6d227d153aa346ad83d2b7448ee5c055d9866e0f4cc0a464e92f3c410b0c5c4",
+          "url": "https://dns.google/resolve?name=bmw.am&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "1a6b7e2009ab33cc887d5d7f2954dfdbaa584daf73f060e437958d9b5ba3af38",
+          "url": "https://cloudflare-dns.com/dns-query?name=bmw.am&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "5ee647bfd9718670595873613602e7d332d664c28ffd257d9da8e54540cfe3ae",
+          "url": "https://dns.google/resolve?name=bmw.am&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "7d6f329b5cef8ca055268d9b1307b784c76b16704a72e5f3ab959194cbaf4111",
+          "url": "https://cloudflare-dns.com/dns-query?name=bmw.am&type=28"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "e21f9fe3ffbb7a6280fb60dc4584eea00afc498b6dee60277b945d00702ab00e",
+          "url": "https://dns.google/resolve?name=bmw.at&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "2c26c414dbe210f4a5f989aaa99381c8e6d9f51cf2e1da066542933034daa866",
+          "url": "https://cloudflare-dns.com/dns-query?name=bmw.at&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "279fe2cb4a1aebe6c3cef55209ed8d41e7deb93f394e6e6487095bb2a6dd87f2",
+          "url": "https://dns.google/resolve?name=bmw.az&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "f4ecf92b72e7ce181eaf34dc32f011e99c4283b36b5aea7e6b5c7bce15af7650",
+          "url": "https://cloudflare-dns.com/dns-query?name=bmw.az&type=1"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "boboporn.com"
+      ],
+      "id": "feed-boboporn",
+      "prefixes": [
+        "104.21.51.70/32",
+        "172.67.176.241/32",
+        "2606:4700:3031::ac43:b0f1/128",
+        "2606:4700:3036::6815:3346/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "9f1c031644e30ae2a9a8982fedb211616e6ffdfcbbe880aca662584512eeb946",
+          "url": "https://dns.google/resolve?name=boboporn.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "30ca130f6480b8f02dcdec8f794a5e190698941453c22d6f2a1639016f5b2aa4",
+          "url": "https://cloudflare-dns.com/dns-query?name=boboporn.com&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "cbccf7261ead804566cf8b550e1fb4198ec868677a6a49fa03945eab74594700",
+          "url": "https://dns.google/resolve?name=boboporn.com&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "58bef8c2b9788a185f8da4c0d93fb1b06c4ef82d1951733371a3c75fc45bd6c6",
+          "url": "https://cloudflare-dns.com/dns-query?name=boboporn.com&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "boccfc.cc"
+      ],
+      "id": "feed-boc",
+      "prefixes": [
+        "180.167.192.10/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "5c992c12f9ef2c4285867cf0189361e408a0416c62543a10e405ab75faf05499",
+          "url": "https://dns.google/resolve?name=boccfc.cc&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "f6e3e89a62e7090031771c89b2e6cedbd8d033159d08622b15d6209c0f6e3464",
+          "url": "https://cloudflare-dns.com/dns-query?name=boccfc.cc&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bohemia.net"
+      ],
+      "id": "feed-bohemia",
+      "prefixes": [
+        "104.18.22.209/32",
+        "104.18.23.209/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "aae4671d7c082787a270d758df1a622f4c82984708d26fae8192be495ff46338",
+          "url": "https://dns.google/resolve?name=bohemia.net&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "8c886cc35625bbb2e466c021c253c0ab01bc885983c7ecf1d465c4f6c62fb5c9",
+          "url": "https://cloudflare-dns.com/dns-query?name=bohemia.net&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bongacams.com"
+      ],
+      "id": "feed-bongacams",
+      "prefixes": [
+        "185.229.206.112/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "d7726a6e48bd88ac4bc5b8046c4666cebb2bde7fdaa9dba440af4bff3220ddf8",
+          "url": "https://dns.google/resolve?name=bongacams.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "38cfe9e06fb6f71650de0827ca8e2be5bef2fb77dee4a1d1b78c6a42d0e332fc",
+          "url": "https://cloudflare-dns.com/dns-query?name=bongacams.com&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "booking.cn"
+      ],
+      "id": "feed-booking",
+      "prefixes": [
+        "3.167.69.108/32",
+        "3.167.69.111/32",
+        "3.167.69.117/32",
+        "3.167.69.56/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "94f7fef6ced160aaa129a058d55e5d74d52a551673a994aae1bed2f687369ff3",
+          "url": "https://dns.google/resolve?name=booking.cn&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "12ccb141d933f1fd1806c02f1fe8de256c64a1b022b1fbbc805ec19337643a30",
+          "url": "https://cloudflare-dns.com/dns-query?name=booking.cn&type=1"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "books.com.tw"
+      ],
+      "id": "feed-books",
+      "prefixes": [
+        "113.196.250.30/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "b4e591159b69f7d95484907e9ddab6a8596c8ce19ae1a6411209763d14d57be0",
+          "url": "https://dns.google/resolve?name=books.com.tw&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "905dea1603628325f3329a2acf148d850434b026b64972d9f733519d0aaaf0e7",
+          "url": "https://cloudflare-dns.com/dns-query?name=books.com.tw&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "boomerang.com"
+      ],
+      "id": "feed-boomerang",
+      "prefixes": [
+        "34.230.101.18/32",
+        "52.0.36.105/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "d3b31fa7f8afb920d2265040262e45d46758df90b5013086dbcf0e27630deacf",
+          "url": "https://dns.google/resolve?name=boomerang.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "41e8390ffd9b6ecb957f8f9ad51cc0829dad3363054e8efa74f7d77ba5820772",
+          "url": "https://cloudflare-dns.com/dns-query?name=boomerang.com&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bootcdn.cn"
+      ],
+      "id": "feed-bootcdn",
+      "prefixes": [
+        "128.14.165.153/32",
+        "98.98.253.37/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "05b2a75920681ee151495ccdaa01c910b88eda4f9b477d77bf91109c1fb6689a",
+          "url": "https://dns.google/resolve?name=bootcdn.cn&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "a8ac4d30a93bef3514a077f8521cb1ff90e6b610ab837152915723e453575979",
+          "url": "https://cloudflare-dns.com/dns-query?name=bootcdn.cn&type=1"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "bootstrapcdn.com"
+      ],
+      "id": "feed-bootstrap",
+      "prefixes": [
+        "104.18.10.207/32",
+        "104.18.11.207/32",
+        "2606:4700::6812:acf/128",
+        "2606:4700::6812:bcf/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "9324295fdc75790fb7c281ac8d1fc374e61c1a324944cdb8dfd77624edd89c0f",
+          "url": "https://dns.google/resolve?name=bootstrapcdn.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "d22538f4a86cf8521c1b042d5804ad79e3cf7e8e1ed80dfdfad8b18763c93c42",
+          "url": "https://cloudflare-dns.com/dns-query?name=bootstrapcdn.com&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "26fd3e36c8958cb97e4fb7d0d8e666621acc3ca1d9051b196f87867957502c29",
+          "url": "https://dns.google/resolve?name=bootstrapcdn.com&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "b5ffa97ac6c028c801d50bf974be5cce993c36bf0291b44c62579c1810e3d505",
+          "url": "https://cloudflare-dns.com/dns-query?name=bootstrapcdn.com&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "borneo.world"
+      ],
+      "id": "feed-borneoschematics",
+      "prefixes": [
+        "104.26.14.73/32",
+        "104.26.15.73/32",
+        "172.67.75.176/32",
+        "2606:4700:20::681a:e49/128",
+        "2606:4700:20::681a:f49/128",
+        "2606:4700:20::ac43:4bb0/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "f2aa9da337c68c66fdffc8b37a8fa733d936da6ff5ae865bdd6799ffa5651367",
+          "url": "https://dns.google/resolve?name=borneo.world&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "5509e0b31a36c69b1c4c4b8068f8f616561e4030274283687d1545f60ce3e45d",
+          "url": "https://cloudflare-dns.com/dns-query?name=borneo.world&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "f1cfca74cb56bf0277ddbde523a23809682b3ba774994b8138291410e7a384d6",
+          "url": "https://dns.google/resolve?name=borneo.world&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "c1ebae51f2bfd3c9d5e696d54cd6c087515dd50fa7c3e3ddf984d121e5a56e4b",
+          "url": "https://cloudflare-dns.com/dns-query?name=borneo.world&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "boslife.net"
+      ],
+      "id": "feed-boslife",
+      "prefixes": [
+        "104.21.43.38/32",
+        "172.67.218.222/32",
+        "2606:4700:3032::6815:2b26/128",
+        "2606:4700:3034::ac43:dade/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "4d3f1e5e7b7da9b496ec1e74803930cf8e02a00b440302b19b39e51343cd6b67",
+          "url": "https://dns.google/resolve?name=boslife.net&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "be8a3400a574b8bf1305a6ef185a74850995d5824fe3270ba4ec1681c6b90cbb",
+          "url": "https://cloudflare-dns.com/dns-query?name=boslife.net&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "c70432ce9ef3dbfecd9620e93bdddc27fdbd545929409eccabc29daf61655d8f",
+          "url": "https://dns.google/resolve?name=boslife.net&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "d426e6229ff2c3633b5896a96134d29cc594b2937ca228fa97b58eb5f7944db9",
+          "url": "https://cloudflare-dns.com/dns-query?name=boslife.net&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "boxun.com"
+      ],
+      "id": "feed-boxun",
+      "prefixes": [
+        "104.26.14.177/32",
+        "104.26.15.177/32",
+        "172.67.72.87/32",
+        "2606:4700:20::681a:eb1/128",
+        "2606:4700:20::681a:fb1/128",
+        "2606:4700:20::ac43:4857/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "485deb599a84a88416c5029b6aaf3a4052f91344953b8152955b4d3ff7ef4c87",
+          "url": "https://dns.google/resolve?name=boxun.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "af7596e7c2628411322bddc3fb36f47804e3fab7d273009c074a9a24c9667940",
+          "url": "https://cloudflare-dns.com/dns-query?name=boxun.com&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "5e15ba796048456d42cdbfef7007b82b8f8a9f1c892554f8edb0bf12fcb2d0e1",
+          "url": "https://dns.google/resolve?name=boxun.com&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "68d2782d4a0209bfcb5995e89b930873f093cb4e23e8efb3ffc3dff7fd272e29",
+          "url": "https://cloudflare-dns.com/dns-query?name=boxun.com&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "boylove.cc"
+      ],
+      "id": "feed-boylove",
+      "prefixes": [
+        "104.26.12.246/32",
+        "104.26.13.246/32",
+        "172.67.72.188/32",
+        "2606:4700:20::681a:cf6/128",
+        "2606:4700:20::681a:df6/128",
+        "2606:4700:20::ac43:48bc/128"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "106223c8cd066dd06ee4fa1823851408f0895c41406de46167db6896c91a255b",
+          "url": "https://dns.google/resolve?name=boylove.cc&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "746151c1775cd9390af7d9f2a799a479096239f8e8fc270c3e71513ac934fd11",
+          "url": "https://cloudflare-dns.com/dns-query?name=boylove.cc&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "164c04e50ed4ed329e4af51facf9a761de1bc19bac6706286fa79d4b08e9fbd6",
+          "url": "https://dns.google/resolve?name=boylove.cc&type=28"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "1cfd2dcb3280781ba977d045e3123b6303fe6354cfa31501df1597556f7b6e07",
+          "url": "https://cloudflare-dns.com/dns-query?name=boylove.cc&type=28"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "braveux.com"
+      ],
+      "id": "feed-braveux",
+      "prefixes": [
+        "104.198.14.52/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "4a147d6c345fb333e734ff991fc83a29a6f3e1047ccf9275ce15e7dd6b338ab6",
+          "url": "https://dns.google/resolve?name=braveux.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "26f30f003e9af530e7c678df25aa842d39b22b64df4064f41ebe15aa4c3215de",
+          "url": "https://cloudflare-dns.com/dns-query?name=braveux.com&type=1"
+        }
+      ],
+      "status": "unchanged"
+    },
+    {
+      "errors": [],
+      "hosts": [
+        "brazzers.com",
+        "brazzers.xxx",
+        "mofos.com"
+      ],
+      "id": "feed-brazzers",
+      "prefixes": [
+        "18.223.197.26/32",
+        "66.254.114.234/32"
+      ],
+      "shared_excluded": 0,
+      "sources": [
+        {
+          "provider": "google-dns",
+          "sha256": "c99f7d5c74d5b60b93dac9705333c00191cf36a7982a932c6ce180107566fb10",
+          "url": "https://dns.google/resolve?name=brazzers.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "e5ce3f0118c7d4741ae6b498f74ca028a93a82a2657ce4a9377caa7f63486707",
+          "url": "https://cloudflare-dns.com/dns-query?name=brazzers.com&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "cf9f44a04295bc03df63b29b1d27274f6857bdd8d3c7504f83ea23ff7d02a4ec",
+          "url": "https://dns.google/resolve?name=brazzers.xxx&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "25274d5a0e89acd937c5edd893c78dc9f91a4a0fef50907d02585f48c33df6b2",
+          "url": "https://cloudflare-dns.com/dns-query?name=brazzers.xxx&type=1"
+        },
+        {
+          "provider": "google-dns",
+          "sha256": "98f34ce18827f8c0b32058752ddd6c17b2c03a9dc88995b0ba39c01b1117cc0e",
+          "url": "https://dns.google/resolve?name=mofos.com&type=1"
+        },
+        {
+          "provider": "cloudflare-dns",
+          "sha256": "3ab83251951cb6cbbf5e1a78fabb41a68faeb8f770d07cd046605ad870aae11c",
+          "url": "https://cloudflare-dns.com/dns-query?name=mofos.com&type=1"
+        }
+      ],
+      "status": "review"
+    }
+  ],
   "inventory": [
     {
       "accepted": [
@@ -157,7 +1991,7 @@
         }
       ],
       "provider": "aws",
-      "sha256": "3f97cf7ed7c96d1f1c5133d3f8035e32113a06d1eefebb00c4e92ae83d7c4105",
+      "sha256": "b57868c0c017ea96d5697996ce5f73a4e6e267c2bd29f2f5397a178457afcd32",
       "status": "unchanged",
       "url": "https://ip-ranges.amazonaws.com/ip-ranges.json"
     },
@@ -817,7 +2651,7 @@
       "new_sample": [],
       "sources": [
         {
-          "sha256": "c8db2cad9b4a680a219b1bf5492b8054e3011c316c94f71fcbc8a5421ab5e5d1",
+          "sha256": "c87beb4847535fb5c0b40d8d230b9b828a26be37a7a05234365f5c22562575d2",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
