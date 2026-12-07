@@ -1,0 +1,325 @@
+"""Build and verify a single immutable release of the public route catalog."""
+
+import argparse
+from collections import Counter
+from datetime import date
+import hashlib
+import html
+import ipaddress
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+from string import Template
+import tempfile
+from urllib.parse import urlsplit
+
+
+ROOT = Path(__file__).resolve().parent
+REGIONS = {"foreign": "Иностранные", "russian": "Российские"}
+REQUIRED_INITIAL = {
+    "foreign": frozenset("""
+        service-warehouse service-adobe service-anydesk service-autodesk service-binance chatgpt claude
+        service-discord service-element service-envato facebook service-figma service-gemini service-github
+        service-grok service-hetzner instagram service-jetbrains service-linkedin service-manus meta netflix
+        service-patreon service-pinterest service-protonmail service-qoder service-roblox service-signal
+        service-snapchat service-soundcloud speedtest service-spotify telegram tiktok service-tor
+        service-trae service-tuta service-twitch service-viber service-wechat whatsapp wikipedia
+        service-windsurf service-x youtube service-zoom
+    """.split()),
+    "russian": frozenset("""
+        service-aeroflot service-vk service-gosuslugi service-dzen service-ivi service-kinopoisk
+        service-mvd service-mos service-ok service-mail service-rzd service-rosreestr service-smotrim
+        service-sfr service-nalog service-yandex service-keenetic service-kion service-okko service-premier
+        service-rockblack service-rutube service-viju service-wink
+    """.split()),
+}
+FORMATS = {"bat": ("BAT", ".bat"), "domains": ("Домены TXT", "_domen.txt"), "ip": ("IP-сети TXT", "_ip.txt")}
+SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,62}\Z")
+STEM = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,62}\Z")
+DOMAIN = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\Z")
+REPOSITORY = re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\Z")
+BAT_ROUTE = re.compile(r"^\s*route\s+(?:-p\s+)?add\s+([0-9.]+)\s+mask\s+([0-9.]+)\s+",
+                       re.IGNORECASE | re.MULTILINE)
+EXCLUDED = tuple(ipaddress.ip_network(prefix) for prefix in (
+    "0.0.0.0/8", "10.0.0.0/8", "100.64.0.0/10", "127.0.0.0/8", "169.254.0.0/16",
+    "172.16.0.0/12", "192.0.0.0/24", "192.0.2.0/24", "192.168.0.0/16",
+    "198.18.0.0/15", "198.51.100.0/24", "203.0.113.0/24", "224.0.0.0/4", "240.0.0.0/4",
+    "1.1.1.0/24", "1.0.0.0/24", "8.8.8.0/24", "8.8.4.0/24", "9.9.9.0/24",
+    "::/128", "::1/128", "::ffff:0:0/96", "64:ff9b::/96", "100::/64", "2001:db8::/32",
+    "fc00::/7", "fe80::/10", "ff00::/8",
+))
+
+
+def json_bytes(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
+
+
+def sha256(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def public_prefix(value):
+    network = ipaddress.ip_network(value, strict=True)
+    if network.prefixlen < (16 if network.version == 4 else 32):
+        raise ValueError(f"Слишком широкий префикс: {value}")
+    if (not network.network_address.is_global or not network.broadcast_address.is_global
+            or any(net.version == network.version and net.overlaps(network) for net in EXCLUDED)):
+        raise ValueError(f"Служебная или непубличная сеть: {value}")
+    return network
+
+
+def canonical_networks(prefixes):
+    return sorted({public_prefix(prefix) for prefix in prefixes},
+                  key=lambda net: (net.version, int(net.network_address), net.prefixlen))
+
+
+def parse_bat(content):
+    networks = set()
+    text = content.decode("utf-8-sig", errors="replace")
+    for address, mask in BAT_ROUTE.findall(text):
+        try:
+            networks.add(ipaddress.IPv4Network(f"{address}/{mask}", strict=False))
+        except ValueError:
+            continue
+        if len(networks) > 12000:
+            raise ValueError("Источник превысил допустимый размер списка")
+    if not networks:
+        raise ValueError("Источник не содержит распознанных маршрутов IPv4")
+    return networks
+
+
+def public_only(networks):
+    accepted = set()
+    for network in networks:
+        try:
+            accepted.add(public_prefix(str(network)))
+        except ValueError:
+            continue
+    return accepted
+
+
+def canonical_domain(value):
+    domain = value.strip().rstrip(".").encode("idna").decode("ascii").lower()
+    if len(domain) > 253 or not DOMAIN.fullmatch(domain) or domain.rsplit(".", 1)[-1].isdigit():
+        raise ValueError(f"Некорректный домен: {value}")
+    return domain
+
+
+def file_bytes(prefixes, domains):
+    networks = canonical_networks(prefixes)
+    hostnames = sorted({canonical_domain(domain) for domain in domains})
+    bat = [f"route add {net.network_address} mask {net.netmask} 0.0.0.0\r\n"
+           for net in networks if net.version == 4]
+    if not bat or not hostnames:
+        raise ValueError("Для публикации требуются IPv4 BAT и список доменов")
+    return {
+        "bat": "".join(bat).encode("ascii"),
+        "domains": "".join(domain + "\n" for domain in hostnames).encode("ascii"),
+        "ip": "".join(str(net) + "\n" for net in networks).encode("ascii"),
+    }
+
+
+def validate(raw):
+    if raw.get("schema") != 1 or not isinstance(raw.get("services"), list):
+        raise ValueError("Неподдерживаемая схема каталога")
+    expected = raw["approved_roster"]
+    if set(expected) != REGIONS.keys():
+        raise ValueError("Утверждённый список должен содержать два раздела")
+    roster = {group: sorted(entry["id"] for entry in raw["services"] if entry["region"] == group)
+              for group in REGIONS}
+    if any(not REQUIRED_INITIAL[group].issubset(roster[group]) or roster[group] != sorted(expected[group])
+           for group in REGIONS):
+        raise ValueError("Карточки отличаются от утверждённого списка")
+    paths = set()
+    ids = set()
+    for service in raw["services"]:
+        card_id, region, stem, slug = (service[field] for field in ("id", "region", "stem", "slug"))
+        if (card_id in ids or not SLUG.fullmatch(card_id) or region not in REGIONS
+                or not STEM.fullmatch(stem) or not SLUG.fullmatch(slug) or (region, slug) in paths):
+            raise ValueError(f"Недопустимый или повторяющийся идентификатор: {card_id}")
+        ids.add(card_id)
+        paths.add((region, slug))
+        date.fromisoformat(service["updated"])
+        if any(not isinstance(service[key], str) or not service[key].strip()
+               for key in ("name", "description", "category")):
+            raise ValueError(f"Карточка без обязательного описания: {card_id}")
+        if not isinstance(service["aliases"], list) or not all(isinstance(value, str) for value in service["aliases"]):
+            raise ValueError(f"Некорректные поисковые имена: {card_id}")
+        providers = set()
+        for source in service["sources"]:
+            address = urlsplit(source["url"])
+            if address.scheme != "https" or not address.hostname or address.username:
+                raise ValueError(f"Непроверенный URL источника: {card_id}")
+            if not re.fullmatch(r"[a-f0-9]{64}", source["sha256"]):
+                raise ValueError(f"Некорректная контрольная сумма источника: {card_id}")
+            providers.add(source["provider"])
+        if len(providers) < 2:
+            raise ValueError(f"Нужны два источника: {card_id}")
+        file_bytes(service["prefixes"], service["domains"])
+    return raw
+
+
+def load_catalog(path):
+    return validate(json.loads(path.read_text(encoding="utf-8")))
+
+
+def relative_path(entry, suffix):
+    return f"{entry['region']}/{entry['slug']}/{entry['stem']}{suffix}"
+
+
+def make_manifest(data, destination):
+    entries = []
+    for service in data["services"]:
+        contents = file_bytes(service["prefixes"], service["domains"])
+        families = sorted({public_prefix(prefix).version for prefix in service["prefixes"]})
+        files = {}
+        for key, (label, suffix) in FORMATS.items():
+            path = relative_path(service, suffix)
+            saved = destination / path
+            saved.parent.mkdir(parents=True, exist_ok=True)
+            saved.write_bytes(contents[key])
+            files[key] = {"path": path, "bytes": len(contents[key]), "sha256": sha256(contents[key]),
+                          "label": label}
+        entries.append({
+            **{key: service[key] for key in ("id", "slug", "region", "name", "description", "category",
+                                             "aliases", "updated", "sources")},
+            "hosts": sorted({canonical_domain(domain) for domain in service["domains"]}),
+            "families": families, "bat_families": [4], "files": files,
+        })
+    counts = dict(Counter(entry["region"] for entry in entries))
+    return {"schema": 1, "version": sha256(json_bytes(entries))[:16], "counts": counts, "services": entries}
+
+
+def display_bytes(size):
+    return str(size) + " Б" if size < 1024 else f"{size / 1024:.1f}".replace(".", ",") + " КБ"
+
+
+def row(entry, base):
+    h = html.escape
+    files = entry["files"]
+    name = h(entry["name"])
+    attributes = {
+        "id": entry["slug"],
+        "data-name": entry["name"],
+        "data-search": " ".join([entry["name"], *entry["aliases"], *entry["hosts"]]),
+        "data-category": entry["category"],
+        "data-updated": entry["updated"],
+        "data-bat-size": str(files["bat"]["bytes"]),
+        "data-ipv6": str(6 in entry["families"]).lower(),
+        "data-formats": " ".join(files),
+    }
+    attrs = " ".join(f'{key}="{h(value, quote=True)}"' for key, value in attributes.items())
+    links = "".join(
+        f'<a class="file{" primary" if kind == "bat" else ""}" href="{h(base + item["path"])}" '
+        f'download aria-label="Скачать {h(item["label"])} для {name}">{h(item["label"])}</a>'
+        for kind, item in files.items()
+    )
+    sizes = " · ".join(f'{item["label"]} {display_bytes(item["bytes"])}' for item in files.values())
+    versions = " и ".join("IPv" + str(family) for family in entry["families"])
+    return (
+        f'<li class="route" {attrs}><div class="summary"><h2><a href="#{entry["slug"]}">{name}</a></h2>'
+        f'<p>{h(entry["description"])}</p><details class="route-details"><summary>О файлах</summary>'
+        f'<p>{h(sizes)}</p><p>IP TXT — {versions} · BAT — IPv4</p>'
+        f'<p>Изменено <time datetime="{entry["updated"]}">{entry["updated"]}</time></p>'
+        f'</details></div><div class="actions">{links}</div></li>'
+    )
+
+
+def render_page(template, manifest, region, base, repo):
+    h = html.escape
+    entries = [item for item in manifest["services"] if item["region"] == region]
+    entries.sort(key=lambda item: (item["name"].casefold(), item["slug"]))
+    tabs = []
+    for key, label in REGIONS.items():
+        current = ' aria-current="page"' if key == region else ""
+        tabs.append(f'<a class="tab" data-region="{key}" href="{base}{key}/"{current}>'
+                    f'{label} <span>{manifest["counts"][key]}</span></a>')
+    categories = "".join(f"<option>{h(name)}</option>" for name in sorted(
+        {item["category"] for item in manifest["services"]}))
+    github = f'<a class="text-button" href="https://github.com/{repo}/tree/catalog-data">GitHub ↗</a>' if repo else ""
+    return template.substitute(base=base, region=region, tabs="".join(tabs), categories=categories, github=github,
+                               count=len(entries), rows="\n".join(row(item, base) for item in entries))
+
+
+def verify(output):
+    manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+    if manifest["version"] != sha256(json_bytes(manifest["services"]))[:16]:
+        raise ValueError("Общий манифест не соответствует версии")
+    counts = dict(Counter(entry["region"] for entry in manifest["services"]))
+    if counts != manifest["counts"] or any(
+        not required.issubset(entry["id"] for entry in manifest["services"] if entry["region"] == region)
+        for region, required in REQUIRED_INITIAL.items()
+    ):
+        raise ValueError("Состав карточек в выпуске неполный")
+    expected = {"manifest.json", "index.html", "style.css", "app.js", ".nojekyll",
+                "foreign/index.html", "russian/index.html"}
+    for entry in manifest["services"]:
+        if set(entry["files"]) != FORMATS.keys():
+            raise ValueError(f'Карточка без полного набора файлов: {entry["id"]}')
+        loaded = {}
+        for key, file in entry["files"].items():
+            path = file["path"]
+            parts = path.split("/")
+            if (len(parts) != 3 or parts[0] != entry["region"] or parts[1] != entry["slug"]
+                    or not parts[2].endswith(FORMATS[key][1]) or not STEM.fullmatch(parts[2][:-len(FORMATS[key][1])])):
+                raise ValueError(f"Недопустимое имя файла выгрузки: {path}")
+            content = (output / path).read_bytes()
+            if len(content) != file["bytes"] or sha256(content) != file["sha256"]:
+                raise ValueError(f"Контрольная сумма не совпала: {path}")
+            loaded[key] = content
+            expected.add(path)
+        rebuilt = file_bytes(loaded["ip"].decode("ascii").splitlines(),
+                             loaded["domains"].decode("ascii").splitlines())
+        if rebuilt != loaded:
+            raise ValueError(f'Выгрузки карточки отличаются: {entry["id"]}')
+    actual = {file.relative_to(output).as_posix() for file in output.rglob("*")
+              if file.is_file() and file != output / ".git"}
+    if actual != expected:
+        raise ValueError("Состав публикации отличается от манифеста")
+    return manifest
+
+
+def build(data_path, output, web, repo=""):
+    data = load_catalog(data_path)
+    if repo and not REPOSITORY.fullmatch(repo):
+        raise ValueError("Имя GitHub-репозитория должно иметь вид owner/repo")
+    if output.exists():
+        raise FileExistsError(f"Каталог вывода уже существует: {output}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".catalog-", dir=output.parent) as temp:
+        staged = Path(temp) / "site"
+        staged.mkdir()
+        manifest = make_manifest(data, staged)
+        (staged / "manifest.json").write_bytes(json_bytes(manifest))
+        (staged / ".nojekyll").touch()
+        for asset in ("style.css", "app.js"):
+            shutil.copyfile(web / asset, staged / asset)
+        template = Template((web / "page.html").read_text(encoding="utf-8"))
+        for region in REGIONS:
+            (staged / region / "index.html").write_text(
+                render_page(template, manifest, region, "../", repo), encoding="utf-8")
+        (staged / "index.html").write_text(
+            render_page(template, manifest, "foreign", "./", repo), encoding="utf-8")
+        verify(staged)
+        os.rename(staged, output)
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    builder = commands.add_parser("build")
+    builder.add_argument("--data", type=Path, default=ROOT / "data" / "catalog.json")
+    builder.add_argument("--output", type=Path, required=True)
+    builder.add_argument("--repo", default="")
+    verifier = commands.add_parser("verify")
+    verifier.add_argument("output", type=Path)
+    args = parser.parse_args()
+    result = build(args.data, args.output, ROOT / "web", args.repo) if args.command == "build" else verify(args.output)
+    print(json.dumps({"version": result["version"], "counts": result["counts"]}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

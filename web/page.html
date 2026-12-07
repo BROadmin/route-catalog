@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Маршруты для Keenetic и Netcraze. Файлы BAT, списки доменов и сети IPv4 и IPv6.">
+<title>Каталог маршрутов</title>
+<link rel="stylesheet" href="${base}style.css">
+<script src="${base}app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Перейти к каталогу</a>
+<div class="page">
+  <header class="top"><div class="wrap">
+    <a class="brand" href="${base}"><span class="mark" aria-hidden="true">⇄</span>Маршруты</a>
+    ${github}
+  </div></header>
+  <main class="wrap" id="content" data-region="${region}">
+    <div class="intro">
+      <div><h1>Каталог маршрутов</h1><p>Файлы для Keenetic и Netcraze</p></div>
+      <a class="text-button" href="#import">Как загрузить на роутер ↗</a>
+    </div>
+    <nav class="tabs" aria-label="Разделы каталога">${tabs}</nav>
+    <div class="toolbar" id="toolbar" hidden>
+      <input id="query" class="control" type="search" aria-label="Найти сервис" placeholder="Найти сервис" maxlength="160">
+      <select id="sort" class="control" aria-label="Сортировка">
+        <option value="name">По названию</option><option value="updated">Сначала обновлённые</option><option value="size">Сначала меньшие BAT</option>
+      </select>
+      <button type="button" id="toggle" class="control toggle" aria-expanded="false" aria-controls="filters">Фильтры <span class="count" id="filter-count"></span></button>
+    </div>
+    <div class="filters" id="filters" hidden>
+      <label class="field">Категория<select id="category" class="control"><option value="">Все категории</option>${categories}</select></label>
+      <label class="field">Формат файла<select id="format" class="control"><option value="">Все форматы</option><option value="bat">BAT</option><option value="domains">Домены TXT</option><option value="ip">IP-сети TXT</option></select></label>
+      <label class="check"><input id="ipv6" type="checkbox">IPv6 в IP-списке</label>
+      <button type="button" class="text-button" data-reset>Сбросить фильтры</button>
+    </div>
+    <p id="results" class="results" role="status">Наборов: ${count}</p>
+    <ul id="routes">${rows}</ul>
+    <div class="empty" id="empty" hidden><p>Ничего не найдено</p><button class="text-button" type="button" data-reset>Сбросить фильтры</button> <button class="text-button" type="button" id="clear-query">Очистить поиск</button></div>
+    <footer class="footer"><details id="import">
+      <summary>Как загрузить на роутер</summary>
+      <p>Для IPv4-маршрутов скачайте BAT. В веб-интерфейсе роутера откройте «Маршрутизация», выберите загрузку из файла и укажите нужный интерфейс.</p>
+      <p>«Домены TXT» содержит список имён, а «IP-сети TXT» — сети IPv4 и подтверждённые IPv6 в формате CIDR, по одной на строку.</p>
+      <p><a href="${base}manifest.json">Манифест файлов и SHA-256</a></p>
+    </details></footer>
+  </main>
+</div>
+</body>
+</html>

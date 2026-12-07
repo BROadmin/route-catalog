@@ -1,0 +1,59 @@
+import copy
+import unittest
+
+import refresh
+
+
+def card():
+    return {
+        "id": "test",
+        "updated": "2026-12-01",
+        "prefixes": [f"23.36.163.{i}/32" for i in range(1, 13)] + ["2001:b28:f23d::/48"],
+        "watch": ["https://raw.githubusercontent.com/RockBlack-VPN/ip-address/main/test.bat",
+                  "https://impdomain.com/api/v1/services/example.org/data/cidr4?format=keenetic_bat"],
+        "sources": [
+            {"provider": "rockblack", "url": "https://rockbl.info/resolve/", "sha256": "1" * 64},
+            {"provider": "impdomain", "url": "https://impdomain.com/services/example.org", "sha256": "2" * 64},
+            {"provider": "vendor", "url": "https://example.org/cidr.txt", "sha256": "3" * 64},
+        ],
+    }
+
+
+def batch(first=1, last=12):
+    return "".join(f"route add 23.36.163.{i} mask 255.255.255.255 0.0.0.0\n"
+                   for i in range(first, last + 1)).encode()
+
+
+class RefreshTests(unittest.TestCase):
+    def test_only_small_joint_host_withdrawal_updates_automatically(self):
+        source = card()
+        updated, report = refresh.compare(source, (batch(2), batch(2)), "2026-12-07")
+        self.assertEqual(report["status"], "applied")
+        self.assertEqual(report["withdrawn"], ["23.36.163.1/32"])
+        self.assertIn("2001:b28:f23d::/48", updated["prefixes"])
+        self.assertEqual(len(updated["prefixes"]), 12)
+        self.assertEqual(len(updated["sources"]), 3)
+        self.assertEqual(source["updated"], "2026-12-01")
+
+    def test_expansion_disagreement_and_loss_all_require_review(self):
+        for pair in ((batch(last=13), batch(last=13)), (batch(2), batch()), (batch(4), batch(4))):
+            with self.subTest(pair=pair):
+                source = card()
+                before = copy.deepcopy(source)
+                updated, report = refresh.compare(source, pair, "2026-12-07")
+                self.assertEqual(report["status"], "review")
+                self.assertEqual(updated, before)
+
+    def test_hosting_and_endpoint_are_pinned_to_two_distinct_origins(self):
+        self.assertEqual(refresh.watch_provider(card()["watch"][0]), "rockblack")
+        self.assertEqual(refresh.watch_provider(card()["watch"][1]), "impdomain")
+        for bad in ("http://impdomain.com/api/v1/services/a/data/cidr4",
+                    "https://github.com.evil.example/RockBlack-VPN/ip-address/main/x",
+                    "https://impdomain.com/api/v1/services/../private",
+                    "https://raw.githubusercontent.com/someone/another/main/test.bat"):
+            with self.assertRaises(ValueError):
+                refresh.watch_provider(bad)
+
+
+if __name__ == "__main__":
+    unittest.main()
