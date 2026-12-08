@@ -19,6 +19,7 @@ from tools.expand_catalog import IMP, ROCK, compact_domains, hosts, key, rock_ro
 
 POLICY = "rockblack-impdomain"
 KINDS = ("cidr4", "ip6", "domains")
+IMP_ADDITIONAL = {"service-yandex": ("yandex.com",), "feed-mosobleirc": ("мособлеирц.рф",)}
 
 
 def index_labels(body):
@@ -35,7 +36,16 @@ def index_labels(body):
 def targets(cards, sitemap):
     # Keep provider service identities available even if a later response contains no domains.
     known = [{**card, "domains": list(set(card["domains"]) | set(card.get("imp_labels", ())))} for card in cards]
-    return sorted(route_union.imp_targets(known, sitemap), key=lambda row: row[:2])
+    result = {(card_id, catalog.canonical_domain(label)): (label, domains)
+              for card_id, label, domains in route_union.imp_targets(known, sitemap)}
+    advertised = index_labels(sitemap)
+    for card in known:
+        for label in IMP_ADDITIONAL.get(card["id"], ()):
+            canonical = catalog.canonical_domain(label)
+            if canonical in advertised:
+                names = {catalog.canonical_domain(d) for d in card["domains"]}
+                result[card["id"], canonical] = (label, names | {canonical})
+    return [(card_id, label, domains) for (card_id, _), (label, domains) in sorted(result.items())]
 
 
 def fetch_imp(target):

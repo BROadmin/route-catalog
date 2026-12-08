@@ -3,9 +3,28 @@ from unittest.mock import patch
 
 import catalog
 import route_sources
+from tools.expand_catalog import key
 
 
 class RouteSourcesTests(unittest.TestCase):
+    def test_published_aliases_match_the_same_service(self):
+        cards = [
+            {"id": "service-yandex", "slug": "yandex", "domains": ["yandex.ru"],
+             "watch": ["https://example.org/yandex.bat", "https://impdomain.com/api/v1/services/yandex.ru/data/cidr4"]},
+            {"id": "service-tor", "slug": "tor", "domains": [],
+             "watch": ["https://example.org/tor.bat", "https://impdomain.com/api/v1/services/torproject.org/data/cidr4"]},
+            {"id": "feed-mosobleirc", "slug": "mosobleirc", "domains": ["xn--90aijkdmaud0d.xn--p1ai"], "watch": []},
+        ]
+        sitemap = b"<urlset><url><loc>https://impdomain.com/services/xn--90aijkdmaud0d.xn--p1ai</loc></url></urlset>"
+        with patch.object(route_sources, "index_labels", return_value={"yandex.com", "xn--90aijkdmaud0d.xn--p1ai"}):
+            targets = route_sources.targets(cards, sitemap)
+        self.assertEqual({(card, label) for card, label, _ in targets}, {
+            ("service-yandex", "yandex.ru"), ("service-yandex", "yandex.com"),
+            ("service-tor", "tor.org"), ("feed-mosobleirc", "мособлеирц.рф"),
+        })
+        self.assertEqual(key("мособлеирц.рф"), "mosobleirc")
+        self.assertEqual(key("xn--90aijkdmaud0d.xn--p1ai"), "mosobleirc")
+
     def test_replaces_old_coverage_with_the_exact_two_source_union(self):
         card = {"id": "example", "prefixes": ["23.36.12.0/24", "23.36.15.0/24"],
                 "domains": ["old.example.org"], "sources": [{"provider": "iplist"}],

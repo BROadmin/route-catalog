@@ -14121,7 +14121,7 @@
       "domains": [],
       "id": "service-tor",
       "imp_labels": [
-        "torproject.org"
+        "tor.org"
       ],
       "name": "Tor",
       "prefixes": [
@@ -14145,6 +14145,11 @@
           "provider": "rockblack",
           "sha256": "237e6f7174038c3ca3da2afa8f97b65ceff9eb2f5789a4356d4208a6d7b8a92b",
           "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/tor/tor.bat"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "1a228a704ee7f6d9f46d3dead6a5faf15b533b43a755e1b74a5056cfc26cee3b",
+          "url": "https://impdomain.com/api/v1/services/tor.org/data/cidr4"
         }
       ],
       "stem": "tor",
@@ -18869,18 +18874,23 @@
       "description": "Поиск и веб-сервисы Яндекса",
       "domains": [
         "avatars.dzeninfra.ru",
+        "avatars.mds.yandex.net",
         "dzen.ru",
         "r.mradx.net",
         "rs.mail.ru",
         "s3.dzeninfra.ru",
         "sdk-api.apptracer.ru",
+        "static-mon.yandex.net",
         "static.dzeninfra.ru",
         "sun1-54.userapi.com",
         "top-fwz1.mail.ru",
-        "yandex.ru"
+        "yandex.com",
+        "yandex.ru",
+        "yastatic.net"
       ],
       "id": "service-yandex",
       "imp_labels": [
+        "yandex.com",
         "yandex.ru"
       ],
       "name": "Яндекс",
@@ -18932,6 +18942,11 @@
           "provider": "impdomain",
           "sha256": "911b28eaa1e5da13591f88e38c783bdeb0ea81815282b80baca1580f60eeaba6",
           "url": "https://impdomain.com/api/v1/services/yandex.ru/data/domains"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "39b104acd31909ea66f8b0ae64127f11e6e43caefb634008bdb00a76bdbfc1f8",
+          "url": "https://impdomain.com/api/v1/services/yandex.com/data/domains"
         }
       ],
       "stem": "yandex",
@@ -21339,16 +21354,44 @@
       "aliases": [],
       "category": "Российские сервисы",
       "description": "mosobleirc.ru, rtr.domopult.ru",
-      "domains": [],
+      "domains": [
+        "mc.yandex.ru",
+        "mosobleirc.ru",
+        "nccchat.mosenergosbyt.ru",
+        "pos.gosuslugi.ru",
+        "rtr.domopult.ru",
+        "smartcaptcha.yandexcloud.net",
+        "xn--90aijkdmaud0d.xn--p1ai"
+      ],
       "id": "feed-mosobleirc",
-      "imp_labels": [],
+      "imp_labels": [
+        "мособлеирц.рф"
+      ],
       "name": "mosobleirc.ru",
-      "prefixes": [],
+      "prefixes": [
+        "95.213.226.42/32",
+        "195.82.140.0/24"
+      ],
       "region": "russian",
       "slug": "mosobleirc",
-      "sources": [],
+      "sources": [
+        {
+          "provider": "rockblack",
+          "sha256": "111f6aa942ad5b96f05938ae1e9b0247377017f3862be0ddf7eac09de124faaf",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/%D0%BC%D0%BE%D1%81%D0%BE%D0%B1%D0%BB%D0%B5%D0%B8%D1%80%D1%86.%D1%80%D1%84.bat"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "e1115a3bfc51bc63483f54d8d8429859027225fd1006797248087a305e6d0414",
+          "url": "https://impdomain.com/api/v1/services/%D0%BC%D0%BE%D1%81%D0%BE%D0%B1%D0%BB%D0%B5%D0%B8%D1%80%D1%86.%D1%80%D1%84/data/cidr4"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "42263ff9270da1d44241691560fe1476ffa0b320903fcd806834ad916db76e48",
+          "url": "https://impdomain.com/api/v1/services/%D0%BC%D0%BE%D1%81%D0%BE%D0%B1%D0%BB%D0%B5%D0%B8%D1%80%D1%86.%D1%80%D1%84/data/domains"
+        }
+      ],
       "stem": "mosobleirc",
-      "unlisted": true,
       "updated": "2026-12-08",
       "watch": []
     },

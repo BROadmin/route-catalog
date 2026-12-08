@@ -37,6 +37,7 @@ ALIASES = {
     "psn": "sonyplaystationnetwork", "steampowered": "steam", "wildberries": "wb", "wildberries.ru": "wb",
     "sber": "sberbank", "tinkoff": "tbank", "ivi.ru": "ivi", "mvd.ru": "mvd", "мвд.рф": "mvd",
     "xn--b1aew.xn--p1ai": "mvd", "proton": "protonmail", "premiere": "premier", "mailru": "mail",
+    "мособлеирц.рф": "mosobleirc", "xn--90aijkdmaud0d.xn--p1ai": "mosobleirc",
     "vk-vkplay": "vkplay", "vk-vkvideo": "vkvideo", "yandex-kinopoisk": "kinopoisk",
     "headhunter": "hh", "s7-airlines": "s7", "russia": "runet-routes", "www": "",
 }

@@ -19,7 +19,8 @@ ROCK_COMMIT = "https://api.github.com/repos/RockBlack-VPN/ip-address/commits/mai
 ROCK_ARCHIVE = "https://codeload.github.com/RockBlack-VPN/ip-address/zip/"
 IPLIST_TEMPLATE = "?format=custom&data={kind}&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
 IMP_API = "https://impdomain.com/api/v1/services/"
-IMP_ALIASES = {"service-protonmail": "proton.me", "service-windsurf": "windsurf.dev", "service-x": "twitter.com"}
+IMP_ALIASES = {"service-protonmail": "proton.me", "service-windsurf": "windsurf.dev", "service-x": "twitter.com",
+               "service-tor": "tor.org"}
 FETCH_ERRORS = (OSError, ValueError, KeyError, TypeError, BadZipFile, ElementTree.ParseError)
 
 
