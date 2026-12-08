@@ -64,7 +64,7 @@ def ordered(networks):
     return [str(net) for net in sorted(networks, key=lambda a: (int(a.network_address), a.prefixlen))]
 
 
-def compare(card, source_bytes, today):
+def compare(card, source_bytes, today, apply_withdrawals=True):
     first, second = (catalog.public_only(catalog.parse_bat(body)) for body in source_bytes)
     if not first or not second:
         raise ValueError("Один из источников не содержит допустимых IPv4-сетей")
@@ -88,7 +88,7 @@ def compare(card, source_bytes, today):
     if not (withdrawn or disputed or extra):
         return card, {**details, "status": "unchanged"}
 
-    if (not disputed and not extra and len(withdrawn) == 1 and len(confirmed) >= 10
+    if (apply_withdrawals and not disputed and not extra and len(withdrawn) == 1 and len(confirmed) >= 10
             and all(net.prefixlen == 32 for net in withdrawn)):
         withdrawn_text = {str(net) for net in withdrawn}
         refs = [{"provider": watch_provider(ref["url"]), **ref} for ref in details["sources"]]
@@ -101,22 +101,22 @@ def compare(card, source_bytes, today):
     return card, {**details, "status": "review"}
 
 
-def check(card, today):
+def check(card, today, apply_withdrawals=True):
     try:
         urls = card["watch"]
         if not urls:
             return card, {"id": card["id"], "name": card["name"], "status": "snapshot"}
         if len(urls) != 2 or [watch_provider(url) for url in urls] != ["rockblack", "impdomain"]:
             raise ValueError("Нужны два независимых входа в согласованном порядке")
-        return compare(card, tuple(fetch(url) for url in urls), today)
+        return compare(card, tuple(fetch(url) for url in urls), today, apply_withdrawals)
     except (OSError, ValueError, TimeoutError) as error:
         return card, {"id": card["id"], "name": card["name"], "status": "unavailable",
                       "reason": str(error)[:200], "sources": card["watch"]}
 
 
-def refresh(data, today):
+def refresh(data, today, apply_withdrawals=True):
     with ThreadPoolExecutor(max_workers=6) as pool:
-        reviewed = list(pool.map(lambda card: check(card, today), data["services"]))
+        reviewed = list(pool.map(lambda card: check(card, today, apply_withdrawals), data["services"]))
     services, report = zip(*reviewed)
     result = catalog.validate({**data, "services": list(services)})
     counts = dict(Counter(item["status"] for item in report))
@@ -163,9 +163,15 @@ def main():
     parser.add_argument("--data", type=Path, default=catalog.ROOT / "data" / "catalog.json")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--union-batch", type=int, choices=range(1, 101), metavar="1-100")
     args = parser.parse_args()
     today = date.today().isoformat()
-    result, report = refresh(catalog.load_catalog(args.data), today)
+    result, report = refresh(catalog.load_catalog(args.data), today, apply_withdrawals=args.union_batch is None)
+    if args.union_batch:
+        import route_union
+
+        period = int(datetime.now(timezone.utc).timestamp()) // (6 * 3600)
+        result, report["route_union"] = route_union.collect(result, today, args.union_batch, period)
     with ThreadPoolExecutor(max_workers=6) as pool:
         report["inventory"] = list(pool.map(inspect_inventory, sorted(inventory_targets(result["services"]).items())))
     report["official_sources"] = official_feeds.collect(today, {card["id"]: card for card in result["services"]})

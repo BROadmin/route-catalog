@@ -144,7 +144,7 @@ def proposals(results, installed):
     for result in results:
         card = installed[result["id"]]
         values = {net for net in result["prefixes"] if shared[net] < 3}
-        accepted = set(card["prefixes"])
+        accepted = set(card.get("dns_prefixes", card["prefixes"]))
         if not values and not accepted:
             status = "unavailable" if result["errors"] else "no_agreement"
         elif result["errors"] and not values:

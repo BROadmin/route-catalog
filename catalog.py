@@ -84,6 +84,22 @@ def canonical_networks(prefixes):
                   key=lambda net: (net.version, int(net.network_address), net.prefixlen))
 
 
+def compact_networks(networks):
+    buckets = {}
+    for net in networks:
+        buckets.setdefault(net.supernet(new_prefix=16 if net.version == 4 else 32), set()).add(net)
+    return [net for bucket in buckets.values() for net in ipaddress.collapse_addresses(bucket)]
+
+
+def containing_network(network, known):
+    floor = 16 if network.version == 4 else 32
+    for length in range(network.prefixlen, floor - 1, -1):
+        candidate = network.supernet(new_prefix=length)
+        if candidate in known:
+            return candidate
+    return None
+
+
 def parse_bat(content):
     networks = set()
     text = content.decode("utf-8-sig", errors="replace")
@@ -173,11 +189,16 @@ def validate(raw):
         if "dns_hosts" in service:
             hosts = service["dns_hosts"]
             allowed = {name for domain in service["domains"] for name in (domain, "www." + domain)}
+            dns_nets = canonical_networks(service.get("dns_prefixes", service["prefixes"]))
             if (not isinstance(hosts, list) or not 1 <= len(hosts) <= 4
                     or not all(isinstance(host, str) for host in hosts) or not set(hosts) <= allowed
-                    or not service["prefixes"] or any(net.prefixlen != net.max_prefixlen
-                                                       for net in canonical_networks(service["prefixes"]))):
+                    or not dns_nets or any(net.prefixlen != net.max_prefixlen for net in dns_nets)):
                 raise ValueError(f"Некорректный DNS-снимок: {card_id}")
+            if "dns_prefixes" in service:
+                available = canonical_networks(service["prefixes"])
+                if any(not any(net.version == other.version and net.subnet_of(other) for other in available)
+                       for net in dns_nets):
+                    raise ValueError(f"Адрес DNS-снимка отсутствует в выгрузке: {card_id}")
         providers = set()
         for source in service["sources"]:
             address = urlsplit(source["url"])
@@ -187,8 +208,11 @@ def validate(raw):
                 raise ValueError(f"Некорректная контрольная сумма источника: {card_id}")
             providers.add(source["provider"])
         files = file_bytes(service["prefixes"], service["domains"])
+        formats = set(files)
+        if service.get("split_bat") and record_counts(files)["ipv4"] > BAT_LIMIT:
+            formats.add("bat")
         if not providers or (card_id in REQUIRED_INITIAL[region] and
-                             (len(providers) < 2 or files.keys() != FORMATS.keys())):
+                             (len(providers) < 2 or formats != FORMATS.keys())):
             raise ValueError(f"Неполный комплект исходной карточки: {card_id}")
         if "dns_hosts" in service and not {"google-dns", "cloudflare-dns"} <= providers:
             raise ValueError(f"У DNS-снимка нет двух резолверов: {card_id}")
@@ -228,11 +252,8 @@ def compact_bundle(members):
     hosts = {canonical_domain(domain) for row in members for domain in row["domains"]}
     domains = sorted(host for host in hosts if not any(
         host.split(".", index)[-1] in hosts for index in range(1, host.count("."))))
-    buckets = {}
-    for row in members:
-        for net in canonical_networks(row["prefixes"]):
-            buckets.setdefault(net.supernet(new_prefix=16 if net.version == 4 else 32), set()).add(net)
-    prefixes = [str(net) for bucket in buckets.values() for net in ipaddress.collapse_addresses(bucket)]
+    networks = (net for row in members for net in canonical_networks(row["prefixes"]))
+    prefixes = [str(net) for net in compact_networks(networks)]
     return prefixes, domains
 
 
@@ -266,8 +287,14 @@ def combined_cards(data):
                "anchors": [member["slug"] for member in members[1:] if member["region"] == first["region"]]}
 
 
-def bundle_bat_parts(prefixes):
-    lines = bat_lines(canonical_networks(prefixes))
+def split_bat_files(prefixes, priority=()):
+    networks = [net for net in canonical_networks(prefixes) if net.version == 4]
+    known = set(networks)
+    first = {containing_network(net, known) for net in canonical_networks(priority)}
+    if None in first or len(first) > BAT_LIMIT:
+        raise ValueError("Не удалось сохранить прежние маршруты в первой части BAT")
+    networks.sort(key=lambda net: (net not in first, net))
+    lines = bat_lines(networks)
     if len(lines) <= BAT_LIMIT:
         return []
     return ["".join(lines[start:start + BAT_LIMIT]).encode("ascii") for start in range(0, len(lines), BAT_LIMIT)]
@@ -286,7 +313,8 @@ def make_manifest(data, destination):
         contents = file_bytes(service["prefixes"], service["domains"])
         records = record_counts(contents)
         families = [family for family in (4, 6) if records[f"ipv{family}"]]
-        split = bundle_bat_parts(service["prefixes"]) if "members" in service and "bat" not in contents else []
+        can_split = "members" in service or service.get("split_bat")
+        split = split_bat_files(service["prefixes"], service.get("bat_priority", ())) if can_split and "bat" not in contents else []
         if split:
             contents["bat"] = split[0]
             records["bat"] = sum(part.count(b"\n") for part in split)
@@ -307,6 +335,7 @@ def make_manifest(data, destination):
             **({key: service[key] for key in ("members", "anchor", "anchors") if key in service}),
             **({"dns_hosts": service["dns_hosts"]} if service.get("dns_hosts") else {}),
             **({"bat_parts": extras} if extras else {}),
+            **({"bat_priority": service["bat_priority"]} if extras and service.get("bat_priority") else {}),
         })
     counts = dict(Counter(entry["region"] for entry in entries))
     visible = dict(Counter(entry["region"] for entry in visible_cards(entries)))
@@ -451,12 +480,13 @@ def verify(output):
         if entry.get("members") and counts["ipv4"] > BAT_LIMIT and not extras:
             raise ValueError("Не хватает частей BAT общего списка")
         if extras:
-            split = bundle_bat_parts(prefixes)
-            if not entry.get("members") or not split or len(extras) + 1 != len(split):
+            split = split_bat_files(prefixes, entry.get("bat_priority", ()))
+            if "bat" not in loaded or not split or len(extras) + 1 != len(split):
                 raise ValueError("Некорректные части BAT")
             rebuilt["bat"] = split[0]
+            bat_stem = entry["files"]["bat"]["path"].removesuffix(".bat")
             for index, (descriptor, expected_body) in enumerate(zip(extras, split[1:]), 2):
-                path = f'{entry["region"]}/{entry["slug"]}/{entry["slug"]}_part{index}.bat'
+                path = f"{bat_stem}_part{index}.bat"
                 if descriptor["path"] != path:
                     raise ValueError(f"Некорректное имя части BAT: {path}")
                 body = (output / path).read_bytes()
