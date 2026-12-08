@@ -1,0 +1,15 @@
+300.ya.ru
+api.messenger.yandex.net
+avatars.mds.yandex.net
+cloud-api.yandex.net
+favicon.yandex.net
+mobileproxy.passport.yandex.net
+report.appmetrica.yandex.net
+resize.yandex.net
+rosenberg.appmetrica.yandex.net
+strm-rad-27.strm.yandex.net
+tools.messenger.yandex.net
+webattach.mail.yandex.net
+yandex.com
+yandex.ru
+yastatic.net

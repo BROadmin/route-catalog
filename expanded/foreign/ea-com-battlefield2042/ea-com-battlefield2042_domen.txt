@@ -1,0 +1,6 @@
+accounts.aws-gslb.prod.ea.com
+api.k.social.ea.com
+ext-3-251-167-67.blaze.ea.com
+ext-3-251-167-91.blaze.ea.com
+qoscoordinator.gameservices.ea.com
+spring18.gosredirector.ea.com

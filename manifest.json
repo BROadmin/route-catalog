@@ -17,10 +17,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 10010,
+          "bytes": 212,
           "label": "BAT",
           "path": "foreign/warehouse/warehouse.bat",
-          "sha256": "9d7a58dc88f1fa0f5750112b08209769c403245c7bd5968b42817b7426beb846"
+          "sha256": "c326b4da94ab9554f591a0982c23fa8c1d878761f488c259880237470ee24f73"
         },
         "domains": {
           "bytes": 25,
@@ -29,10 +29,10 @@
           "sha256": "91e33a32c34201c30dad5e6c0787e7544af91e07d01b78b56ec5c10baae2cedb"
         },
         "ip": {
-          "bytes": 3077,
+          "bytes": 64,
           "label": "IP-сети TXT",
           "path": "foreign/warehouse/warehouse_ip.txt",
-          "sha256": "893bff20df329e53d8a6e94167ba530742b8dd39bda0963adc11f7534a5d35dc"
+          "sha256": "3b8c28c78c0f54cfc3331d3755e11a3d046946210f5d05dfd54885dce8c95745"
         }
       },
       "hosts": [
@@ -41,9 +41,9 @@
       "id": "service-warehouse",
       "name": "3D Warehouse (SketchUp)",
       "records": {
-        "bat": 195,
+        "bat": 4,
         "domains": 1,
-        "ipv4": 195,
+        "ipv4": 4,
         "ipv6": 0
       },
       "region": "foreign",
@@ -58,14 +58,9 @@
           "provider": "impdomain",
           "sha256": "a3e0fa92e1d940b0e1b768ed284d83d8c6cda76799ac2947a2897321c07c1809",
           "url": "https://impdomain.com/services/3dwarehouse.sketchup.com"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "b53c29bfd7731e841719bae4c4350e4769a0c7963bba8022d9d08fc4ce73c66c",
-          "url": "https://impdomain.com/api/v1/services/3dwarehouse.sketchup.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -75,15 +70,14 @@
       "category": "Работа",
       "description": "Графика, видео и облачные инструменты Adobe",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 49871,
+          "bytes": 107,
           "label": "BAT",
           "path": "foreign/adobe/adobe.bat",
-          "sha256": "3da2b8f263a8c98740afdd6907c1b6a44b6d0bd16652e690074eed7340fd9821"
+          "sha256": "e2ce17f5cfb910246e7d50167bd48ddce8a05503a8ed195b6f5b8fabea1cebc9"
         },
         "domains": {
           "bytes": 10,
@@ -92,10 +86,10 @@
           "sha256": "c9c4a1c1c5c3d6ac2d7075806d231e4bbc5c9ac1afbe7258fe31680d0442f20b"
         },
         "ip": {
-          "bytes": 15582,
+          "bytes": 33,
           "label": "IP-сети TXT",
           "path": "foreign/adobe/adobe_ip.txt",
-          "sha256": "d9f95953604304a63a73e5fe7d405c70356ba6a965234a9a5ec0e867d8b9048e"
+          "sha256": "2f30cfd77b0c396d175cf15f79c189a12249b27c1f5515f1f92c57850a570552"
         }
       },
       "hosts": [
@@ -104,10 +98,10 @@
       "id": "service-adobe",
       "name": "Adobe",
       "records": {
-        "bat": 969,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 969,
-        "ipv6": 9
+        "ipv4": 2,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "adobe",
@@ -121,24 +115,9 @@
           "provider": "impdomain",
           "sha256": "4952136d14b34371b62fe6d998d6b0fed6f2ec9225552501b5956461f63e46b5",
           "url": "https://impdomain.com/services/adobe.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "93ecf26ac9e0cea14fc91c7d86f77163f271ac558bab4f8a39898d71523c7395",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4737da9f92212f99cd03d4cc8c81760ee346af059f9cf917a1672f2a4cad5156",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "2acfc7bb9c057efc1a058ed3972f04a13b69a258306121c5b38d74d302c125fe",
-          "url": "https://impdomain.com/api/v1/services/adobe.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -148,15 +127,14 @@
       "category": "Работа",
       "description": "Удалённый доступ к компьютерам",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 21331,
+          "bytes": 108,
           "label": "BAT",
           "path": "foreign/anydesk/anydesk.bat",
-          "sha256": "eed6c1eca6faf18c335d945529dc2755e4b06774ab1a50d542e3386ebd1af28e"
+          "sha256": "b996deb6c75fddb442d80bd8d52d9bc40868ab84b8b2c59d0a7fb60597f987ae"
         },
         "domains": {
           "bytes": 12,
@@ -165,10 +143,10 @@
           "sha256": "8951b0a373c5c1cdfcff48fa271a4d3734c6d5d99995288a0c290e224fe33deb"
         },
         "ip": {
-          "bytes": 6745,
+          "bytes": 34,
           "label": "IP-сети TXT",
           "path": "foreign/anydesk/anydesk_ip.txt",
-          "sha256": "2d0f75b28128f176acd0003b1c133531580593c0c364e4e997f07985ad083a71"
+          "sha256": "e085cc1ef1447d25b8461256d7a3f6d65ed2cb6d3cc10e7baa856f114056ae8d"
         }
       },
       "hosts": [
@@ -177,10 +155,10 @@
       "id": "service-anydesk",
       "name": "AnyDesk",
       "records": {
-        "bat": 415,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 415,
-        "ipv6": 9
+        "ipv4": 2,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "anydesk",
@@ -194,34 +172,9 @@
           "provider": "impdomain",
           "sha256": "c9da30b3d59f7ff4d5f1606f17bd71f86ea183af62a4fdb9127c7a4a968860b8",
           "url": "https://impdomain.com/services/anydesk.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "93ecf26ac9e0cea14fc91c7d86f77163f271ac558bab4f8a39898d71523c7395",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4737da9f92212f99cd03d4cc8c81760ee346af059f9cf917a1672f2a4cad5156",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "e7f4bc1785b3e05f28a0b570ef13c9d3a2311df96973aca00b06d1696224c2ed",
-          "url": "https://impdomain.com/api/v1/services/anydesk.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -231,15 +184,14 @@
       "category": "Работа",
       "description": "Проектирование, 3D и инженерные приложения",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 38615,
+          "bytes": 106,
           "label": "BAT",
           "path": "foreign/autodesk/autodesk.bat",
-          "sha256": "969ed0d541c82483260eb04cd257b3cceb8bb714a2918bc00dbbb993fde4cc59"
+          "sha256": "30cb2a23564264401b84d44b33727c531db90e456660e333b7119d562afad40a"
         },
         "domains": {
           "bytes": 13,
@@ -248,10 +200,10 @@
           "sha256": "a17014a77363a59faf6939508524085642ce40d7ad72368d37be44e42519238f"
         },
         "ip": {
-          "bytes": 12141,
+          "bytes": 32,
           "label": "IP-сети TXT",
           "path": "foreign/autodesk/autodesk_ip.txt",
-          "sha256": "6c4550e0c115d808cd20a985325852691b31213b62c089ecc77b02f5cf6d71ee"
+          "sha256": "03c01b7272a9ccb2bd7e7fbd451ada055e0f39963c76b916d24a596217a6c81d"
         }
       },
       "hosts": [
@@ -260,10 +212,10 @@
       "id": "service-autodesk",
       "name": "Autodesk",
       "records": {
-        "bat": 758,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 758,
-        "ipv6": 15
+        "ipv4": 2,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "autodesk",
@@ -277,24 +229,9 @@
           "provider": "impdomain",
           "sha256": "215e076c4e7cfc0ab05e4e18d81361b1d766670c0f4fc335fb94514ff6c0fda3",
           "url": "https://impdomain.com/services/autodesk.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "0652ce59fb5f0c5cb236ccabaf592a9843b92debeb89d27dcab6720c0c3068ae",
-          "url": "https://impdomain.com/api/v1/services/autodesk.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -308,10 +245,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 16992,
+          "bytes": 162,
           "label": "BAT",
           "path": "foreign/binance/binance.bat",
-          "sha256": "a9de3e5fcaf5559f462a562272a642af5f853da69087052517304597bd12320b"
+          "sha256": "88c340272857aedcae34fbff0f8059bf121f98cbd3890c907485edbbe858b057"
         },
         "domains": {
           "bytes": 12,
@@ -320,10 +257,10 @@
           "sha256": "baa9bc961b87cb1851d1c49a2f79cee9943d00038edb58d123545cd14c6633de"
         },
         "ip": {
-          "bytes": 5186,
+          "bytes": 51,
           "label": "IP-сети TXT",
           "path": "foreign/binance/binance_ip.txt",
-          "sha256": "4ac7ba4ce955fd0a3033b39bb56ebcbfb632f3b75868adf7018ebbc62307a306"
+          "sha256": "00e184ad4305f403290f6ccddd737b5d18660eac271512b7b6eafcb854c67678"
         }
       },
       "hosts": [
@@ -332,9 +269,9 @@
       "id": "service-binance",
       "name": "Binance",
       "records": {
-        "bat": 336,
+        "bat": 3,
         "domains": 1,
-        "ipv4": 336,
+        "ipv4": 3,
         "ipv6": 0
       },
       "region": "foreign",
@@ -349,19 +286,9 @@
           "provider": "impdomain",
           "sha256": "88c340272857aedcae34fbff0f8059bf121f98cbd3890c907485edbbe858b057",
           "url": "https://impdomain.com/generate"
-        },
-        {
-          "provider": "rockblack",
-          "sha256": "d784ec66345cdf3f15b46c071f9beadb16278d8de16b31c1c85087248a8dde94",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/Binance/binance.bat"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "d919453cdc0c628c885097f7ce5f6a1195800831d8cf152922b5e4e18bd3e7ec",
-          "url": "https://impdomain.com/api/v1/services/binance.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -375,10 +302,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 4433,
+          "bytes": 517,
           "label": "BAT",
           "path": "foreign/chatgpt/chatgpt.bat",
-          "sha256": "39fd55682bbad34d31908007cd5497b18340dbcb19bb77b3c162c03ed230c233"
+          "sha256": "85a0abbdf46800c22a0717a8ee2681f9625c52b1b46ebe47ac233a4f0e90824e"
         },
         "domains": {
           "bytes": 12,
@@ -387,10 +314,10 @@
           "sha256": "fcf0ced4cf30e52df70f34614e5ea7e710b79e4c1d13d2c64021e5cf72838bc7"
         },
         "ip": {
-          "bytes": 1384,
+          "bytes": 157,
           "label": "IP-сети TXT",
           "path": "foreign/chatgpt/chatgpt_ip.txt",
-          "sha256": "b7c7019c1d65ed571763b4964ee80872e3772d2644dd7861d6f924b4e3e861aa"
+          "sha256": "cad941fbb2555e09178c78084f87c8cdc9c30c9f5e505c762d44ae0e17aa4cae"
         }
       },
       "hosts": [
@@ -399,9 +326,9 @@
       "id": "chatgpt",
       "name": "ChatGPT (OpenAI)",
       "records": {
-        "bat": 85,
+        "bat": 10,
         "domains": 1,
-        "ipv4": 85,
+        "ipv4": 10,
         "ipv6": 0
       },
       "region": "foreign",
@@ -416,14 +343,9 @@
           "provider": "impdomain",
           "sha256": "2e3e581cde67323f2fc374e654ccee033e10968958a7c08f4b9198f85d487364",
           "url": "https://impdomain.com/services/chatgpt.com"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "139c26b40b203495f9e2c802635d590ce07617ebfac776add2fa52d24812f6d5",
-          "url": "https://impdomain.com/api/v1/services/chatgpt.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -433,15 +355,14 @@
       "category": "ИИ",
       "description": "Чат и рабочие инструменты Anthropic",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 19334,
+          "bytes": 94,
           "label": "BAT",
           "path": "foreign/claude/claude.bat",
-          "sha256": "916ab5c50760a90ab6321c40fdba761a517ee6655a96fb01280b4fe396279af2"
+          "sha256": "26b4a4129166a9cdf28f585bd39ad3b163871bfd108ac65bfd55e1bca0b0c7d4"
         },
         "domains": {
           "bytes": 10,
@@ -450,10 +371,10 @@
           "sha256": "7ea97dcf861f61065b9bdadea01741c1537b798f1cd174c057c4c3f58f05f3e0"
         },
         "ip": {
-          "bytes": 6051,
+          "bytes": 28,
           "label": "IP-сети TXT",
           "path": "foreign/claude/claude_ip.txt",
-          "sha256": "ef81466b645bf86787683a6835e2ebf4388f285b982154f7001ffadeeb001542"
+          "sha256": "a646af3d054b2823d7ab50df42c02c28714f72d5dc5fcfeebca8f437e4eedb8e"
         }
       },
       "hosts": [
@@ -462,10 +383,10 @@
       "id": "claude",
       "name": "Claude",
       "records": {
-        "bat": 372,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 372,
-        "ipv6": 3
+        "ipv4": 2,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "claude",
@@ -479,24 +400,9 @@
           "provider": "impdomain",
           "sha256": "849792d4a26755ba36bf071d0deedd8d9a208d96f47286ab1ad43571bad56794",
           "url": "https://impdomain.com/services/claude.ai"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "76a1447bd3a2280264c685f790fbeadbd069c76f57b5d13cf4048aef2ead36ff",
-          "url": "https://impdomain.com/api/v1/services/claude.ai/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -508,15 +414,14 @@
       "category": "Общение",
       "description": "Голосовые и текстовые каналы",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 12388,
+          "bytes": 280,
           "label": "BAT",
           "path": "foreign/discord/discord.bat",
-          "sha256": "13a6e418042d5bb694325a2bb99834890c8f458565abb35dbae695aa3ad383ba"
+          "sha256": "bdd26a463a02d329dd25fe7cba2ceb0bafa39752f2cc0c439b7f9bb8c56cfa70"
         },
         "domains": {
           "bytes": 12,
@@ -525,10 +430,10 @@
           "sha256": "f5deeba083b31bcf1052561f2bf623d2df7752e77214c263bd4bd0591c5266da"
         },
         "ip": {
-          "bytes": 3891,
+          "bytes": 95,
           "label": "IP-сети TXT",
           "path": "foreign/discord/discord_ip.txt",
-          "sha256": "46d2283b53bb92934c5990cd40156a05b7bcd303d42be5b3a6fee413cba386a8"
+          "sha256": "b6b48c18208d9f86efb32a6fdc8b2119106e007f126f11a82e42abeb7dbb2875"
         }
       },
       "hosts": [
@@ -537,10 +442,10 @@
       "id": "service-discord",
       "name": "Discord",
       "records": {
-        "bat": 243,
+        "bat": 5,
         "domains": 1,
-        "ipv4": 243,
-        "ipv6": 5
+        "ipv4": 5,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "discord",
@@ -554,24 +459,9 @@
           "provider": "impdomain",
           "sha256": "4359c9b89cce76ae65ee150298c26f0e2eaadc8b5cd3db7b47685f2c79bc732a",
           "url": "https://impdomain.com/services/discord.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "96e104627c591adf80219a66ff193c93824b16050b4f97e0d1ba0160ccfdac0e",
-          "url": "https://impdomain.com/api/v1/services/discord.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -585,10 +475,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 1427,
+          "bytes": 109,
           "label": "BAT",
           "path": "foreign/element/element.bat",
-          "sha256": "db184050579f983b676aef12147f3ba1082c83bb60ae9190402d32a0f02d5b75"
+          "sha256": "70780fc41ce787694dc19ae091c033cebefbf51ac92030de140d2cf9160d593d"
         },
         "domains": {
           "bytes": 26,
@@ -597,10 +487,10 @@
           "sha256": "219dbb47f841b5c2562afda4b92785c6a1f352ad97e58bd95aeade28fc5bdf53"
         },
         "ip": {
-          "bytes": 433,
+          "bytes": 35,
           "label": "IP-сети TXT",
           "path": "foreign/element/element_ip.txt",
-          "sha256": "811c36de93b409e039dd949f8401653daaa7ed0e454633835ebcca6397da1827"
+          "sha256": "03f429e1f17d412b24c4a79983b83c1b14a845915820d6f53c9af03f2b48b00f"
         }
       },
       "hosts": [
@@ -610,9 +500,9 @@
       "id": "service-element",
       "name": "Element",
       "records": {
-        "bat": 28,
+        "bat": 2,
         "domains": 2,
-        "ipv4": 28,
+        "ipv4": 2,
         "ipv6": 0
       },
       "region": "foreign",
@@ -627,14 +517,9 @@
           "provider": "impdomain",
           "sha256": "ccdaf012350e898c809dcfa287b2bdc14e19192bb207772122e092820a9efec8",
           "url": "https://impdomain.com/services/element.io"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "979d51c50fac8de450c5ec77047b72a974bc8f4579904e6199094356d89dd775",
-          "url": "https://impdomain.com/api/v1/services/element.io/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -648,10 +533,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 12800,
+          "bytes": 110,
           "label": "BAT",
           "path": "foreign/envato/envato.bat",
-          "sha256": "6b58184bcd232534ef3ee6b687ac79fa438d26ab4581232cf5b279d71d4ce0a3"
+          "sha256": "7ae5451b809a7a356ae7c78967e2844c1550679c11cb282cda3b1ce74cb382e2"
         },
         "domains": {
           "bytes": 11,
@@ -660,10 +545,10 @@
           "sha256": "593ee4c21c5fed05442795c625dc0663b77f445ec3567e6a9027f2ac202dd746"
         },
         "ip": {
-          "bytes": 3946,
+          "bytes": 36,
           "label": "IP-сети TXT",
           "path": "foreign/envato/envato_ip.txt",
-          "sha256": "91d2aa0e4f76a4925de430263915b6ba43fc30b5fd8a209e720c47d811753c7e"
+          "sha256": "3a2664f8ddd9657282d79382e266e68651cdfef69337487e3c4758d0ec74638e"
         }
       },
       "hosts": [
@@ -672,9 +557,9 @@
       "id": "service-envato",
       "name": "Envato",
       "records": {
-        "bat": 250,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 250,
+        "ipv4": 2,
         "ipv6": 0
       },
       "region": "foreign",
@@ -689,14 +574,9 @@
           "provider": "impdomain",
           "sha256": "e5963f0974a38dbf858e891d26dbb61aab5e45f0a6252851d6c5740b47896ab5",
           "url": "https://impdomain.com/services/envato.com"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "30044e015cf98fe0395b4a12a31fac639b7d55289df913dec26339cd1afa3569",
-          "url": "https://impdomain.com/api/v1/services/envato.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -706,15 +586,14 @@
       "category": "Общение",
       "description": "Публикации, сообщества и события",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 11183,
+          "bytes": 556,
           "label": "BAT",
           "path": "foreign/facebook/facebook.bat",
-          "sha256": "ef7cdef267f709c29931ed5b21da7938d3cd8975195a2fd4f82fd562dcb0fae4"
+          "sha256": "ebcf7a146e94e192c49c78e58c6c52be81de07c602c3290bdad5c41d909e1fcc"
         },
         "domains": {
           "bytes": 13,
@@ -723,10 +602,10 @@
           "sha256": "225237d2d8c627dc83a0428da3c8b86105beee81163a01eeaa03d547ca7cabc2"
         },
         "ip": {
-          "bytes": 3523,
+          "bytes": 171,
           "label": "IP-сети TXT",
           "path": "foreign/facebook/facebook_ip.txt",
-          "sha256": "cd1ff517930ce63ca8c3806e02f4e32e3cf32829279fb2600678e9a57485817c"
+          "sha256": "daeb71e912d9755fe10be6547b6893f7b54a832e32cea1b643e2a9769e1e2562"
         }
       },
       "hosts": [
@@ -735,10 +614,10 @@
       "id": "facebook",
       "name": "Facebook",
       "records": {
-        "bat": 225,
+        "bat": 11,
         "domains": 1,
-        "ipv4": 225,
-        "ipv6": 10
+        "ipv4": 11,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "facebook",
@@ -752,24 +631,9 @@
           "provider": "impdomain",
           "sha256": "222de58eea79f79327e3987e730a45417aa806af294a657863d16ac48ed2f418",
           "url": "https://impdomain.com/services/facebook.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "a32be08122e7cf18aa79d10c19c69fe684d64959aeb4edc8e15560c70f574e25",
-          "url": "https://impdomain.com/api/v1/services/facebook.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -779,15 +643,14 @@
       "category": "Работа",
       "description": "Дизайн интерфейсов и совместное редактирование",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 23963,
+          "bytes": 218,
           "label": "BAT",
           "path": "foreign/figma/figma.bat",
-          "sha256": "6cdc43a9b7bc2291e979d034e5e3aa3cd9c4cae59bf85f3549e3a5c47accad22"
+          "sha256": "481782fe1340fe52ab2fe72f678f21021e897abec842f28fb064566421763c6d"
         },
         "domains": {
           "bytes": 10,
@@ -796,10 +659,10 @@
           "sha256": "8d7caddac6403a19b7a3dc403f6255db4ba90e459ee2ca9a29502ead7fb16f3e"
         },
         "ip": {
-          "bytes": 7386,
+          "bytes": 70,
           "label": "IP-сети TXT",
           "path": "foreign/figma/figma_ip.txt",
-          "sha256": "19521ecc7312a1fd6b8724816c12efd37ecc4d16375f0777a89a4cf50c88a74b"
+          "sha256": "681a9ca68e058bdd586ee83a136760c14e9d11a6be5c1f1af4f8f6d642046a3c"
         }
       },
       "hosts": [
@@ -808,10 +671,10 @@
       "id": "service-figma",
       "name": "Figma",
       "records": {
-        "bat": 464,
+        "bat": 4,
         "domains": 1,
-        "ipv4": 464,
-        "ipv6": 3
+        "ipv4": 4,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "figma",
@@ -825,24 +688,9 @@
           "provider": "impdomain",
           "sha256": "e6589ad426e390f3071ea484dbf688f3270b5d00002dad1c296350bec31dc5bf",
           "url": "https://impdomain.com/services/figma.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "93ecf26ac9e0cea14fc91c7d86f77163f271ac558bab4f8a39898d71523c7395",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4737da9f92212f99cd03d4cc8c81760ee346af059f9cf917a1672f2a4cad5156",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "f39cf42e456974118d09bbfcd9e1128e40c3191d419217937d27e523565e1b71",
-          "url": "https://impdomain.com/api/v1/services/figma.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -856,10 +704,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 5699,
+          "bytes": 432,
           "label": "BAT",
           "path": "foreign/gemini/gemini.bat",
-          "sha256": "8413569b0566256de096eb9e48eb0223a5cefb28313cfaece359f9be189af775"
+          "sha256": "612b3a91446b858ed4f7c5e0863ad27043b413ee8866398787a6c7f0b2716d72"
         },
         "domains": {
           "bytes": 18,
@@ -868,10 +716,10 @@
           "sha256": "b441a40ff09b0deaf79ba8fa938ffd932164bc2f05825c2703427559af7cec15"
         },
         "ip": {
-          "bytes": 1746,
+          "bytes": 136,
           "label": "IP-сети TXT",
           "path": "foreign/gemini/gemini_ip.txt",
-          "sha256": "08706ddc659f7d3de4dc0ef2da9c19725c2e0a54e38cff89d983f760ddb209cf"
+          "sha256": "efad96c27383a0d98959026c60eae562a81f4801324f03d4a6c5b6f44523f609"
         }
       },
       "hosts": [
@@ -880,9 +728,9 @@
       "id": "service-gemini",
       "name": "Gemini / Google AI Studio",
       "records": {
-        "bat": 113,
+        "bat": 8,
         "domains": 1,
-        "ipv4": 113,
+        "ipv4": 8,
         "ipv6": 0
       },
       "region": "foreign",
@@ -897,14 +745,9 @@
           "provider": "impdomain",
           "sha256": "d79a62c0c80c0fab198b2bfb43a63d8cf4a0b68e961a0dadfd2ae2373f2d699f",
           "url": "https://impdomain.com/services/gemini.google.com"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "9f14499cf5016445387cc2f8f3a335a0df07300a31339308712c70eeb168fc01",
-          "url": "https://impdomain.com/api/v1/services/gemini.google.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -916,15 +759,14 @@
       "category": "Работа",
       "description": "Репозитории и совместная разработка",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 5067,
+          "bytes": 51,
           "label": "BAT",
           "path": "foreign/github/GitHub.bat",
-          "sha256": "b145f123955d43988ade326ba90c300493a608d25cf88e9f18a71ea6af01ac08"
+          "sha256": "5c66ac6856072a03af84b169a8847a0060743e53b11bed8c209e6b22c725bc27"
         },
         "domains": {
           "bytes": 11,
@@ -933,10 +775,10 @@
           "sha256": "f501e3c74311a7d142608a1b810141aa04c4c8d03787a2df72240fc5eb1691e2"
         },
         "ip": {
-          "bytes": 1595,
+          "bytes": 16,
           "label": "IP-сети TXT",
           "path": "foreign/github/GitHub_ip.txt",
-          "sha256": "f58528b527713657e82cbb402f65f10a62c5cb771833feee968d076830f42142"
+          "sha256": "0c035c757305f14e15cb0876daa46979e673da47f60e1fd5e0293425ead313c4"
         }
       },
       "hosts": [
@@ -945,10 +787,10 @@
       "id": "service-github",
       "name": "GitHub",
       "records": {
-        "bat": 100,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 100,
-        "ipv6": 3
+        "ipv4": 1,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "github",
@@ -962,29 +804,9 @@
           "provider": "impdomain",
           "sha256": "a72595d9bdbc828aaae05530075016c1bd9a6f9583d9b98b1ae9f56ab63ff096",
           "url": "https://impdomain.com/services/github.com"
-        },
-        {
-          "provider": "rockblack",
-          "sha256": "0ede124a1968e9b84d66ab06c88ba933a9a83bf8b78f3fe1eb58593a9b1b1d7b",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/github/github.com.bat"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "93ecf26ac9e0cea14fc91c7d86f77163f271ac558bab4f8a39898d71523c7395",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4737da9f92212f99cd03d4cc8c81760ee346af059f9cf917a1672f2a4cad5156",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "dfe61feb1b81689f87fd7980708b7e4e24b8ef7796e3b63e9625bab82a739063",
-          "url": "https://impdomain.com/api/v1/services/github.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -994,15 +816,14 @@
       "category": "ИИ",
       "description": "Чат и приложения xAI",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 1817,
+          "bytes": 214,
           "label": "BAT",
           "path": "foreign/grok/grok.bat",
-          "sha256": "086b6ad2c728b77053c948dab428ef1042ffaf4cfd5ac06adbdda466bf7bbcd3"
+          "sha256": "33aabb0968cc895df15a9d1577db4a875ad6655fad8a55874d938d857d8487b8"
         },
         "domains": {
           "bytes": 14,
@@ -1011,10 +832,10 @@
           "sha256": "a390d58d68bf1c2c06084a9e9cc3fa85627547680eb7e940e9a2d4e463062ad5"
         },
         "ip": {
-          "bytes": 585,
+          "bytes": 66,
           "label": "IP-сети TXT",
           "path": "foreign/grok/grok_ip.txt",
-          "sha256": "e2e9036fc8b928b2ab527041835f5e6e8d01b457caccd6a19f57805cbf746164"
+          "sha256": "04c77e09663950b00f3822bd678c2ea113e14759707641feeb767ae775e62a2d"
         }
       },
       "hosts": [
@@ -1024,10 +845,10 @@
       "id": "service-grok",
       "name": "Grok",
       "records": {
-        "bat": 36,
+        "bat": 4,
         "domains": 2,
-        "ipv4": 36,
-        "ipv6": 2
+        "ipv4": 4,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "grok",
@@ -1041,24 +862,9 @@
           "provider": "impdomain",
           "sha256": "050e2725fc97ede198285cbeda176a6088a8be1e82e3b3a79c1206e45b9b388a",
           "url": "https://impdomain.com/services/grok.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "aa6906adf5e2884d5cc0bce7c4668b12836b1edc5bd2612610aeafd17dfd655b",
-          "url": "https://impdomain.com/api/v1/services/grok.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -1068,15 +874,14 @@
       "category": "Сети",
       "description": "Облачные и выделенные серверы",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 4511,
+          "bytes": 110,
           "label": "BAT",
           "path": "foreign/hetzner/hetzner.bat",
-          "sha256": "f15a40ace7462d16401b6aed723b56c70f81890e74f0cfefbc5bcf37150464f2"
+          "sha256": "cf13ec8196e6222de8cd5a98aaf450a90e5a772c28a08f11c4e3020ad592a271"
         },
         "domains": {
           "bytes": 37,
@@ -1085,10 +890,10 @@
           "sha256": "bdccfa713c5e18fdff3a141efa2755c01a9b6a6aa0838e869c1738d04f88a112"
         },
         "ip": {
-          "bytes": 1401,
+          "bytes": 36,
           "label": "IP-сети TXT",
           "path": "foreign/hetzner/hetzner_ip.txt",
-          "sha256": "e02c866e28e86e3ba9965623c0d4c7d0658f55c9fd056ef766b6ba832cfdfa6c"
+          "sha256": "18598aaad548da84b2cc87ff3bafc7f070c28ba6b7659620349f4970e878e741"
         }
       },
       "hosts": [
@@ -1099,10 +904,10 @@
       "id": "service-hetzner",
       "name": "Hetzner",
       "records": {
-        "bat": 92,
+        "bat": 2,
         "domains": 3,
-        "ipv4": 92,
-        "ipv6": 2
+        "ipv4": 2,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "hetzner",
@@ -1116,24 +921,9 @@
           "provider": "impdomain",
           "sha256": "600500b60db71b03b0b26ff3dbffa13f9077709fa7de817b26231a3746574afd",
           "url": "https://impdomain.com/services/hetzner.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "a9486f7b15bd62e71da1e7136968fb2ce63289da6134429738684ba4f59f82ba",
-          "url": "https://impdomain.com/api/v1/services/hetzner.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -1143,15 +933,14 @@
       "category": "Общение",
       "description": "Фото, истории и короткие видео",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 7703,
+          "bytes": 1109,
           "label": "BAT",
           "path": "foreign/instagram/instagram.bat",
-          "sha256": "b680d43b502a37674d51ab2d6c7272af7c3b932ba65413663db7ec9f9938a97e"
+          "sha256": "cf68e62bb1945cd7689d1b0cb749966e57a9091528dbda4b1cd698fb91d3b61f"
         },
         "domains": {
           "bytes": 14,
@@ -1160,10 +949,10 @@
           "sha256": "6b599d839a95b821183711e89f4851a1403f2d313afcb1fdc12b58e5a1f7716a"
         },
         "ip": {
-          "bytes": 2388,
+          "bytes": 339,
           "label": "IP-сети TXT",
           "path": "foreign/instagram/instagram_ip.txt",
-          "sha256": "a5fd662ce7e536c266949dc647ee4a5c1c09d7f5488ef2a6da63f18ef2c40bf8"
+          "sha256": "c3ca423234f88d5c8fc9ca896cc18b2e8487f0de6315becb9c17ed765ac2cd00"
         }
       },
       "hosts": [
@@ -1172,10 +961,10 @@
       "id": "instagram",
       "name": "Instagram",
       "records": {
-        "bat": 153,
+        "bat": 22,
         "domains": 1,
-        "ipv4": 153,
-        "ipv6": 2
+        "ipv4": 22,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "instagram",
@@ -1189,24 +978,9 @@
           "provider": "impdomain",
           "sha256": "16583f8359b78a7522528691a2f8a98e52e946346b93dbb6b800db9823708b25",
           "url": "https://impdomain.com/services/instagram.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "88db2f9cb0b21663c5f2af67b633b67a802df3bb80e9ecdf3779f9a0c00fb770",
-          "url": "https://impdomain.com/api/v1/services/instagram.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -1220,10 +994,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 17446,
+          "bytes": 210,
           "label": "BAT",
           "path": "foreign/jetbrains/jetbrains.bat",
-          "sha256": "80ea7f5825a8737c579ea9279d6f2abd027b20f327806c7ff61e17e526b495a1"
+          "sha256": "eede81ca615e8c30391c66347dbb86b6ba09511568df1721a13f51b83357e11f"
         },
         "domains": {
           "bytes": 14,
@@ -1232,10 +1006,10 @@
           "sha256": "be0dc4226a5dcee7bc6d449ed5921ea22a0c3d064cb082eefabecb4fd6b351fe"
         },
         "ip": {
-          "bytes": 5389,
+          "bytes": 62,
           "label": "IP-сети TXT",
           "path": "foreign/jetbrains/jetbrains_ip.txt",
-          "sha256": "0208d78494dcf973307a94a567d2e7f3d1e01e8e0a6c787c96417146e7a6f55e"
+          "sha256": "4ec7f5caa1c69f54851c44fd82d6b91bba9b43758395a2de15b8dab60b86dc28"
         }
       },
       "hosts": [
@@ -1244,9 +1018,9 @@
       "id": "service-jetbrains",
       "name": "JetBrains",
       "records": {
-        "bat": 337,
+        "bat": 4,
         "domains": 1,
-        "ipv4": 337,
+        "ipv4": 4,
         "ipv6": 0
       },
       "region": "foreign",
@@ -1261,19 +1035,9 @@
           "provider": "impdomain",
           "sha256": "2e778af38bb2a29e86e2edaff38542d44eabe64a5f6c3f64f79f7f8f90c6b4ab",
           "url": "https://impdomain.com/services/jetbrains.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "2175b64088a462e1d586c09cb0d8d1579d7e95adec4902217f94f8d3adf8bd9e",
-          "url": "https://impdomain.com/api/v1/services/jetbrains.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -1283,15 +1047,14 @@
       "category": "Общение",
       "description": "Профессиональные связи и вакансии",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 21286,
+          "bytes": 54,
           "label": "BAT",
           "path": "foreign/linkedin/linkedin.bat",
-          "sha256": "034412e24f3b6efc05aef1952068a8f96589cecdbe766963970b33d095c93ba7"
+          "sha256": "c609bab32f6e73557c7d995a5950ffe8b5e0f974ac7582d78778fde06c0499c0"
         },
         "domains": {
           "bytes": 13,
@@ -1300,10 +1063,10 @@
           "sha256": "fe6001205e8cb631dfcc3288d5cea578f8ccc6c79e62ca5d7f79764c73b7a3a5"
         },
         "ip": {
-          "bytes": 6748,
+          "bytes": 17,
           "label": "IP-сети TXT",
           "path": "foreign/linkedin/linkedin_ip.txt",
-          "sha256": "7409d316216138b33d06d9f33e8449a4ba3deecc70d1f617014eed18fe42348d"
+          "sha256": "eb99c7e4416311188b80d2291665ea5d1271a776ecf0003aab9270c484cd17bf"
         }
       },
       "hosts": [
@@ -1312,10 +1075,10 @@
       "id": "service-linkedin",
       "name": "LinkedIn",
       "records": {
-        "bat": 424,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 424,
-        "ipv6": 15
+        "ipv4": 1,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "linkedin",
@@ -1329,24 +1092,9 @@
           "provider": "impdomain",
           "sha256": "2588159ed423d648023bc2033fdc896cf0b42ab0c8412053f760c53e02329372",
           "url": "https://impdomain.com/services/linkedin.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "104752a9964cacce5e46fb7f981061c52406b9e6a67915ef96ed1e3a2e12a8e5",
-          "url": "https://impdomain.com/api/v1/services/linkedin.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -1360,10 +1108,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 13115,
+          "bytes": 430,
           "label": "BAT",
           "path": "foreign/manus/manus.bat",
-          "sha256": "44bd7c28715452e5eddba6194f2104eed027c65833d3a177372ec60dec38486d"
+          "sha256": "5eb3b7f5fd3a188394cc3d1891ce241f58154e26630f3f31b5862b8b6bb4167d"
         },
         "domains": {
           "bytes": 9,
@@ -1372,10 +1120,10 @@
           "sha256": "f6a12dc910d9e245109f654827cf263cb9f49e51c9cc8d7919dca1c2fe3c96b1"
         },
         "ip": {
-          "bytes": 4031,
+          "bytes": 134,
           "label": "IP-сети TXT",
           "path": "foreign/manus/manus_ip.txt",
-          "sha256": "6ae7fddfcd3ce1cb661ed9ac98beefe70ad44fd135b7f7c112e42dde54001237"
+          "sha256": "b40316f1a387b953fb044ab05329951072982ea6485a3bb33dc4a3c19714e566"
         }
       },
       "hosts": [
@@ -1384,9 +1132,9 @@
       "id": "service-manus",
       "name": "Manus",
       "records": {
-        "bat": 256,
+        "bat": 8,
         "domains": 1,
-        "ipv4": 256,
+        "ipv4": 8,
         "ipv6": 0
       },
       "region": "foreign",
@@ -1394,26 +1142,16 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "7457ef313347baa4d813c0f10cc1eab2f6f2f59e359123f283962a098cfeffbe",
+          "sha256": "c87beb4847535fb5c0b40d8d230b9b828a26be37a7a05234365f5c22562575d2",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
           "provider": "impdomain",
           "sha256": "0225e766e4be305f2458c6e91708c88a1f82a1c900ef48babb938c8b6e0dc6c0",
           "url": "https://impdomain.com/services/manus.im"
-        },
-        {
-          "provider": "rockblack",
-          "sha256": "ceef4e5c86cc949f7d65d65e2a4925b78f873618353dd5c4f092cb5cc978e91d",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/manus/manus.im.bat"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "65425610d2ea91b22242564095d1ca82ea8a099928b1f31ef9a211a0fa29da64",
-          "url": "https://impdomain.com/api/v1/services/manus.im/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -1423,15 +1161,14 @@
       "category": "Общение",
       "description": "Сервисы и общая инфраструктура Meta",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 2901,
+          "bytes": 1058,
           "label": "BAT",
           "path": "foreign/meta/meta.bat",
-          "sha256": "86c320d4ef43d142330109d8b0535777a23921546e13c1cfaae56740e8afdc33"
+          "sha256": "5a6d404f9ead86511f014e2d02f8919dd43ac1ac0f8b100a6e546cfe2dbc5f69"
         },
         "domains": {
           "bytes": 9,
@@ -1440,10 +1177,10 @@
           "sha256": "13d44199621d8629cf9e59891c99ccf63f1a5cca76379889ae4e36419896de1c"
         },
         "ip": {
-          "bytes": 966,
+          "bytes": 323,
           "label": "IP-сети TXT",
           "path": "foreign/meta/meta_ip.txt",
-          "sha256": "19a6dedbe0c307e8293d5ea0888b8320f838ff03435c9c3280e4f136ce9dae3a"
+          "sha256": "51f850a33f405fd531ce740a4c62ef74f92951600569acdf60f10c84e7fb9f31"
         }
       },
       "hosts": [
@@ -1452,10 +1189,10 @@
       "id": "meta",
       "name": "Meta",
       "records": {
-        "bat": 57,
+        "bat": 21,
         "domains": 1,
-        "ipv4": 57,
-        "ipv6": 3
+        "ipv4": 21,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "meta",
@@ -1469,24 +1206,9 @@
           "provider": "impdomain",
           "sha256": "409c2d84612be05819846c1247d8e4bcabfc9c78eaca162f1d2612b8f8dbb1a0",
           "url": "https://impdomain.com/services/meta.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "ff9d488ddb915d11ecfa4df975926c7567fe8bd58e46ff8556329b4a1369bd63",
-          "url": "https://impdomain.com/api/v1/services/meta.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -1495,49 +1217,17 @@
       "bat_families": [
         4
       ],
-      "bat_parts": [
-        {
-          "bytes": 9300,
-          "label": "BAT 2/2",
-          "path": "foreign/netflix/netflix_part2.bat",
-          "sha256": "dc9c6693320a3d396af941549b5424ffb4ac26f33edc9ff7956ab4ff130095c5"
-        }
-      ],
-      "bat_priority": [
-        "5.174.0.0/16",
-        "9.187.0.0/16",
-        "9.188.0.0/16",
-        "13.128.0.0/16",
-        "13.130.0.0/16",
-        "23.246.0.0/18",
-        "37.77.184.0/21",
-        "45.57.0.0/17",
-        "46.137.128.0/18",
-        "50.112.0.0/16",
-        "64.120.128.0/17",
-        "66.197.128.0/17",
-        "69.53.224.0/19",
-        "108.175.32.0/20",
-        "185.2.220.0/22",
-        "185.9.188.0/22",
-        "192.173.64.0/18",
-        "198.38.96.0/19",
-        "198.45.48.0/20",
-        "207.45.72.0/22",
-        "208.75.76.0/22"
-      ],
       "category": "Видео",
       "description": "Фильмы и сериалы",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 52087,
-          "label": "BAT 1/2",
+          "bytes": 1031,
+          "label": "BAT",
           "path": "foreign/netflix/netflix.bat",
-          "sha256": "82a126efa239d89fa3e94bb22d02bfeba31a1fc21a05f8756d41fc910ad0bb4c"
+          "sha256": "c41bf2cb58b1376241bd194c6d653d204640911e661aed6bba8a13eeb7829f4d"
         },
         "domains": {
           "bytes": 12,
@@ -1546,10 +1236,10 @@
           "sha256": "836487563e633075700fbd95159748daa00b7dfd847cbd47b95070b6232bd384"
         },
         "ip": {
-          "bytes": 19270,
+          "bytes": 308,
           "label": "IP-сети TXT",
           "path": "foreign/netflix/netflix_ip.txt",
-          "sha256": "4e4aade1115e326b5b7b5519c18940e3e0bc22a06baebbfa59142ace3dfd02b4"
+          "sha256": "b41bca8592aa1135012d96a241fbd0494865e857aa785061865a4f7743a8a2ab"
         }
       },
       "hosts": [
@@ -1558,10 +1248,10 @@
       "id": "netflix",
       "name": "Netflix",
       "records": {
-        "bat": 1206,
+        "bat": 21,
         "domains": 1,
-        "ipv4": 1206,
-        "ipv6": 30
+        "ipv4": 21,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "netflix",
@@ -1575,24 +1265,9 @@
           "provider": "impdomain",
           "sha256": "fb460848509dd06a54d716b095e73f604bcfca2aa95f37306f0734f92e729edc",
           "url": "https://impdomain.com/services/netflix.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "535a9cc6675ee1bb896f1ec5b7ba4591b53a51ddeb0c593108c9ca86a787e27b",
-          "url": "https://impdomain.com/api/v1/services/netflix.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -1602,15 +1277,14 @@
       "category": "Медиа",
       "description": "Подписки на авторов и их материалы",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 16356,
+          "bytes": 106,
           "label": "BAT",
           "path": "foreign/patreon/patreon.bat",
-          "sha256": "81660eb72e4e9ed5bc17a861579f99d54982e67310462e3102f77857081879ac"
+          "sha256": "1f792d649b808b64d4665f61ccdddc17f48759a11571641ef8b9b59d3a6dd2f9"
         },
         "domains": {
           "bytes": 12,
@@ -1619,10 +1293,10 @@
           "sha256": "d5b89e2deb5543c78d11c9c3018ef2ca83ee166b1ec534d05205cbb712ccb933"
         },
         "ip": {
-          "bytes": 5060,
+          "bytes": 32,
           "label": "IP-сети TXT",
           "path": "foreign/patreon/patreon_ip.txt",
-          "sha256": "7f58b69363ed5877d0b4e2b4ce992d821c6c54f6f8e4ec2839c00c65eb153b13"
+          "sha256": "6e6b2569fdf45e446d6cfa58f25b53b900d156f2cec4a21babf11b9b1b2096f5"
         }
       },
       "hosts": [
@@ -1631,10 +1305,10 @@
       "id": "service-patreon",
       "name": "Patreon",
       "records": {
-        "bat": 319,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 319,
-        "ipv6": 2
+        "ipv4": 2,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "patreon",
@@ -1648,24 +1322,9 @@
           "provider": "impdomain",
           "sha256": "1a9c69d957415827d71b38cbc40e5b42531b7f24755bd0497f7a5b1dc6e6f548",
           "url": "https://impdomain.com/services/patreon.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "e28d6ae178265d7b6f5e57f45be0e67eeabd1039462a12932f358bc2dbe44ac7",
-          "url": "https://impdomain.com/api/v1/services/patreon.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -1679,10 +1338,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 23195,
+          "bytes": 217,
           "label": "BAT",
           "path": "foreign/pinterest/pinterest.bat",
-          "sha256": "3fe908ada954ec739a816576e8966f52559bf91ac80005274f69720e29f5e4a8"
+          "sha256": "7671d1a7b4abb4ae03c0e10ac413fe3a6948ecb3915e27c85ddd40a8a0365556"
         },
         "domains": {
           "bytes": 14,
@@ -1691,10 +1350,10 @@
           "sha256": "3885a4351f8fc29f3895363c1abd394ff9cb113c17b87bcc72fd5343ee817021"
         },
         "ip": {
-          "bytes": 7176,
+          "bytes": 69,
           "label": "IP-сети TXT",
           "path": "foreign/pinterest/pinterest_ip.txt",
-          "sha256": "24af2a0b948d2036ea173a6ffc5051d0d2228e3cefcee2cc19069d3fca83507a"
+          "sha256": "c144b6b70c9cd2907d42ab57becd40bcec7459f50a338ae308fe615aa214b2ed"
         }
       },
       "hosts": [
@@ -1703,9 +1362,9 @@
       "id": "service-pinterest",
       "name": "Pinterest",
       "records": {
-        "bat": 455,
+        "bat": 4,
         "domains": 1,
-        "ipv4": 455,
+        "ipv4": 4,
         "ipv6": 0
       },
       "region": "foreign",
@@ -1720,14 +1379,9 @@
           "provider": "impdomain",
           "sha256": "2fb44cd653686646822f01534556b3c866f93042ae9d6abf67af5ba1fb8528a1",
           "url": "https://impdomain.com/services/pinterest.com"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "7daed150d36590998e74d109b7b630b82e95d49c1cb3c71be9e67449bba71a51",
-          "url": "https://impdomain.com/api/v1/services/pinterest.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -1741,10 +1395,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 12407,
+          "bytes": 159,
           "label": "BAT",
           "path": "foreign/protonmail/protonmail.bat",
-          "sha256": "f708341285c3770513b2ad2e8113adb4aceeceb1607b26470b163673e330a65b"
+          "sha256": "fd53f4d62ee08aca1778158d0c16b32a256a836f2055b214ed1ac310cf5accbc"
         },
         "domains": {
           "bytes": 48,
@@ -1753,10 +1407,10 @@
           "sha256": "72ca9a499e38c30485660a67b7154eb8baece8619900bbb7c853c91a2bf97c94"
         },
         "ip": {
-          "bytes": 3816,
+          "bytes": 48,
           "label": "IP-сети TXT",
           "path": "foreign/protonmail/protonmail_ip.txt",
-          "sha256": "030e3d63ed07870d68ff7a4a2ce7b96cacae43914be8bb81e627ae1f5148a3e5"
+          "sha256": "ef16c581c629c4960b31bbd08ef325d689c9d031bb503a292fef4ce0668ccdeb"
         }
       },
       "hosts": [
@@ -1767,9 +1421,9 @@
       "id": "service-protonmail",
       "name": "Proton Mail",
       "records": {
-        "bat": 243,
+        "bat": 3,
         "domains": 3,
-        "ipv4": 243,
+        "ipv4": 3,
         "ipv6": 0
       },
       "region": "foreign",
@@ -1784,19 +1438,9 @@
           "provider": "impdomain",
           "sha256": "e0e5c44a206f79cb49f56e935d3576c9beef4155367a68fc0858f46258abe955",
           "url": "https://impdomain.com/services/proton.me"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "d3f44a7777015fadfb2177add1f18ce6f602a3253daaa48ff1c59975f718efd4",
-          "url": "https://impdomain.com/api/v1/services/proton.me/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -1810,10 +1454,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 2582,
+          "bytes": 104,
           "label": "BAT",
           "path": "foreign/qoder/qoder.bat",
-          "sha256": "95a2eb0640d062c470a8b14ff41028e03f10ba90e1b4b49a1a71ea4697c35718"
+          "sha256": "ae53a080f18cc75e10879617b6ee68b4542edcd7ee7381ce8636f8435e311efa"
         },
         "domains": {
           "bytes": 10,
@@ -1822,10 +1466,10 @@
           "sha256": "5584df36b65a1dc83bf9eac55350019e2510f9dcee784053185b90febfcee70c"
         },
         "ip": {
-          "bytes": 787,
+          "bytes": 30,
           "label": "IP-сети TXT",
           "path": "foreign/qoder/qoder_ip.txt",
-          "sha256": "5098d8f15c5fe5e16d294a187cb69814341fa0cd92210501de0af81e78030d38"
+          "sha256": "669b5d8e4e3a7885666d3a3540d7d8674ce78299c9ba33098cad3347eeb9372b"
         }
       },
       "hosts": [
@@ -1834,9 +1478,9 @@
       "id": "service-qoder",
       "name": "Qoder",
       "records": {
-        "bat": 51,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 51,
+        "ipv4": 2,
         "ipv6": 0
       },
       "region": "foreign",
@@ -1851,14 +1495,9 @@
           "provider": "impdomain",
           "sha256": "aa7a91a640cf7ee1827a3557b5fd125e70d95bad4472852eebd0d1f88aefe7bf",
           "url": "https://impdomain.com/services/qoder.com"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "baf56291027f0f534678c74d274700be07f705e06227891e33a1505d2405df6f",
-          "url": "https://impdomain.com/api/v1/services/qoder.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -1868,15 +1507,14 @@
       "category": "Игры",
       "description": "Игровая платформа и пользовательские миры",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 49347,
+          "bytes": 52,
           "label": "BAT",
           "path": "foreign/roblox/roblox.bat",
-          "sha256": "e1c84733a08e4ac13aa369f2f60bcdbf7508aa198d354f5b9fa893dc90bd0719"
+          "sha256": "db614de181283899b50cbabb00a378eaa6c1ce49bd174a515c443fcdbef3848e"
         },
         "domains": {
           "bytes": 11,
@@ -1885,10 +1523,10 @@
           "sha256": "48be546264eaed4f000ee29d012ab80358fe64dfd4c215f2555b9cc4058638d6"
         },
         "ip": {
-          "bytes": 15501,
+          "bytes": 15,
           "label": "IP-сети TXT",
           "path": "foreign/roblox/roblox_ip.txt",
-          "sha256": "9843d2b87e0b4bcde41dd442ee730bfcad52ac0d1abfea6988b057bb232306ed"
+          "sha256": "f75e1dbbc31112ed94d41fa8e5633534f4b1d14aba56e26ccd7e192f20aeb1af"
         }
       },
       "hosts": [
@@ -1897,10 +1535,10 @@
       "id": "service-roblox",
       "name": "Roblox",
       "records": {
-        "bat": 956,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 956,
-        "ipv6": 17
+        "ipv4": 1,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "roblox",
@@ -1914,24 +1552,9 @@
           "provider": "impdomain",
           "sha256": "6292e2543af925c1a5ed3261d1221e9d4d211ad3f99526029a3bf05dcf5853e8",
           "url": "https://impdomain.com/services/roblox.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "93ecf26ac9e0cea14fc91c7d86f77163f271ac558bab4f8a39898d71523c7395",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4737da9f92212f99cd03d4cc8c81760ee346af059f9cf917a1672f2a4cad5156",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "4a56eca57436a3ad739d92234e09772749aca1103b595c49bde357ce5753948d",
-          "url": "https://impdomain.com/api/v1/services/roblox.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -1941,15 +1564,14 @@
       "category": "Общение",
       "description": "Сообщения и звонки",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 24034,
+          "bytes": 106,
           "label": "BAT",
           "path": "foreign/signal/signal.bat",
-          "sha256": "79357a0037aa8554eaf954a547e35c3a5792b304afe714abdeb7d255192e4c42"
+          "sha256": "c09b4b631282dc7ea8c36026f037f69793433f87644e0ede2d53312f34779268"
         },
         "domains": {
           "bytes": 11,
@@ -1958,10 +1580,10 @@
           "sha256": "43e6e23a15674a02783f724d9521491345350b0e5264b254bc67241f01533583"
         },
         "ip": {
-          "bytes": 7559,
+          "bytes": 32,
           "label": "IP-сети TXT",
           "path": "foreign/signal/signal_ip.txt",
-          "sha256": "bfbb3df6f793cf41c3ad3a337943a3f04fa5f1c9365e365f2c2c01d3ab3828ba"
+          "sha256": "6a7bb097d55b4fa706694e5454238fb7a85d86e5749a82b374d76667c7559bdc"
         }
       },
       "hosts": [
@@ -1970,10 +1592,10 @@
       "id": "service-signal",
       "name": "Signal",
       "records": {
-        "bat": 461,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 461,
-        "ipv6": 7
+        "ipv4": 2,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "signal",
@@ -1987,53 +1609,26 @@
           "provider": "impdomain",
           "sha256": "ab09c5c29d50063c238e476704bac1d30ddd60e81e141d067a819492c0c60420",
           "url": "https://impdomain.com/services/signal.org"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "147207af0624ef7a0b1de7eaca9e447d2de9f37712c71707254af36daf7520d4",
-          "url": "https://impdomain.com/api/v1/services/signal.org/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
       "bat_families": [
         4
       ],
-      "bat_parts": [
-        {
-          "bytes": 5878,
-          "label": "BAT 2/2",
-          "path": "foreign/snapchat/snapchat_part2.bat",
-          "sha256": "b8e2f5a88821d3d0da2fa353f93497e0d5b269a9cdd72c34ea60069ad44376f5"
-        }
-      ],
-      "bat_priority": [
-        "34.149.46.130/32"
-      ],
       "category": "Общение",
       "description": "Сообщения, фото и истории",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 52505,
-          "label": "BAT 1/2",
+          "bytes": 54,
+          "label": "BAT",
           "path": "foreign/snapchat/snapchat.bat",
-          "sha256": "5eef6645f16d07205687b423b7908362124dc1221df2e781f4679ae117e5c35b"
+          "sha256": "40286edea05855e87bd42e118d327b955cc33efd1224185ac0c5fbd0574e3682"
         },
         "domains": {
           "bytes": 13,
@@ -2042,10 +1637,10 @@
           "sha256": "65bb9960a8c8236fc9f5a8ed2ee97b0828e0cc24ee10d95edb3669950ec0bb57"
         },
         "ip": {
-          "bytes": 17979,
+          "bytes": 17,
           "label": "IP-сети TXT",
           "path": "foreign/snapchat/snapchat_ip.txt",
-          "sha256": "2dd9f1d6f2593675c990a49bb811b34e0b5141553a61c30e69c8cb702b8684a8"
+          "sha256": "1e48cea846d70ad45289ed4e60c9df9fe576030af28239912df2503d5d67c7d3"
         }
       },
       "hosts": [
@@ -2054,10 +1649,10 @@
       "id": "service-snapchat",
       "name": "Snapchat",
       "records": {
-        "bat": 1138,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 1138,
-        "ipv6": 8
+        "ipv4": 1,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "snapchat",
@@ -2071,24 +1666,9 @@
           "provider": "impdomain",
           "sha256": "1fa62501e3a3788e81a3e65c0b4a8aeddb9f46c44ccff33ff2c6cefb2ec809fd",
           "url": "https://impdomain.com/services/snapchat.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "9c0f8ee7a29d37b2a60f29bda80dcf25b15a2991f86c97fdcae561df259893d6",
-          "url": "https://impdomain.com/api/v1/services/snapchat.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -2102,10 +1682,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 9051,
+          "bytes": 212,
           "label": "BAT",
           "path": "foreign/soundcloud/soundcloud.bat",
-          "sha256": "1e64a9ff7f6876df8684581343212d6454f41043a58df356b20e357f8f792371"
+          "sha256": "e60d4736f38f36911c63da8069c3cc7bc47edd5060980a8207f9e8d2896355dc"
         },
         "domains": {
           "bytes": 15,
@@ -2114,10 +1694,10 @@
           "sha256": "f8ce28e0139655b95d8da707716837b68bb6e4ed1ffce745dd55b70c79bd5696"
         },
         "ip": {
-          "bytes": 2783,
+          "bytes": 64,
           "label": "IP-сети TXT",
           "path": "foreign/soundcloud/soundcloud_ip.txt",
-          "sha256": "d434f735c0e8f0a2f7d7f5355737284e9c3275cb218114948caac5671e94c365"
+          "sha256": "d38c7679975d3980b5543a15096d32a3971afdc58d2a1c83776536d0077e29d2"
         }
       },
       "hosts": [
@@ -2126,9 +1706,9 @@
       "id": "service-soundcloud",
       "name": "SoundCloud",
       "records": {
-        "bat": 176,
+        "bat": 4,
         "domains": 1,
-        "ipv4": 176,
+        "ipv4": 4,
         "ipv6": 0
       },
       "region": "foreign",
@@ -2143,19 +1723,9 @@
           "provider": "impdomain",
           "sha256": "ef2f6eb3d411c12f6f599a7e1e086948328da391f7f25ee9b65afdf4614f0cf0",
           "url": "https://impdomain.com/services/soundcloud.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "f8c15ae47f2d0846ca35aca92f3002604d4c13555bab5cb9e568b4461e8cbe02",
-          "url": "https://impdomain.com/api/v1/services/soundcloud.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -2165,15 +1735,14 @@
       "category": "Сети",
       "description": "Проверка скорости подключения",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 33517,
+          "bytes": 96,
           "label": "BAT",
           "path": "foreign/speedtest/speedtest.bat",
-          "sha256": "cf817b0852f9df30c4282600abc27eefc4e8a86fa941750feea134d9e20d77e3"
+          "sha256": "6fb17d24e317a7de58121c207d59ef4c9ae0543b800a1e83c40e3c3adef85a8b"
         },
         "domains": {
           "bytes": 14,
@@ -2182,10 +1751,10 @@
           "sha256": "f381d95565506ce04948716f2732221fb7361243757e7a986ab936043cff25be"
         },
         "ip": {
-          "bytes": 10340,
+          "bytes": 26,
           "label": "IP-сети TXT",
           "path": "foreign/speedtest/speedtest_ip.txt",
-          "sha256": "b2c01393e8fc2ec3df5deeecc93a43cdcb4da3f02a77f47236a813822336d35b"
+          "sha256": "7b3df82b50b24002f649e29c3d16c881d3e6205c8f9ac8ae7b167173effab01c"
         }
       },
       "hosts": [
@@ -2194,10 +1763,10 @@
       "id": "speedtest",
       "name": "Speedtest",
       "records": {
-        "bat": 657,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 657,
-        "ipv6": 9
+        "ipv4": 2,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "speedtest",
@@ -2211,24 +1780,9 @@
           "provider": "impdomain",
           "sha256": "ce3c2ee3eaf1f016a09aa3007697129752eb69a461262830e330c7a5e1cef183",
           "url": "https://impdomain.com/services/speedtest.net"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "93ecf26ac9e0cea14fc91c7d86f77163f271ac558bab4f8a39898d71523c7395",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4737da9f92212f99cd03d4cc8c81760ee346af059f9cf917a1672f2a4cad5156",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "81f41e4913ae12ed6a57e2182c4e12a5392602f0ef7d01561fbccf383de5b122",
-          "url": "https://impdomain.com/api/v1/services/speedtest.net/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -2238,15 +1792,14 @@
       "category": "Медиа",
       "description": "Музыка и подкасты",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 28319,
+          "bytes": 54,
           "label": "BAT",
           "path": "foreign/spotify/spotify.bat",
-          "sha256": "b3167e6be58fe2bdedd4a56a0fd25881b4ef1c3971f9106ece91fc931d7883f9"
+          "sha256": "24e6cf71a057b720c23f0235f9dcd62c64a44172e42b8df110bc8507e90e290a"
         },
         "domains": {
           "bytes": 12,
@@ -2255,10 +1808,10 @@
           "sha256": "bf9af1b5e330a64146d91b8d12cc24e67ea462acfc337f048294ce80effe7191"
         },
         "ip": {
-          "bytes": 8911,
+          "bytes": 17,
           "label": "IP-сети TXT",
           "path": "foreign/spotify/spotify_ip.txt",
-          "sha256": "997b42e6648789c742e88df57f6144bca06d307a7f1df5c7ca9451927a7faa50"
+          "sha256": "0c10ab29d14fed0dac9815e5877ec32e66eceedaf100bbb29f62fd1ed6ca0337"
         }
       },
       "hosts": [
@@ -2267,10 +1820,10 @@
       "id": "service-spotify",
       "name": "Spotify",
       "records": {
-        "bat": 558,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 558,
-        "ipv6": 10
+        "ipv4": 1,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "spotify",
@@ -2284,24 +1837,9 @@
           "provider": "impdomain",
           "sha256": "29f510faed6206aad0bc7a1ce9900eb11bf179de23f5fc6f3d414777cd5cf2ff",
           "url": "https://impdomain.com/services/spotify.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "403ed60daf5a42c3fd4838ccc64eb8fb0d88d77cf21763292ff73486855f755e",
-          "url": "https://impdomain.com/api/v1/services/spotify.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -2319,10 +1857,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 8238,
+          "bytes": 563,
           "label": "BAT",
           "path": "foreign/telegram/Telegram.bat",
-          "sha256": "937d4a534bb79e128eebe687b3c5fc15368e1d285fdc2e92533a193d28e4e883"
+          "sha256": "1f8372b83fea4de01975d67951968ecf771fa51f09155dd9e6e508d182a0a4ee"
         },
         "domains": {
           "bytes": 13,
@@ -2331,10 +1869,10 @@
           "sha256": "16dc0c3c646ce7243997284e28f9a2319995b57cda60931d6cf5217d21494461"
         },
         "ip": {
-          "bytes": 2723,
+          "bytes": 268,
           "label": "IP-сети TXT",
           "path": "foreign/telegram/Telegram_ip.txt",
-          "sha256": "5f5eb818a1905886053d95863ed96174e4712118ee89b43dea6f0d43e711adb6"
+          "sha256": "e5047f25d981bf6ef4dcd43fcb7d20cc5ed64e945e11694602c9c1d8ac4c01c8"
         }
       },
       "hosts": [
@@ -2343,10 +1881,10 @@
       "id": "telegram",
       "name": "Telegram",
       "records": {
-        "bat": 158,
+        "bat": 11,
         "domains": 1,
-        "ipv4": 158,
-        "ipv6": 10
+        "ipv4": 11,
+        "ipv6": 5
       },
       "region": "foreign",
       "slug": "telegram",
@@ -2365,24 +1903,9 @@
           "provider": "telegram",
           "sha256": "3ecd072cedf72eceee6961b18a51e37f905d5ce4a656a5d24cf5fea63e6ec651",
           "url": "https://core.telegram.org/resources/cidr.txt"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "1cece380d937dfe794cb144fa0f527a0d2c2dff60fba156a95995987af075d34",
-          "url": "https://impdomain.com/api/v1/services/telegram.org/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -2394,15 +1917,14 @@
       "category": "Видео",
       "description": "Короткие видео",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 40117,
+          "bytes": 5255,
           "label": "BAT",
           "path": "foreign/tiktok/tiktok.bat",
-          "sha256": "fd9aeba56855050bd2b704cdbae094eafb7661c3f2c80ebd3055f74e227834cd"
+          "sha256": "8db2e964d865ff907da1d7d8d7378c6fe7efe20b49cc28b9665398c2ed6f8ff3"
         },
         "domains": {
           "bytes": 11,
@@ -2411,10 +1933,10 @@
           "sha256": "db35a2991cdd8d71a9bd12bb64048a8c1fe26d79ab2fa2e9085b96b733be2b47"
         },
         "ip": {
-          "bytes": 13140,
+          "bytes": 1594,
           "label": "IP-сети TXT",
           "path": "foreign/tiktok/tiktok_ip.txt",
-          "sha256": "3adb4c570fd55f083bb627ba09594fe9e7121a13d498b92ce41bea6e7e420f2d"
+          "sha256": "71f0285067fe1c82c3371afdedb1d715fc423b71bf8032ebb24c7551b26db9cc"
         }
       },
       "hosts": [
@@ -2423,10 +1945,10 @@
       "id": "tiktok",
       "name": "TikTok",
       "records": {
-        "bat": 789,
+        "bat": 105,
         "domains": 1,
-        "ipv4": 789,
-        "ipv6": 39
+        "ipv4": 105,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "tiktok",
@@ -2440,24 +1962,9 @@
           "provider": "impdomain",
           "sha256": "b74cc8509bb649bda1ef980e3c792ee6690056eb6ef163963c7ead71fe73f033",
           "url": "https://impdomain.com/services/tiktok.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "d7d0d58b2fa92c24a13283da483096d9d02f78d19db867119c893a8f5f1da924",
-          "url": "https://impdomain.com/api/v1/services/tiktok.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -2471,10 +1978,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 635,
+          "bytes": 272,
           "label": "BAT",
           "path": "foreign/tor/tor.bat",
-          "sha256": "454cc1be61a06d56bb5640c15f2ef22249e9f152de5c708602f43c399f71ec5b"
+          "sha256": "4a87744a964a0920a73af4586a7df2e3c8f9a07ecde9ff33115f444abe162641"
         },
         "domains": {
           "bytes": 15,
@@ -2483,10 +1990,10 @@
           "sha256": "6e53088ba144290741ee76729dcf783445aeb5868edf55da82d88fc1138ef9d8"
         },
         "ip": {
-          "bytes": 203,
+          "bytes": 87,
           "label": "IP-сети TXT",
           "path": "foreign/tor/tor_ip.txt",
-          "sha256": "d75481978974459c7907091e6f69d4d2cf17c2e72a37adbc721ad8d53169efca"
+          "sha256": "e348fde38926dbc870669ad627487666afa351f6805428547dec141c7921b493"
         }
       },
       "hosts": [
@@ -2495,9 +2002,9 @@
       "id": "service-tor",
       "name": "Tor",
       "records": {
-        "bat": 12,
+        "bat": 5,
         "domains": 1,
-        "ipv4": 12,
+        "ipv4": 5,
         "ipv6": 0
       },
       "region": "foreign",
@@ -2514,7 +2021,7 @@
           "url": "https://impdomain.com/services/tor.org"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -2528,10 +2035,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 15446,
+          "bytes": 103,
           "label": "BAT",
           "path": "foreign/trae/trae.bat",
-          "sha256": "1b74b3f0ec3ef0ce142e7af5559651e4d1e352132ebb4a552433abc39f89f8b6"
+          "sha256": "2abe8f70fe59ef391f97ce2fb8709dee6fba16047921754a1e6a3991255036f7"
         },
         "domains": {
           "bytes": 8,
@@ -2540,10 +2047,10 @@
           "sha256": "0178e1c067ab610592aa274d34b8d81f7046116e3c47006a44a8d4093bd813ee"
         },
         "ip": {
-          "bytes": 4783,
+          "bytes": 29,
           "label": "IP-сети TXT",
           "path": "foreign/trae/trae_ip.txt",
-          "sha256": "7443529de1b78f9bd099bf891dd9d3bce98b70e93a3172389d8d19331e1fc90a"
+          "sha256": "cd612303c90a6b9769a0eb9477256c89e4a34061c484855dc5313444b9b748ed"
         }
       },
       "hosts": [
@@ -2552,9 +2059,9 @@
       "id": "service-trae",
       "name": "TRAE",
       "records": {
-        "bat": 305,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 305,
+        "ipv4": 2,
         "ipv6": 0
       },
       "region": "foreign",
@@ -2569,14 +2076,9 @@
           "provider": "impdomain",
           "sha256": "d367627784c14e8b3e0f71459c5c77b7871e866a7591685988ef6d24637e79a7",
           "url": "https://impdomain.com/services/trae.ai"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "11b7908de1ebbe9f54caf0a4e9f858bcd84b75a5dc506888f810ad92d47b5791",
-          "url": "https://impdomain.com/api/v1/services/trae.ai/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -2586,15 +2088,14 @@
       "category": "Общение",
       "description": "Электронная почта Tuta",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 244,
+          "bytes": 51,
           "label": "BAT",
           "path": "foreign/tuta/tuta.bat",
-          "sha256": "d3ed7c9716eed8d75205d3ef09a9e68ad72fc5e1a6e3a6262078db53d392e733"
+          "sha256": "b45d47fddce14304c11ca649a2b6d2484b8cb3fe1196919479185abc1748dea7"
         },
         "domains": {
           "bytes": 30,
@@ -2603,10 +2104,10 @@
           "sha256": "57b245c61363554b7175439135792883b0d075d87a5c7866c301724f5eb40d2e"
         },
         "ip": {
-          "bytes": 111,
+          "bytes": 16,
           "label": "IP-сети TXT",
           "path": "foreign/tuta/tuta_ip.txt",
-          "sha256": "1002f97ca9333ee4907b31fb9484eb4d345b0d541d5cdc4b8449f984ca64155a"
+          "sha256": "82cf55137cf1e7511092aa46913707a8416457f475e6b9b49181729db704242e"
         }
       },
       "hosts": [
@@ -2617,41 +2118,26 @@
       "id": "service-tuta",
       "name": "Tuta Mail",
       "records": {
-        "bat": 5,
+        "bat": 1,
         "domains": 3,
-        "ipv4": 5,
-        "ipv6": 2
+        "ipv4": 1,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "tuta",
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "d9d3e46e4216f542e4a9390fd6bee0ede343fe7d82a7677fbf1b3629fe9412e2",
+          "sha256": "ec119631f05c0dd8c942a2a2bf7f209d8725903765bb73b2f1e00be09d0176e7",
           "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/tuta.io/tuta.bat"
         },
         {
           "provider": "impdomain",
           "sha256": "b13aa8467c164a9b4f4d36534d42baee1521519ca62d26b1218356a8283d3174",
           "url": "https://impdomain.com/services/tuta.io"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "849b47d28f80c2a85244432db95c2edc46e47c561fa4a0435e068dd621a1e8cf",
-          "url": "https://impdomain.com/api/v1/services/tuta.io/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -2663,15 +2149,14 @@
       "category": "Видео",
       "description": "Прямые трансляции",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 38997,
+          "bytes": 221,
           "label": "BAT",
           "path": "foreign/twitch/twitch.bat",
-          "sha256": "fd24499964e2ddb64b1d306f455c707c8c51337c0ee49de885d4cc3941a0f165"
+          "sha256": "4de25854ba1943c989fc54ca6ec4db0563b0e82584a703f1f01c87e01b038fba"
         },
         "domains": {
           "bytes": 10,
@@ -2680,10 +2165,10 @@
           "sha256": "5bcb367f10094d50f4a7d7b0651a011334c444a596e13bb84eba1f0550a1c4c0"
         },
         "ip": {
-          "bytes": 11939,
+          "bytes": 73,
           "label": "IP-сети TXT",
           "path": "foreign/twitch/twitch_ip.txt",
-          "sha256": "cc99393f4be96ff561b1adbdaad1624931420c7b6cbaabf99776995298877985"
+          "sha256": "5b4355e9ea061fc0804fc451a88e0803e42472d6562541624cf12cf3ac04f265"
         }
       },
       "hosts": [
@@ -2692,10 +2177,10 @@
       "id": "service-twitch",
       "name": "Twitch",
       "records": {
-        "bat": 775,
+        "bat": 4,
         "domains": 1,
-        "ipv4": 775,
-        "ipv6": 7
+        "ipv4": 4,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "twitch",
@@ -2709,24 +2194,9 @@
           "provider": "impdomain",
           "sha256": "3041936c22e003596b921c17e05afd825fadeac1774e8d44f4de355daa51bd79",
           "url": "https://impdomain.com/services/twitch.tv"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "93ecf26ac9e0cea14fc91c7d86f77163f271ac558bab4f8a39898d71523c7395",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4737da9f92212f99cd03d4cc8c81760ee346af059f9cf917a1672f2a4cad5156",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "9ff43df8a9e8865765c49b8b931ca95a47b9574e8d6892a1996d0f0fecc39b77",
-          "url": "https://impdomain.com/api/v1/services/twitch.tv/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -2736,15 +2206,14 @@
       "category": "Общение",
       "description": "Сообщения и звонки",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 36393,
+          "bytes": 55,
           "label": "BAT",
           "path": "foreign/viber/viber.bat",
-          "sha256": "a41e4633fb50273569c8733f505d32f0c82836b77196c3b9907b29f231f9ff58"
+          "sha256": "4720305f0a8a97c4437cd850210a44e65d06e74f6e7d61ff691aee3b983440b8"
         },
         "domains": {
           "bytes": 10,
@@ -2753,10 +2222,10 @@
           "sha256": "69e6de7ebb6d259326b3886515e7e94ed723a0325faf936ef6bbbf41ce0599e9"
         },
         "ip": {
-          "bytes": 11425,
+          "bytes": 18,
           "label": "IP-сети TXT",
           "path": "foreign/viber/viber_ip.txt",
-          "sha256": "e7f8f3223d0d2ce9ab8a21036dc510db401549c7a206be9171fd837183f97b6f"
+          "sha256": "31e9e0750ecb38a21f42533876a14d54768b96c48b3190813cf26aa852017089"
         }
       },
       "hosts": [
@@ -2765,10 +2234,10 @@
       "id": "service-viber",
       "name": "Viber",
       "records": {
-        "bat": 708,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 708,
-        "ipv6": 11
+        "ipv4": 1,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "viber",
@@ -2782,24 +2251,9 @@
           "provider": "impdomain",
           "sha256": "6b7435ceb1b499fefa8ad34ad822e150601df56430889077cc8164b37e66d755",
           "url": "https://impdomain.com/services/viber.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "be8fd1ce80313c347e3575b267a32fe6041513f94b494aca5ebfac6c2132f4d7",
-          "url": "https://impdomain.com/api/v1/services/viber.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -2813,10 +2267,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 24865,
+          "bytes": 272,
           "label": "BAT",
           "path": "foreign/wechat/wechat.bat",
-          "sha256": "6513958d490112883e9b3ec018a661951462320c1da96c33d99e669be5831aa5"
+          "sha256": "8f46e6a595c2d35aed7c0814bfc29ba66054b308f878b5d39a5462ab2b94a5ca"
         },
         "domains": {
           "bytes": 35,
@@ -2825,10 +2279,10 @@
           "sha256": "61b605735514387b4e049cb94dd207a9a6313a1a1cefc9a52e22df8492fde856"
         },
         "ip": {
-          "bytes": 7618,
+          "bytes": 87,
           "label": "IP-сети TXT",
           "path": "foreign/wechat/wechat_ip.txt",
-          "sha256": "6172a712f9585277e9181dcc15c752a9a7c9e132def75a879f87bba2e883580d"
+          "sha256": "8192222478db8365e7e4fd22e22a4a7e1e31e6d109fb80e0f7c80bf722258700"
         }
       },
       "hosts": [
@@ -2839,9 +2293,9 @@
       "id": "service-wechat",
       "name": "WeChat",
       "records": {
-        "bat": 493,
+        "bat": 5,
         "domains": 3,
-        "ipv4": 493,
+        "ipv4": 5,
         "ipv6": 0
       },
       "region": "foreign",
@@ -2856,14 +2310,9 @@
           "provider": "impdomain",
           "sha256": "5caeee9c87f51d8754ab8369e266ce9552bfcf41213f390d7c2945cc7ae94e3d",
           "url": "https://impdomain.com/services/wechat.com"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "b1734389a36a86a08395e003adeeb61b3a697627cd3c8b02d488f6645175456b",
-          "url": "https://impdomain.com/api/v1/services/wechat.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -2873,15 +2322,14 @@
       "category": "Общение",
       "description": "Переписка, звонки и группы",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 19324,
+          "bytes": 805,
           "label": "BAT",
           "path": "foreign/whatsapp/whatsapp.bat",
-          "sha256": "70e2f950ea8bb1c19e711aef61a0e04f788aab9da375b091955cbfae651f9825"
+          "sha256": "3955726c16dfdfaf99e011552ce3c6030c6e3c3c234f31adfff77f5947645da5"
         },
         "domains": {
           "bytes": 13,
@@ -2890,10 +2338,10 @@
           "sha256": "166719fb46155368dfb12931d014b74b1d4d0f50369d5d15b3c310978a2eeef5"
         },
         "ip": {
-          "bytes": 10720,
+          "bytes": 245,
           "label": "IP-сети TXT",
           "path": "foreign/whatsapp/whatsapp_ip.txt",
-          "sha256": "e4e75887271ddc91225cbfa26ac6a4d0391118ab5f2a8c402b8ace2a180f8d9e"
+          "sha256": "d61cd959c4286a261e0237903013ef9c42aa76a32cfb90dc4e7ac61f57150863"
         }
       },
       "hosts": [
@@ -2902,10 +2350,10 @@
       "id": "whatsapp",
       "name": "WhatsApp",
       "records": {
-        "bat": 386,
+        "bat": 16,
         "domains": 1,
-        "ipv4": 386,
-        "ipv6": 322
+        "ipv4": 16,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "whatsapp",
@@ -2919,24 +2367,9 @@
           "provider": "impdomain",
           "sha256": "6273453f6e38ed140711800ad1abe365c22d0db1f35bb12f500f42fbd83ce0f5",
           "url": "https://impdomain.com/services/whatsapp.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "fa91fad6992ef9c0b75ea5f316875e521a072adecd604f5c253635fde3e9a82b",
-          "url": "https://impdomain.com/api/v1/services/whatsapp.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -2950,10 +2383,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 354,
+          "bytes": 154,
           "label": "BAT",
           "path": "foreign/wikipedia/wikipedia.bat",
-          "sha256": "d56a7fc70a7d03a46250b21669c130b40beb35dac7c89ecd05d70dc3b6135b7d"
+          "sha256": "72efcbf4b906d2ef6c16d2d552e673913d3a89e6c53d7db2ffe5e06219cd9515"
         },
         "domains": {
           "bytes": 14,
@@ -2962,10 +2395,10 @@
           "sha256": "56310fd29714286078b3ef931c782c666b9d259d40af84fbd8b7811a7c129a68"
         },
         "ip": {
-          "bytes": 109,
+          "bytes": 49,
           "label": "IP-сети TXT",
           "path": "foreign/wikipedia/wikipedia_ip.txt",
-          "sha256": "a71dbab4bb9517638668c893f7d3a8c8469dd043fcd8b4ec1cf2830df2023dba"
+          "sha256": "fed1968ed1da61bba09b7364be810f6a3a55156bf4076edc621d82bbcedcf7c4"
         }
       },
       "hosts": [
@@ -2974,9 +2407,9 @@
       "id": "wikipedia",
       "name": "Wikipedia",
       "records": {
-        "bat": 7,
+        "bat": 3,
         "domains": 1,
-        "ipv4": 7,
+        "ipv4": 3,
         "ipv6": 0
       },
       "region": "foreign",
@@ -2991,14 +2424,9 @@
           "provider": "impdomain",
           "sha256": "36b5403c3e7a131342fe9925d13963ce89e6b032231d4a95275205cfafc43500",
           "url": "https://impdomain.com/services/wikipedia.org"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "60b5142833d5d7f95c04cdfb3a707ced5dbf9b810c5b3a78d36961c96047b235",
-          "url": "https://impdomain.com/api/v1/services/wikipedia.org/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -3012,10 +2440,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 14125,
+          "bytes": 52,
           "label": "BAT",
           "path": "foreign/windsurf/windsurf.bat",
-          "sha256": "a3cb5e1968a5001b7932768681bb93dada50364691834fcb257f107258ef0294"
+          "sha256": "416773065c806ade9ec4cb8ae40b19c0df6034276bebd858442e4a7b18e4b5bb"
         },
         "domains": {
           "bytes": 13,
@@ -3024,10 +2452,10 @@
           "sha256": "50f8ec12da711f8cf977e19ee1949d7862fb027cf0a6ed5e274f02726364142e"
         },
         "ip": {
-          "bytes": 4349,
+          "bytes": 15,
           "label": "IP-сети TXT",
           "path": "foreign/windsurf/windsurf_ip.txt",
-          "sha256": "4c1f21f5eca9eb1052d2c7da26231fcb6e86f8202e7720ca69855f4d75704658"
+          "sha256": "09c6839eacb9f41fd3e48868f4fff1030a8d1732df85f27fac2cb555b8b7a817"
         }
       },
       "hosts": [
@@ -3036,9 +2464,9 @@
       "id": "service-windsurf",
       "name": "Windsurf",
       "records": {
-        "bat": 276,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 276,
+        "ipv4": 1,
         "ipv6": 0
       },
       "region": "foreign",
@@ -3053,14 +2481,9 @@
           "provider": "impdomain",
           "sha256": "a81911ca3b6865f4b791de145cc6c82084d114d135d2fcf428a24d8833a4841a",
           "url": "https://impdomain.com/services/windsurf.dev"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "a0cba34d139411af797f62442fe6823347be91414dd04930894cd0c288c2d617",
-          "url": "https://impdomain.com/api/v1/services/windsurf.dev/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -3070,15 +2493,14 @@
       "category": "Общение",
       "description": "Публикации и обсуждения в X",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 6494,
+          "bytes": 53,
           "label": "BAT",
           "path": "foreign/x/x.bat",
-          "sha256": "cd84ec9365b818d262ac03a11889fc4d7d7136fc146a2994903ecfef459192f3"
+          "sha256": "201faf135dba012922c52a6f062b626c266748758618af0c0087aec59cda9372"
         },
         "domains": {
           "bytes": 6,
@@ -3087,10 +2509,10 @@
           "sha256": "924c3fe7cb0b5d81245c4d0333885c0f94bfa6219c11f3c4f95de549caf396a3"
         },
         "ip": {
-          "bytes": 2049,
+          "bytes": 16,
           "label": "IP-сети TXT",
           "path": "foreign/x/x_ip.txt",
-          "sha256": "e9455b5918a50a7e590f9b2a49ad9a06795ea3dcc7b8ecd436a62f73355dd62c"
+          "sha256": "6468869bee94b4561c19c7d894e49175e78c8ed008bbab24de03cce4f50315b3"
         }
       },
       "hosts": [
@@ -3099,10 +2521,10 @@
       "id": "service-x",
       "name": "X (Twitter)",
       "records": {
-        "bat": 128,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 128,
-        "ipv6": 3
+        "ipv4": 1,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "x",
@@ -3116,24 +2538,9 @@
           "provider": "impdomain",
           "sha256": "59d6bf89a88262fd9e5e4e968f86f5dfb431465eceb5f75f3149b056f644dd04",
           "url": "https://impdomain.com/services/twitter.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "8d3275c80a455ed6495d38bb2a111c4e81dbbaa49b8d0e85b1a25ae7d461127d",
-          "url": "https://impdomain.com/api/v1/services/twitter.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -3146,15 +2553,14 @@
       "category": "Видео",
       "description": "Видео, трансляции и видеоплееры",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 28865,
+          "bytes": 3387,
           "label": "BAT",
           "path": "foreign/youtube/YouTube.bat",
-          "sha256": "8acf33e1871bddcacec8af3bdd5a20951783ef6de6c7cb5d1e1c5030bc19de18"
+          "sha256": "d39e987dacd63d81819037252f7e8f15d92e85cc0483c62585f9fc969bd60c2c"
         },
         "domains": {
           "bytes": 168,
@@ -3163,10 +2569,10 @@
           "sha256": "7929e637001d5b88314a0caabb5b977b56d2c6d8fa1925f2babbba85f2b7e1e6"
         },
         "ip": {
-          "bytes": 13684,
+          "bytes": 1052,
           "label": "IP-сети TXT",
           "path": "foreign/youtube/YouTube_ip.txt",
-          "sha256": "65526b5c9849d85cd3aeb5004eaf43d22023978fc65aaa8c5590b67c33e377e8"
+          "sha256": "54fe648a19d17dcd8250b9c7861c3a3b0863fa7b85229d07e063f14d6050c086"
         }
       },
       "hosts": [
@@ -3183,10 +2589,10 @@
       "id": "youtube",
       "name": "YouTube",
       "records": {
-        "bat": 575,
+        "bat": 67,
         "domains": 9,
-        "ipv4": 575,
-        "ipv6": 309
+        "ipv4": 67,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "youtube",
@@ -3205,24 +2611,9 @@
           "provider": "rockblack",
           "sha256": "a89bec5a9ffcf387ba5f2f5db2202d87019ff587cffb34d962bda544dabb1de0",
           "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/Youtube/Youtube_domain"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "25758ce65becac47275703d9536f4964799c33d6dd67d56cfc70dbc797f21dfc",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "b1b56b5171c554be1f4bfb54f9da0b952632bc2aa04bbcc15dc0ebbb6111480a",
-          "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "b1525f689680448a4c3971e7467ea9a0190652f1fd0dbb98b90471874275c630",
-          "url": "https://impdomain.com/api/v1/services/youtube.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -3238,10 +2629,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 12518,
+          "bytes": 2591,
           "label": "BAT",
           "path": "foreign/zoom/zoom.bat",
-          "sha256": "64169d0b62967ce7842f8abe3b1a13f7208f59bb07b15e5e31f56c10d8e8c77c"
+          "sha256": "4af7d61912c250da9a45f59831796e502b9de69272df7666d87b5e972693fdd1"
         },
         "domains": {
           "bytes": 17,
@@ -3250,10 +2641,10 @@
           "sha256": "ba6297279997be3e73622093bb77fa8cdad2649eea5676b7fc6228199d207276"
         },
         "ip": {
-          "bytes": 3859,
+          "bytes": 807,
           "label": "IP-сети TXT",
           "path": "foreign/zoom/zoom_ip.txt",
-          "sha256": "728f781ffd2131027b1cdbf7ce0dd3863e398786cee8727b5b3073c5f5882d7b"
+          "sha256": "0d9634bc2acc1bd7a0e359a1f3531cb9d28642c00bd0fa4a2f237fff90023167"
         }
       },
       "hosts": [
@@ -3263,9 +2654,9 @@
       "id": "service-zoom",
       "name": "Zoom Meetings",
       "records": {
-        "bat": 243,
+        "bat": 50,
         "domains": 2,
-        "ipv4": 243,
+        "ipv4": 50,
         "ipv6": 0
       },
       "region": "foreign",
@@ -3280,19 +2671,9 @@
           "provider": "impdomain",
           "sha256": "67d03816ca7fef6cf8c4a9f97d3e8226205bdf6e5d3e4bd0d24456d2a53bd2ca",
           "url": "https://impdomain.com/services/zoom.us"
-        },
-        {
-          "provider": "rockblack",
-          "sha256": "4bb0ec5a7bf1618eb7ec2276bb438cd634f7ba641a8b5d4ab9c3584246c4f271",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/zoom/zoom.bat"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "c4d5901438d0cf477d3324d8012833ea58649d919b85d5f8e80670b777c6b048",
-          "url": "https://impdomain.com/api/v1/services/zoom.us/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -3306,10 +2687,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 972,
+          "bytes": 325,
           "label": "BAT",
           "path": "russian/aeroflot/aeroflot.bat",
-          "sha256": "da271b83b2d8e97dbf2dccc683bc461067c9fecc30a85b3d0a81eccb6a8f9c0e"
+          "sha256": "5764849788404494441f13d7f955aca2e0c23bb93e8e79ae6a76a120492b819e"
         },
         "domains": {
           "bytes": 12,
@@ -3318,10 +2699,10 @@
           "sha256": "74d10ee13e0afc710592c27b780ad073d692fb4483dc01acd4a6f0e3a85709cf"
         },
         "ip": {
-          "bytes": 301,
+          "bytes": 103,
           "label": "IP-сети TXT",
           "path": "russian/aeroflot/aeroflot_ip.txt",
-          "sha256": "8cad5aa19e78636c07ba3980d17ebc090e92a1da2c683d5a9d194c0f68a69f8d"
+          "sha256": "05badc4e64f47516183afe92c5fc6dc633b184ee4b3a53e6618c8df00258cdfe"
         }
       },
       "hosts": [
@@ -3330,9 +2711,9 @@
       "id": "service-aeroflot",
       "name": "Аэрофлот",
       "records": {
-        "bat": 19,
+        "bat": 6,
         "domains": 1,
-        "ipv4": 19,
+        "ipv4": 6,
         "ipv6": 0
       },
       "region": "russian",
@@ -3347,14 +2728,9 @@
           "provider": "impdomain",
           "sha256": "a1dd7bbcbb8bbc944f6f32145ad77093b8ec77fd1c9b1947057f2d1477a15544",
           "url": "https://impdomain.com/services/aeroflot.ru"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "74ac9dba7208d9257cafd77eb8ce42adc4406f417a8343d931ce88701b97c9a8",
-          "url": "https://impdomain.com/api/v1/services/aeroflot.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -3367,15 +2743,14 @@
       "category": "Общение",
       "description": "Сообщества и общение",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 5387,
+          "bytes": 327,
           "label": "BAT",
           "path": "russian/vk/vk.bat",
-          "sha256": "58bfc27ccc7d4139d9f5be87cefa0f1bed6f0758e3effe3a5396e1fd0267fd1e"
+          "sha256": "3ed6cec0df1275acf2a92af65479a6e79436b850d081a648e4e705d3fb51cd5b"
         },
         "domains": {
           "bytes": 7,
@@ -3384,10 +2759,10 @@
           "sha256": "05ac5ebec47a8dc0e6bc3a41eef55a85b11d02a5b0e1c8c4f0f79900de4f0d93"
         },
         "ip": {
-          "bytes": 1696,
+          "bytes": 105,
           "label": "IP-сети TXT",
           "path": "russian/vk/vk_ip.txt",
-          "sha256": "b4d8a9750a78778ccee40bc2dfadf5bd9586ada5c32c3ce0794ef4d17c749d8c"
+          "sha256": "e7dac82f98bdb731acf49efc7a6f96c2232d3bfc3fcd8675a44ec299f35e50c6"
         }
       },
       "hosts": [
@@ -3396,10 +2771,10 @@
       "id": "service-vk",
       "name": "ВКонтакте — vk.com",
       "records": {
-        "bat": 106,
+        "bat": 6,
         "domains": 1,
-        "ipv4": 106,
-        "ipv6": 1
+        "ipv4": 6,
+        "ipv6": 0
       },
       "region": "russian",
       "slug": "vk",
@@ -3413,19 +2788,9 @@
           "provider": "impdomain",
           "sha256": "97d8792b62b580a12db8d757e36f9b225e29ca1c95319f3494ab35986ba32af5",
           "url": "https://impdomain.com/services/vk.com"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "31c252e3f4c7a7641622dd0301428c8abf9487896a0c27d630a83fe8a53bafbc",
-          "url": "https://impdomain.com/api/v1/services/vk.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -3441,10 +2806,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 1265,
+          "bytes": 106,
           "label": "BAT",
           "path": "russian/gosuslugi/gosuslugi.bat",
-          "sha256": "73ecd0b61466486bdc8288319244a5db2e13c90ae8e76351bb60ca46ea659164"
+          "sha256": "de8ef1366985adbed515d76b66c658a4a8feaf556405217687379b2eaf9296f5"
         },
         "domains": {
           "bytes": 13,
@@ -3453,10 +2818,10 @@
           "sha256": "b82e7be608b5f771da0abaf4d03448b1b0e0bee325d5ecb37a7d78e483e088e8"
         },
         "ip": {
-          "bytes": 390,
+          "bytes": 32,
           "label": "IP-сети TXT",
           "path": "russian/gosuslugi/gosuslugi_ip.txt",
-          "sha256": "8c9e06ef894ac73558ea3347d102dd7ced0bdad5d974af2a2daf386e717d6dc2"
+          "sha256": "6318409e41b0aece21951a451ba923268f20e7ce9a38ef3b984d37643b2eb565"
         }
       },
       "hosts": [
@@ -3465,9 +2830,9 @@
       "id": "service-gosuslugi",
       "name": "Госуслуги — gosuslugi.ru",
       "records": {
-        "bat": 25,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 25,
+        "ipv4": 2,
         "ipv6": 0
       },
       "region": "russian",
@@ -3482,19 +2847,9 @@
           "provider": "impdomain",
           "sha256": "aecaa14ba1395bc4521b01d048fe7c067f7d40ef7768245cfd259ca15c654a18",
           "url": "https://impdomain.com/services/gosuslugi.ru"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "217a61f6c5ac3734637e130f07b6aaa136335ae833f52ecacedeaee3cc39a2fe",
-          "url": "https://impdomain.com/api/v1/services/gosuslugi.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -3504,15 +2859,14 @@
       "category": "Медиа",
       "description": "Статьи, видео и каналы авторов",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 5344,
+          "bytes": 55,
           "label": "BAT",
           "path": "russian/dzen/dzen.bat",
-          "sha256": "8ef5e81a178de2c6d8e739f46c53cfc698c1c1c9da76e6452a2ef666d59ae3f2"
+          "sha256": "f90f166557ce16dc2aec875779757d915fb391b0ed2e7a41eb4710133326b74b"
         },
         "domains": {
           "bytes": 8,
@@ -3521,10 +2875,10 @@
           "sha256": "ce775ae5d34f2d9baa68186382b53a4085abb7ff0c585167368d8d29f1ad5645"
         },
         "ip": {
-          "bytes": 1698,
+          "bytes": 18,
           "label": "IP-сети TXT",
           "path": "russian/dzen/dzen_ip.txt",
-          "sha256": "8ee75381afba32fd53044e50978b372cc14fe55be211179096f946c14454965a"
+          "sha256": "79e2b7731ec017bb94afb980e23e28f8af5c42377e0b9997b930b963676ea71e"
         }
       },
       "hosts": [
@@ -3533,10 +2887,10 @@
       "id": "service-dzen",
       "name": "Дзен — dzen.ru",
       "records": {
-        "bat": 105,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 105,
-        "ipv6": 2
+        "ipv4": 1,
+        "ipv6": 0
       },
       "region": "russian",
       "slug": "dzen",
@@ -3550,19 +2904,9 @@
           "provider": "impdomain",
           "sha256": "778caa934e2b587bae4d06fd5708a1454ee4db7917cfe3dd7343e2943e173549",
           "url": "https://impdomain.com/services/dzen.ru"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "f3fd2d1b035f5e49a53f591d3cd0a4c7ac8a4b9035d33ef88b06bf0594efb4cf",
-          "url": "https://impdomain.com/api/v1/services/dzen.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -3578,10 +2922,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 155,
+          "bytes": 100,
           "label": "BAT",
           "path": "russian/ivi/ivi.bat",
-          "sha256": "0e7701646b2fcf37576d4dee46fbec861f7b43b7a5fa6d1f63e9b16c14ae5eda"
+          "sha256": "2e30f113e7388307794033868f2872c21183b93dac2e57f725188aca841b5464"
         },
         "domains": {
           "bytes": 7,
@@ -3590,10 +2934,10 @@
           "sha256": "7427e51256ea743906d7a38779a508fdc6063d6f4e3c4b1ecdaecb64d8ca0d25"
         },
         "ip": {
-          "bytes": 48,
+          "bytes": 30,
           "label": "IP-сети TXT",
           "path": "russian/ivi/ivi_ip.txt",
-          "sha256": "8f25f4110978d0982584ee40911d0fc35382a1096ccf473efe83d6626770620e"
+          "sha256": "5fe172118045aa6d5e2220a581e6931ccf198642b8623f76e11417fa3bd0c36d"
         }
       },
       "hosts": [
@@ -3602,9 +2946,9 @@
       "id": "service-ivi",
       "name": "Иви — ivi.ru",
       "records": {
-        "bat": 3,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 3,
+        "ipv4": 2,
         "ipv6": 0
       },
       "region": "russian",
@@ -3612,21 +2956,16 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "b61227c0fade703ed75435740a01cdd531c048b802417f8fedc3e6ed43915373",
+          "sha256": "db6f7bd385e1d754cd60601a6e8c6a5df1a1b38e6bf9c03a56faae921ff25f12",
           "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/ivi.ru.bat"
         },
         {
           "provider": "impdomain",
           "sha256": "3aef1799ae92db653c8d5f8caa3aba6342a9d3602762e4ed5cf0b3a74c04ac17",
           "url": "https://impdomain.com/services/ivi.ru"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "6086983506065cfffe3d7851b12f878f64c358eae6bd07b94db0558f3da6f82b",
-          "url": "https://impdomain.com/api/v1/services/ivi.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -3640,10 +2979,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 1108,
+          "bytes": 54,
           "label": "BAT",
           "path": "russian/kinopoisk/kinopoisk.bat",
-          "sha256": "8b2330678a63406f65324ef7fc237acd4c66ed07eec4b9309703eb0f835a8542"
+          "sha256": "364f8bf5a11cdc1803072e1847f37d56461f3f0e54bb7af18d44911b8a9c9e2c"
         },
         "domains": {
           "bytes": 13,
@@ -3652,10 +2991,10 @@
           "sha256": "8081cc4e22cef3fcd100a5211ea8beaf99a7aa9cfef9ff529f6756e5b87cc460"
         },
         "ip": {
-          "bytes": 338,
+          "bytes": 17,
           "label": "IP-сети TXT",
           "path": "russian/kinopoisk/kinopoisk_ip.txt",
-          "sha256": "fb2d70968f259c0db0e7ae24841831a3cf37e8fa66efa2cdbd3f2225b82d982b"
+          "sha256": "a0176747271415b7581adba3a1ab88d2f3726305c6e8564ebc9e85868f832a1f"
         }
       },
       "hosts": [
@@ -3664,9 +3003,9 @@
       "id": "service-kinopoisk",
       "name": "Кинопоиск — kinopoisk.ru",
       "records": {
-        "bat": 22,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 22,
+        "ipv4": 1,
         "ipv6": 0
       },
       "region": "russian",
@@ -3681,19 +3020,9 @@
           "provider": "impdomain",
           "sha256": "8b2330678a63406f65324ef7fc237acd4c66ed07eec4b9309703eb0f835a8542",
           "url": "https://impdomain.com/services/kinopoisk.ru"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "e5631ee02981585cc01cc550e4f7704761f1504e53c14037c498a0870dfcc32b",
-          "url": "https://impdomain.com/api/v1/services/kinopoisk.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -3707,10 +3036,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 306,
+          "bytes": 104,
           "label": "BAT",
           "path": "russian/mvd/mvd.bat",
-          "sha256": "8acd306ee1519cadd362a699d494f5b093b06c23bd81911df8c5440ea21bea19"
+          "sha256": "2fddea0c70221971b482bf00fd4d2e77cf41c4d92ba8e7d1e4314e137c00adb7"
         },
         "domains": {
           "bytes": 19,
@@ -3719,10 +3048,10 @@
           "sha256": "30dc44423fd6906a64db34fec2b4092d4c35af08a09927f3541be0d69afba9a9"
         },
         "ip": {
-          "bytes": 94,
+          "bytes": 30,
           "label": "IP-сети TXT",
           "path": "russian/mvd/mvd_ip.txt",
-          "sha256": "85d01f99d7072b3de401d60d2b1ce64be26a43c336b5f52c5609bd14dff1557e"
+          "sha256": "11617cfd4eae607c32235570dafaaafc5dc7095164dcfdef8e42d0615761c2cf"
         }
       },
       "hosts": [
@@ -3731,9 +3060,9 @@
       "id": "service-mvd",
       "name": "МВД России",
       "records": {
-        "bat": 6,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 6,
+        "ipv4": 2,
         "ipv6": 0
       },
       "region": "russian",
@@ -3748,19 +3077,9 @@
           "provider": "impdomain",
           "sha256": "75e1853404f5c50756c432ed28c50244b899b6f8e6242ddc79d65fa3a05845a6",
           "url": "https://impdomain.com/services/%D0%BC%D0%B2%D0%B4.%D1%80%D1%84"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "88176dab3d2e4300212deadeb54b624a6b35778e11203ec2db5d07c8ea174905",
-          "url": "https://impdomain.com/api/v1/services/%D0%BC%D0%B2%D0%B4.%D1%80%D1%84/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -3772,15 +3091,14 @@
       "category": "Госуслуги",
       "description": "Городские услуги Москвы",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 7077,
+          "bytes": 55,
           "label": "BAT",
           "path": "russian/mos/mos.bat",
-          "sha256": "e0cfb733e2fac34595a046cdf2a157b28b16b61f827f986e034a27b42965a6e6"
+          "sha256": "94e0dcbf750286599b1fd4282a6dbfb00a40633f2da34abd1d472ef087561573"
         },
         "domains": {
           "bytes": 7,
@@ -3789,10 +3107,10 @@
           "sha256": "d9471d338947129a2ae34e5542c418ca10a3e25c2c42e7e58b89933177af2661"
         },
         "ip": {
-          "bytes": 2218,
+          "bytes": 18,
           "label": "IP-сети TXT",
           "path": "russian/mos/mos_ip.txt",
-          "sha256": "15d18591a618687798f870714e8e8b2abdb4f72194f6c3a7c4d0585a498910ed"
+          "sha256": "6faa5d5ebe055b0f4ace281e1b7d740d70fd9b8029a5b981aed6610d615c6fc3"
         }
       },
       "hosts": [
@@ -3801,10 +3119,10 @@
       "id": "service-mos",
       "name": "Портал Москвы — mos.ru",
       "records": {
-        "bat": 138,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 138,
-        "ipv6": 2
+        "ipv4": 1,
+        "ipv6": 0
       },
       "region": "russian",
       "slug": "mos",
@@ -3818,19 +3136,9 @@
           "provider": "impdomain",
           "sha256": "81c7de02d16e726e19f1c128c548d47d8ce634c5a60c64c4d5e51c7a15556549",
           "url": "https://impdomain.com/services/mos.ru"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "48d5178d2816d37208cc297ff7cfe2cc402247498c2c545083be77c0cf3aa9a3",
-          "url": "https://impdomain.com/api/v1/services/mos.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -3846,10 +3154,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 455,
+          "bytes": 270,
           "label": "BAT",
           "path": "russian/ok/ok.bat",
-          "sha256": "45279836c87335440e6d98099ba37d4f6530310c49de759cf05ea05f099cddf9"
+          "sha256": "c18d6fe70edfcfd4eda9aaffd7a7d7765c7e5a06fa5be8b4a5b4f556e894427f"
         },
         "domains": {
           "bytes": 6,
@@ -3858,10 +3166,10 @@
           "sha256": "fffec445105855726a4eb2fb1ab38404d36248ab375b39606d9a47c28698572e"
         },
         "ip": {
-          "bytes": 140,
+          "bytes": 85,
           "label": "IP-сети TXT",
           "path": "russian/ok/ok_ip.txt",
-          "sha256": "de81744fd1d1100e4f84938239ec096c067dd7922ffd177b964231a4c29bc01d"
+          "sha256": "98536cd0bb365909882515a7d2793c125bce9e4a9b18f6d9f446df121d720847"
         }
       },
       "hosts": [
@@ -3870,9 +3178,9 @@
       "id": "service-ok",
       "name": "Одноклассники — ok.ru",
       "records": {
-        "bat": 9,
+        "bat": 5,
         "domains": 1,
-        "ipv4": 9,
+        "ipv4": 5,
         "ipv6": 0
       },
       "region": "russian",
@@ -3887,14 +3195,9 @@
           "provider": "impdomain",
           "sha256": "60db9283c31382a67584f3efa0f3fd2861491806c6cb53254e4f97f98caf43b6",
           "url": "https://impdomain.com/services/ok.ru"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -3906,15 +3209,14 @@
       "category": "Общение",
       "description": "Электронная почта Mail",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 6098,
+          "bytes": 160,
           "label": "BAT",
           "path": "russian/mail/mail.bat",
-          "sha256": "bdbc93763b0d4f366c23bbba024c203e1d21bfbb1a50a58530da32308be6a680"
+          "sha256": "1a0c11bc106717196f298f961038ccd09c023337f8b042bcfa2ba2956dc1969e"
         },
         "domains": {
           "bytes": 8,
@@ -3923,10 +3225,10 @@
           "sha256": "400acaef9f47268aa483289d631ce15ecc88bf95c1c522b21715c93af44aef39"
         },
         "ip": {
-          "bytes": 1978,
+          "bytes": 49,
           "label": "IP-сети TXT",
           "path": "russian/mail/mail_ip.txt",
-          "sha256": "2ef30733b2e91fa92b2b12dee5b049ef71fcadde03e2c27032443d529d27597d"
+          "sha256": "f32a87dae982262fd96380e44c3446583650633dcc6d585eaffc0c014fe99c5b"
         }
       },
       "hosts": [
@@ -3935,10 +3237,10 @@
       "id": "service-mail",
       "name": "Почта Mail — mail.ru",
       "records": {
-        "bat": 120,
+        "bat": 3,
         "domains": 1,
-        "ipv4": 120,
-        "ipv6": 5
+        "ipv4": 3,
+        "ipv6": 0
       },
       "region": "russian",
       "slug": "mail",
@@ -3952,19 +3254,9 @@
           "provider": "impdomain",
           "sha256": "b87b61ed1743cbe082f991cef589aae6ea074be793f8ec43a6e0ef2da4e6ecb5",
           "url": "https://impdomain.com/services/mail.ru"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "6aa018e9701a3fc7bd1143a363adfcb0f2a61d8408edc56e93557c67bd559a56",
-          "url": "https://impdomain.com/api/v1/services/mail.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -3976,15 +3268,14 @@
       "category": "Транспорт",
       "description": "Железнодорожные билеты и расписание",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 1323,
+          "bytes": 784,
           "label": "BAT",
           "path": "russian/rzd/rzd.bat",
-          "sha256": "f19c03e0fb8e9a6c25a3aac53328e20dadfb92e556853b042533fa672d47fc25"
+          "sha256": "70075da4d3449e042e34fee8d3b4d8c9bc5ffa41f8493a301fea783092cd4bb5"
         },
         "domains": {
           "bytes": 7,
@@ -3993,10 +3284,10 @@
           "sha256": "50facb0955f4b4b9e5c00170433ed5c9fabee6b7bf2f6c96a2ef5a9af5466f16"
         },
         "ip": {
-          "bytes": 424,
+          "bytes": 266,
           "label": "IP-сети TXT",
           "path": "russian/rzd/rzd_ip.txt",
-          "sha256": "3081453d615b83bc451bcc2d8180be2eaefde50f662cc719bacd4d383cbd8c2f"
+          "sha256": "7c1965ca19c8ed23b22c3080f99b11c3b4430dce1fe2d91fd219ebcd8a4a8607"
         }
       },
       "hosts": [
@@ -4005,10 +3296,10 @@
       "id": "service-rzd",
       "name": "РЖД — rzd.ru",
       "records": {
-        "bat": 26,
+        "bat": 14,
         "domains": 1,
-        "ipv4": 26,
-        "ipv6": 1
+        "ipv4": 14,
+        "ipv6": 0
       },
       "region": "russian",
       "slug": "rzd",
@@ -4022,19 +3313,9 @@
           "provider": "impdomain",
           "sha256": "ab256403e9916b0c4c2f423343138fddb0e63543fd495efcbeb9af58bde7e21d",
           "url": "https://impdomain.com/services/rzd.ru"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "279d5b3a6b5f6e41a1c5772e0819adf3287ff2e41b884f50a791b52bd19b8f0b",
-          "url": "https://impdomain.com/api/v1/services/rzd.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -4048,10 +3329,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 202,
+          "bytes": 55,
           "label": "BAT",
           "path": "russian/rosreestr/rosreestr.bat",
-          "sha256": "a15bc6976ec6c21cc571086c73501e087cbf28816643267535c235fd50061fe3"
+          "sha256": "b3ea26697250fa1582935e265a5f03fbaf621d3fdbbbe988103d7393f88390a4"
         },
         "domains": {
           "bytes": 17,
@@ -4060,10 +3341,10 @@
           "sha256": "9a086c8f5a4a235c8e41d8e2fd90cfb63ad934ca8b56febadeba53db9c8750b8"
         },
         "ip": {
-          "bytes": 62,
+          "bytes": 18,
           "label": "IP-сети TXT",
           "path": "russian/rosreestr/rosreestr_ip.txt",
-          "sha256": "92b100e6339c1d75f72e0a1c70a1dab3dec602cf28701c80fc63edeb5b33786d"
+          "sha256": "174d1e9a0b53cbd6c1fe38b621ff142d114aa79816c42ee1d133b440d0396017"
         }
       },
       "hosts": [
@@ -4072,9 +3353,9 @@
       "id": "service-rosreestr",
       "name": "Росреестр — rosreestr.gov.ru",
       "records": {
-        "bat": 4,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 4,
+        "ipv4": 1,
         "ipv6": 0
       },
       "region": "russian",
@@ -4089,19 +3370,9 @@
           "provider": "impdomain",
           "sha256": "789993ce183edc63513dc11106c67743850a072f40a07f5e41d6e823b76c5c61",
           "url": "https://impdomain.com/services/rosreestr.gov.ru"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "1ba479323d6dbbf31c5fb6dcecf50c4bf9d8e9ce60c20ed1c1b6002fda052f25",
-          "url": "https://impdomain.com/api/v1/services/rosreestr.gov.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -4115,10 +3386,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 2203,
+          "bytes": 56,
           "label": "BAT",
           "path": "russian/smotrim/smotrim.bat",
-          "sha256": "f5f47d4b72bde72a2c328ac0a783da03e858bc281fcf2d3b0b604f55cb6cd9c9"
+          "sha256": "018cfec7f7031f206de076bc9e7282983c50ad4c7071832c3d9df8ffce6e44cf"
         },
         "domains": {
           "bytes": 11,
@@ -4127,10 +3398,10 @@
           "sha256": "fdbbad4eb92de1286e263bfaedaa13b9b4a80d2205c4cf323540aaa141e4c33f"
         },
         "ip": {
-          "bytes": 692,
+          "bytes": 19,
           "label": "IP-сети TXT",
           "path": "russian/smotrim/smotrim_ip.txt",
-          "sha256": "f37ffbd8cabeb42c3b15456a06be24e4a9988ba4a02d7ddf44296194b2966880"
+          "sha256": "0bcb8c584947de33d019a5b240c43b5f9a2b5e250bc2eaa7808cbcfc77b542ae"
         }
       },
       "hosts": [
@@ -4139,9 +3410,9 @@
       "id": "service-smotrim",
       "name": "Смотрим — smotrim.ru",
       "records": {
-        "bat": 43,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 43,
+        "ipv4": 1,
         "ipv6": 0
       },
       "region": "russian",
@@ -4156,14 +3427,9 @@
           "provider": "impdomain",
           "sha256": "0a17cf52852e7324d9b7da7f2681871a7fa820e02de6661835e365a6c5b0a717",
           "url": "https://impdomain.com/services/smotrim.ru"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "92fc9b42e4d77c45358d99b0324675f5e0fa271a44ef047d79fee3ceef48d10f",
-          "url": "https://impdomain.com/api/v1/services/smotrim.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -4177,10 +3443,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 157,
+          "bytes": 54,
           "label": "BAT",
           "path": "russian/sfr/sfr.bat",
-          "sha256": "9049c3e7699acb07cc1775277a081898ed00c10c401285a2a6426dccd22a37da"
+          "sha256": "82eb9a4d2fd677489bd346c17e667e6896063fbd539e5bce79fc9f542a82e190"
         },
         "domains": {
           "bytes": 11,
@@ -4189,10 +3455,10 @@
           "sha256": "8c006d566570f22388e8e054553fc94a941c8ccf6801e8c291bdb901b60259c7"
         },
         "ip": {
-          "bytes": 50,
+          "bytes": 17,
           "label": "IP-сети TXT",
           "path": "russian/sfr/sfr_ip.txt",
-          "sha256": "f4c56f2356012a7a781810cd37087f1bbcde336ac4ae93abe07defdbe04bb48b"
+          "sha256": "264e4fe7576c2e0c2b58f50616a4c31976fc7c042bd20bd79ce5ba683210427c"
         }
       },
       "hosts": [
@@ -4201,9 +3467,9 @@
       "id": "service-sfr",
       "name": "Социальный фонд России — sfr.gov.ru",
       "records": {
-        "bat": 3,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 3,
+        "ipv4": 1,
         "ipv6": 0
       },
       "region": "russian",
@@ -4218,14 +3484,9 @@
           "provider": "impdomain",
           "sha256": "9049c3e7699acb07cc1775277a081898ed00c10c401285a2a6426dccd22a37da",
           "url": "https://impdomain.com/services/sfr.gov.ru"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "d68663e9268a4dfa413660038bae6fd4ecae3472507c93825d523a4da933c8f3",
-          "url": "https://impdomain.com/api/v1/services/sfr.gov.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -4241,10 +3502,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 1220,
+          "bytes": 55,
           "label": "BAT",
           "path": "russian/nalog/nalog.bat",
-          "sha256": "cb8aa637dc493363a1cf50c1a62c0adb36d325204b57b5715c43cd2fb7bca8b0"
+          "sha256": "845ff3fba1e7c33937cbbf3a84d231ec1f58fe2e27ef5be34d640835d05772ad"
         },
         "domains": {
           "bytes": 9,
@@ -4253,10 +3514,10 @@
           "sha256": "635fd59a962533a9f88e5d6b457db71550ca5b8d2fabae044fff9d3e0b3e6e7f"
         },
         "ip": {
-          "bytes": 374,
+          "bytes": 18,
           "label": "IP-сети TXT",
           "path": "russian/nalog/nalog_ip.txt",
-          "sha256": "bac28512cca155ab58a3e2527c5b29b023f66e755485db70f09843c223ee332e"
+          "sha256": "a45a28429dea300c23b46981d9f8d5c52775b89a1475793da6480ce1768a9896"
         }
       },
       "hosts": [
@@ -4265,9 +3526,9 @@
       "id": "service-nalog",
       "name": "ФНС России — nalog.ru",
       "records": {
-        "bat": 24,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 24,
+        "ipv4": 1,
         "ipv6": 0
       },
       "region": "russian",
@@ -4282,19 +3543,9 @@
           "provider": "impdomain",
           "sha256": "d367d2f73ec12ff17c90e8d2bae03cb8c55b27181f2bf43157addd148259a3ec",
           "url": "https://impdomain.com/services/nalog.ru"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "57dbdf7aec4dcc691b68b4ea06b98096964d9d496ce423ff71b548d8c7dc08e1",
-          "url": "https://impdomain.com/api/v1/services/nalog.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -4306,15 +3557,14 @@
       "category": "Работа",
       "description": "Поиск и веб-сервисы Яндекса",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 4682,
+          "bytes": 157,
           "label": "BAT",
           "path": "russian/yandex/yandex.bat",
-          "sha256": "7135763985a63191bbbd6fe4debca18ebe6872fe2a44c363c63cf55ce8b9f660"
+          "sha256": "982bd5d800e1e578db763c087fa4c81a9f407ff2d03183fbb718bf846b6a45fd"
         },
         "domains": {
           "bytes": 10,
@@ -4323,10 +3573,10 @@
           "sha256": "5385cc8e10097fa30757e6c9ca5e3e394b2c5f7e103d586f6a251c5a56e5fc85"
         },
         "ip": {
-          "bytes": 1541,
+          "bytes": 46,
           "label": "IP-сети TXT",
           "path": "russian/yandex/yandex_ip.txt",
-          "sha256": "dff0eb2124bee5d902634166a9e7965fbf316bd2fc7caf102404dce5ba9918c2"
+          "sha256": "97e2c7eed080f8989acf85f36b45d1e0b684bda8440444ffa1fbfd0a04f32dc3"
         }
       },
       "hosts": [
@@ -4335,10 +3585,10 @@
       "id": "service-yandex",
       "name": "Яндекс — yandex.ru",
       "records": {
-        "bat": 93,
+        "bat": 3,
         "domains": 1,
-        "ipv4": 93,
-        "ipv6": 7
+        "ipv4": 3,
+        "ipv6": 0
       },
       "region": "russian",
       "slug": "yandex",
@@ -4352,19 +3602,9 @@
           "provider": "impdomain",
           "sha256": "8b2330678a63406f65324ef7fc237acd4c66ed07eec4b9309703eb0f835a8542",
           "url": "https://impdomain.com/services/yandex.ru"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "fc630467024345d541e205f50c7dc74de674ae47c3eb6a8bd30136863de21573",
-          "url": "https://impdomain.com/api/v1/services/yandex.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -4378,10 +3618,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 716,
+          "bytes": 158,
           "label": "BAT",
           "path": "russian/keenetic/keenetic.bat",
-          "sha256": "67c738477f770f2e49602d7c09b529e939daa8470f7ee971c407ff41c85b022e"
+          "sha256": "a4333776925848d74525f4dc5e02e55918c5ed070d85019254fde0a4bcfc2935"
         },
         "domains": {
           "bytes": 12,
@@ -4390,10 +3630,10 @@
           "sha256": "d813db216e6001cf9bf086e8aa192bfc2f4620c16d1eabf733b2002af7e872b9"
         },
         "ip": {
-          "bytes": 216,
+          "bytes": 47,
           "label": "IP-сети TXT",
           "path": "russian/keenetic/keenetic_ip.txt",
-          "sha256": "be3ce430a64cdd384fe714826085d0420b8571cda3aa83028593595bcef41c2e"
+          "sha256": "634fb5c6ace14157404b379ac2b59c3b5a68d05061d081afee1420632ab62c86"
         }
       },
       "hosts": [
@@ -4402,9 +3642,9 @@
       "id": "service-keenetic",
       "name": "Keenetic — keenetic.ru",
       "records": {
-        "bat": 14,
+        "bat": 3,
         "domains": 1,
-        "ipv4": 14,
+        "ipv4": 3,
         "ipv6": 0
       },
       "region": "russian",
@@ -4419,14 +3659,9 @@
           "provider": "impdomain",
           "sha256": "57278a04b37e6fb7a2af9813f65f3f001c6771f6372576a6fffa8f88a80e6524",
           "url": "https://impdomain.com/services/keenetic.ru"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "e88eeeb0c69138c118afadc5daa1db740e5f4d39e7a88ba41e1606430a36ac9e",
-          "url": "https://impdomain.com/api/v1/services/keenetic.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -4440,10 +3675,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 2904,
+          "bytes": 55,
           "label": "BAT",
           "path": "russian/kion/kion.bat",
-          "sha256": "810704a260c49b0528c8bbf268cbb931f56502534083c2215b16cfa4d1012c24"
+          "sha256": "291a8c2d3a20165572dac2afa1b361e23c6beee05e1010dce9302b8e3bef9de4"
         },
         "domains": {
           "bytes": 8,
@@ -4452,10 +3687,10 @@
           "sha256": "c3522441df766853254586a192dfadfad15fd7faeebb5a1cee7b73891a3078ca"
         },
         "ip": {
-          "bytes": 901,
+          "bytes": 18,
           "label": "IP-сети TXT",
           "path": "russian/kion/kion_ip.txt",
-          "sha256": "330064182e5e1746ca8c06e303672aadad6cf69abfa68d914a798fa60bd5c99f"
+          "sha256": "dffe7bd96298ce5922dd9f7398f367baa62de8fd54ec4ace74079d0c93d35fcb"
         }
       },
       "hosts": [
@@ -4464,9 +3699,9 @@
       "id": "service-kion",
       "name": "KION",
       "records": {
-        "bat": 55,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 55,
+        "ipv4": 1,
         "ipv6": 0
       },
       "region": "russian",
@@ -4481,14 +3716,9 @@
           "provider": "impdomain",
           "sha256": "e00a636f5cc6abf2448bc1593c1eb90116ea4fd79c5ee251454a47035c4138ad",
           "url": "https://impdomain.com/services/kion.ru"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "c9e31b94a3c48795b7b61037ce588377582c7539fa824b785721dac161d77d52",
-          "url": "https://impdomain.com/api/v1/services/kion.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -4502,10 +3732,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 3416,
+          "bytes": 56,
           "label": "BAT",
           "path": "russian/okko/okko.bat",
-          "sha256": "4c2c57e2ff9e9bb474223ca055dddd8e6edcb38d6aa0cb66025bcdc2220c0006"
+          "sha256": "150f2e0b81d09feff8d9772855249fc52714cfbec06caf7967b2ea5358886983"
         },
         "domains": {
           "bytes": 8,
@@ -4514,10 +3744,10 @@
           "sha256": "7e4efeb161da15f443aee0b360f4a714bc0eef7a05834c32b10774e463f9dec0"
         },
         "ip": {
-          "bytes": 1067,
+          "bytes": 19,
           "label": "IP-сети TXT",
           "path": "russian/okko/okko_ip.txt",
-          "sha256": "1f862c21521accdc0e47cae686eedc434250aff6ad96de462aef5032923d5f4e"
+          "sha256": "7daf4895639e131ca26e1c2df9bffd96b6841001c59218eb83c1b8778d216dbc"
         }
       },
       "hosts": [
@@ -4526,9 +3756,9 @@
       "id": "service-okko",
       "name": "Okko",
       "records": {
-        "bat": 67,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 67,
+        "ipv4": 1,
         "ipv6": 0
       },
       "region": "russian",
@@ -4543,14 +3773,9 @@
           "provider": "impdomain",
           "sha256": "16c7efa75f378e3bde6acdf3da73792677711a88017a7609d7c2d70d240435fd",
           "url": "https://impdomain.com/services/okko.ru"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "77016ef98b1cec621aea53ba9b87aba6412f12d137266178012510db15c5e687",
-          "url": "https://impdomain.com/api/v1/services/okko.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -4564,10 +3789,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 2963,
+          "bytes": 110,
           "label": "BAT",
           "path": "russian/premier/premier.bat",
-          "sha256": "c46eb624d27d2523a505ff437fb6f107fe357e4d17ec4792383d992b75093c3b"
+          "sha256": "a0455b8b7202eb0c422531b1aae2cd2d1e4d69dc3cc82b7559d5bc3e0080f1e0"
         },
         "domains": {
           "bytes": 12,
@@ -4576,10 +3801,10 @@
           "sha256": "cb2b27862f2b506d54cebe03ca976789f09b4a751016c5d8e7f58b7f32ddbc1b"
         },
         "ip": {
-          "bytes": 929,
+          "bytes": 36,
           "label": "IP-сети TXT",
           "path": "russian/premier/premier_ip.txt",
-          "sha256": "6dbe6eaedd98e0611ddcd04a8f965ca5f9facf5b3f5f26ea745eb4885806d65d"
+          "sha256": "bdb21e217d11575c6e3ec9cd9ee2f5647be5d2fc36165a31d05e0e9d4c0f335a"
         }
       },
       "hosts": [
@@ -4588,9 +3813,9 @@
       "id": "service-premier",
       "name": "PREMIER",
       "records": {
-        "bat": 58,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 58,
+        "ipv4": 2,
         "ipv6": 0
       },
       "region": "russian",
@@ -4605,14 +3830,9 @@
           "provider": "impdomain",
           "sha256": "cb792ff515b424a071fd0681955e1dfa7ddc550b2f27b4b242f1ca97712c4bb7",
           "url": "https://impdomain.com/services/premiere.one"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "8184e5926b11797736fbd7e88a6b1a2fd5677a033f459ed13f6363709814e7ed",
-          "url": "https://impdomain.com/api/v1/services/premiere.one/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -4626,10 +3846,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 469,
+          "bytes": 51,
           "label": "BAT",
           "path": "russian/rockblack/rockblack.bat",
-          "sha256": "e041c057a4c5624bcf38b26acd522af67c07f2f39f9b12e8f75c1a6f6861e78f"
+          "sha256": "c7392fe596d2d7e243291fa7430de6c0d6433da1ddf23d3f984e07d03f849ee0"
         },
         "domains": {
           "bytes": 13,
@@ -4638,10 +3858,10 @@
           "sha256": "56270316650a2ed18214bac85064cc6ded7c05837a341ff822d1ebb365f87680"
         },
         "ip": {
-          "bytes": 146,
+          "bytes": 14,
           "label": "IP-сети TXT",
           "path": "russian/rockblack/rockblack_ip.txt",
-          "sha256": "466bab0f3528024c7d610f3c042e0da7b7af03dea1b1bcdaafcc060f0010a3c6"
+          "sha256": "93bf6633c0b447641cd639b2f2661e63518755921b27401f8df850425b3ac585"
         }
       },
       "hosts": [
@@ -4650,9 +3870,9 @@
       "id": "service-rockblack",
       "name": "RockBlack",
       "records": {
-        "bat": 9,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 9,
+        "ipv4": 1,
         "ipv6": 0
       },
       "region": "russian",
@@ -4669,7 +3889,7 @@
           "url": "https://impdomain.com/services/rockblack.su"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -4685,10 +3905,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 3642,
+          "bytes": 111,
           "label": "BAT",
           "path": "russian/rutube/RUTUBE.bat",
-          "sha256": "a7ddc7b750415cee237997dd0cb665898c1808ead8fff2e718d4101f0cafb471"
+          "sha256": "f8c653d6cdd0304996e30b72983feb59b5da5a89a163c633a79ad1320fbe2478"
         },
         "domains": {
           "bytes": 10,
@@ -4697,10 +3917,10 @@
           "sha256": "8c9884c57fa4cebd2c498bc9e137b4604eec808d8b71d6783eb90b126d4b25bf"
         },
         "ip": {
-          "bytes": 1143,
+          "bytes": 37,
           "label": "IP-сети TXT",
           "path": "russian/rutube/RUTUBE_ip.txt",
-          "sha256": "570012357bb856e7ff8c60ab93c4afc8f81f7662d6023929a2707683558c854c"
+          "sha256": "428486c52a7fc4b9bb8a40e2322e030d6a255423f19944fc5b14a7aeb1183a5d"
         }
       },
       "hosts": [
@@ -4709,9 +3929,9 @@
       "id": "service-rutube",
       "name": "RUTUBE — rutube.ru",
       "records": {
-        "bat": 71,
+        "bat": 2,
         "domains": 1,
-        "ipv4": 71,
+        "ipv4": 2,
         "ipv6": 0
       },
       "region": "russian",
@@ -4726,19 +3946,9 @@
           "provider": "impdomain",
           "sha256": "e43aedb0e9471864986d8a3eea0d075489e0b9e9804225b8d4ac3bdcaf7b45f1",
           "url": "https://impdomain.com/services/rutube.ru"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4137758492314851ea8d1aedba3f0cad0b18694a17e386d6782c41928f16ec2d",
-          "url": "https://russia.iplist.opencck.org/?format=json"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "5b2b3b2b3bbd9b8c0e218fa0e30c1ee89ef8d6ac8965478caeb626e5848cfeaf",
-          "url": "https://impdomain.com/api/v1/services/rutube.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -4752,10 +3962,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 2322,
+          "bytes": 56,
           "label": "BAT",
           "path": "russian/viju/viju.bat",
-          "sha256": "84451e75abdf637ce1dbf4a41d02abd37051271a2ff24fce563a0df0ec9dca63"
+          "sha256": "bf2038d3bfa3624c947c6f8eb64ae21334c2abd821d4bfbc07b4500543072eb7"
         },
         "domains": {
           "bytes": 8,
@@ -4764,10 +3974,10 @@
           "sha256": "2b08d47da1f689fd9825e1c7e48bee828cf00b3b5d17325302e93059283d2142"
         },
         "ip": {
-          "bytes": 733,
+          "bytes": 19,
           "label": "IP-сети TXT",
           "path": "russian/viju/viju_ip.txt",
-          "sha256": "bd69978e1befeb28052d39aa9f9fc09646664f537243e02d03b98b7b11620d50"
+          "sha256": "f94d65022d84d3af2bc2b9e9a83014148d2cc8d0e8415ff35e2ac2fa1e85cc92"
         }
       },
       "hosts": [
@@ -4776,9 +3986,9 @@
       "id": "service-viju",
       "name": "Viju",
       "records": {
-        "bat": 45,
+        "bat": 1,
         "domains": 1,
-        "ipv4": 45,
+        "ipv4": 1,
         "ipv6": 0
       },
       "region": "russian",
@@ -4793,14 +4003,9 @@
           "provider": "impdomain",
           "sha256": "05be6112489d1664350c792c3b49b2659e1f599d64c9d6585fc318087ffc24ac",
           "url": "https://impdomain.com/services/viju.ru"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "52833230831e39544a7fbd02ad38d639c192343768f5fb0a79263313407b1627",
-          "url": "https://impdomain.com/api/v1/services/viju.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [],
@@ -4814,10 +4019,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 2692,
+          "bytes": 446,
           "label": "BAT",
           "path": "russian/wink/wink.bat",
-          "sha256": "8fdec5b7e3783ad0b8d91f66f00fe7e214184671b5e8e8cca9c03ee79077cb45"
+          "sha256": "d1516eb8d364354c9a54f9be01aaaf1ec90f4c44b93d733f912cab4ab4b63704"
         },
         "domains": {
           "bytes": 19,
@@ -4826,10 +4031,10 @@
           "sha256": "6e5b7b9890825a7eb8b0fd4ae708cae0f09095e02731da13a02195a018e0f7fd"
         },
         "ip": {
-          "bytes": 848,
+          "bytes": 150,
           "label": "IP-сети TXT",
           "path": "russian/wink/wink_ip.txt",
-          "sha256": "2b5436938bcefe0de45f0c32dacf188a6efb270fc5b6644ae7cd029835ee820c"
+          "sha256": "79c8ca0af9e239ba1230a5bf0c5b69d49795a755e7b374a605f98ee3cff2ab5c"
         }
       },
       "hosts": [
@@ -4839,9 +4044,9 @@
       "id": "service-wink",
       "name": "Wink",
       "records": {
-        "bat": 52,
+        "bat": 8,
         "domains": 2,
-        "ipv4": 52,
+        "ipv4": 8,
         "ipv6": 0
       },
       "region": "russian",
@@ -4856,14 +4061,9 @@
           "provider": "impdomain",
           "sha256": "eb71efc0cd1b7c8b870182f500b627ac0fdcbcdb4b12ab50eb66f55a43376af4",
           "url": "https://impdomain.com/services/wink.ru"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "9ba130d4432673c89a1306bd4bb90ea63a5baf34778c44e9dfb77a48c2579f54",
-          "url": "https://impdomain.com/api/v1/services/wink.ru/data/cidr4"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -160521,10 +159721,10 @@
       ],
       "bat_parts": [
         {
-          "bytes": 30639,
+          "bytes": 3216,
           "label": "BAT 2/2",
           "path": "foreign/adobe-combined/adobe-combined_part2.bat",
-          "sha256": "50ea92dbcb520909c8ce7486b7ff023dc9dacee20c45997e100abc80926de5dd"
+          "sha256": "ea1d48b5eacc422317497b55bcffb7b24a5f2b3abc06b3e71d57115889bf104e"
         }
       ],
       "category": "Работа",
@@ -160535,10 +159735,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 52730,
+          "bytes": 53065,
           "label": "BAT 1/2",
           "path": "foreign/adobe-combined/adobe-combined.bat",
-          "sha256": "80ffa61c28d65c22918a5a3aedb1fdf40101f0d005e1731cc25637460c89ceaf"
+          "sha256": "0d14cfb0883b04f08084a904254074108a8faaaf0d5948b3d3afa6083e48a914"
         },
         "domains": {
           "bytes": 5068,
@@ -160547,10 +159747,10 @@
           "sha256": "4d6531463f56c2237eb8499e549379cb1d3c34d4ef2d32f849a4ff3b53f16828"
         },
         "ip": {
-          "bytes": 25907,
+          "bytes": 17570,
           "label": "IP-сети TXT",
           "path": "foreign/adobe-combined/adobe-combined_ip.txt",
-          "sha256": "6d11c0087d6dd9b5605c1524eaee554b17747b92c703b83777b3f6865132cc9c"
+          "sha256": "6587af55ad9fc8b9dda5d5a9d67239dd5f6061c02ada19763f5b5ff1bce13477"
         }
       },
       "hosts": [
@@ -160773,9 +159973,9 @@
       ],
       "name": "Adobe",
       "records": {
-        "bat": 1620,
+        "bat": 1087,
         "domains": 206,
-        "ipv4": 1620,
+        "ipv4": 1087,
         "ipv6": 21
       },
       "region": "foreign",
@@ -160793,21 +159993,6 @@
         },
         {
           "provider": "iplist",
-          "sha256": "93ecf26ac9e0cea14fc91c7d86f77163f271ac558bab4f8a39898d71523c7395",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4737da9f92212f99cd03d4cc8c81760ee346af059f9cf917a1672f2a4cad5156",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "2acfc7bb9c057efc1a058ed3972f04a13b69a258306121c5b38d74d302c125fe",
-          "url": "https://impdomain.com/api/v1/services/adobe.com/data/cidr4"
-        },
-        {
-          "provider": "iplist",
           "sha256": "f83754e9e5059d59209d857bc915006166397e84e7784bead6ba72ce8d9e3142",
           "url": "https://beta.iplist.opencck.org/?format=custom&data=domains&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
         },
@@ -160817,12 +160002,17 @@
           "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
         },
         {
+          "provider": "iplist",
+          "sha256": "4737da9f92212f99cd03d4cc8c81760ee346af059f9cf917a1672f2a4cad5156",
+          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
+        },
+        {
           "provider": "v2fly",
           "sha256": "e5f22782acc17708862fc8c26087b07fde2672543889ce42db97697c5f158bca",
           "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/3b638b55da25c985a89e9e00fe124030dea87eab/data/adobe-activation"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -161071,10 +160261,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 5411,
+          "bytes": 3161,
           "label": "BAT",
           "path": "foreign/gemini-combined/gemini-combined.bat",
-          "sha256": "0e9c2cb947ae2dd76a6d976658b514fa275c25dc33c1bc8d83d43caa93da101a"
+          "sha256": "d6cd1be8ae81d98a5d882126bbabcafd663dc4befa1799112ce93586825f3819"
         },
         "domains": {
           "bytes": 1311,
@@ -161083,10 +160273,10 @@
           "sha256": "18bb8989036ed6b2d0c8b49fb8564221d7953c07963158c7a9750ef6288a70e6"
         },
         "ip": {
-          "bytes": 1720,
+          "bytes": 1067,
           "label": "IP-сети TXT",
           "path": "foreign/gemini-combined/gemini-combined_ip.txt",
-          "sha256": "f137d0ce2439ee82508aa79094148a25818c70ba3239844c2d2a035d7dfb43cc"
+          "sha256": "a734ef6543b8bae59564a295ed0c41b499a9375c73f3175d9ad104ceb354746b"
         }
       },
       "hosts": [
@@ -161156,9 +160346,9 @@
       ],
       "name": "Gemini и Google AI Studio",
       "records": {
-        "bat": 108,
+        "bat": 61,
         "domains": 55,
-        "ipv4": 108,
+        "ipv4": 61,
         "ipv6": 4
       },
       "region": "foreign",
@@ -161173,11 +160363,6 @@
           "provider": "impdomain",
           "sha256": "d79a62c0c80c0fab198b2bfb43a63d8cf4a0b68e961a0dadfd2ae2373f2d699f",
           "url": "https://impdomain.com/services/gemini.google.com"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "9f14499cf5016445387cc2f8f3a335a0df07300a31339308712c70eeb168fc01",
-          "url": "https://impdomain.com/api/v1/services/gemini.google.com/data/cidr4"
         },
         {
           "provider": "iplist",
@@ -161215,7 +160400,7 @@
           "url": "https://iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -161627,15 +160812,14 @@
       "category": "Видео",
       "description": "Основной сайт, прямые трансляции, доставка видео и расширения Twitch.",
       "families": [
-        4,
-        6
+        4
       ],
       "files": {
         "bat": {
-          "bytes": 46793,
+          "bytes": 16095,
           "label": "BAT",
           "path": "foreign/twitch-combined/twitch-combined.bat",
-          "sha256": "b7c938c5b55da06070b7c0960618dd217f27e1de3db4b0756a3f924e8eb0127f"
+          "sha256": "56958d2fea5b7ace84f90536cba9e068e567b5536dd6e6640d5716fe9c8444f1"
         },
         "domains": {
           "bytes": 3339,
@@ -161644,10 +160828,10 @@
           "sha256": "be1c9f3424edb2afe794393a26ac0a2c66de167484f7a7c43bd3acf5cb639e97"
         },
         "ip": {
-          "bytes": 14307,
+          "bytes": 4869,
           "label": "IP-сети TXT",
           "path": "foreign/twitch-combined/twitch-combined_ip.txt",
-          "sha256": "6c39ecb0cd4758eb3637b826918e169d91f54c25f65814b1133a8bd44dd3f046"
+          "sha256": "c0f63eb3bfc0ec21e31ff18e815685235c30ab5121de3bd8ad584a564417e831"
         }
       },
       "hosts": [
@@ -161748,10 +160932,10 @@
       ],
       "name": "Twitch — twitch.tv",
       "records": {
-        "bat": 927,
+        "bat": 318,
         "domains": 85,
-        "ipv4": 927,
-        "ipv6": 7
+        "ipv4": 318,
+        "ipv6": 0
       },
       "region": "foreign",
       "slug": "twitch-combined",
@@ -161768,21 +160952,6 @@
         },
         {
           "provider": "iplist",
-          "sha256": "93ecf26ac9e0cea14fc91c7d86f77163f271ac558bab4f8a39898d71523c7395",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4737da9f92212f99cd03d4cc8c81760ee346af059f9cf917a1672f2a4cad5156",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "9ff43df8a9e8865765c49b8b931ca95a47b9574e8d6892a1996d0f0fecc39b77",
-          "url": "https://impdomain.com/api/v1/services/twitch.tv/data/cidr4"
-        },
-        {
-          "provider": "iplist",
           "sha256": "f83754e9e5059d59209d857bc915006166397e84e7784bead6ba72ce8d9e3142",
           "url": "https://beta.iplist.opencck.org/?format=custom&data=domains&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
         },
@@ -161790,9 +160959,14 @@
           "provider": "iplist",
           "sha256": "7a99cfe137db89fe924a23e20df223b13d9520d22a5aefb023864456fa25db6f",
           "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
+        },
+        {
+          "provider": "iplist",
+          "sha256": "4737da9f92212f99cd03d4cc8c81760ee346af059f9cf917a1672f2a4cad5156",
+          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-07"
     },
     {
       "aliases": [
@@ -161815,10 +160989,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 9855,
+          "bytes": 6006,
           "label": "BAT",
           "path": "foreign/github-combined/github-combined.bat",
-          "sha256": "76d8206e5fffcf1cf0c8390bfaa42ea9ee7d175263881bdb0d4e81c274e94d64"
+          "sha256": "14392e6ad0b723273135fe36c19e923e176f33e33e31008f9f72b776f8dba0ed"
         },
         "domains": {
           "bytes": 11,
@@ -161827,10 +161001,10 @@
           "sha256": "f501e3c74311a7d142608a1b810141aa04c4c8d03787a2df72240fc5eb1691e2"
         },
         "ip": {
-          "bytes": 3210,
+          "bytes": 2005,
           "label": "IP-сети TXT",
           "path": "foreign/github-combined/github-combined_ip.txt",
-          "sha256": "82cfd5e7f8b011dd56fc4e791f2af9b0990f9ed360b8f7a51fcc044a2d053fc7"
+          "sha256": "a5eece920265c0121e96d061bbcf7267521726dacaa66d5e87d58adb492ba003"
         }
       },
       "hosts": [
@@ -161843,10 +161017,10 @@
       ],
       "name": "GitHub — github.com",
       "records": {
-        "bat": 189,
+        "bat": 112,
         "domains": 1,
-        "ipv4": 189,
-        "ipv6": 11
+        "ipv4": 112,
+        "ipv6": 9
       },
       "region": "foreign",
       "slug": "github-combined",
@@ -161860,26 +161034,6 @@
           "provider": "impdomain",
           "sha256": "a72595d9bdbc828aaae05530075016c1bd9a6f9583d9b98b1ae9f56ab63ff096",
           "url": "https://impdomain.com/services/github.com"
-        },
-        {
-          "provider": "rockblack",
-          "sha256": "0ede124a1968e9b84d66ab06c88ba933a9a83bf8b78f3fe1eb58593a9b1b1d7b",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/github/github.com.bat"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "93ecf26ac9e0cea14fc91c7d86f77163f271ac558bab4f8a39898d71523c7395",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr4&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "iplist",
-          "sha256": "4737da9f92212f99cd03d4cc8c81760ee346af059f9cf917a1672f2a4cad5156",
-          "url": "https://beta.iplist.opencck.org/?format=custom&data=cidr6&template=%7Bsite%7D%7C%7Bgroup%7D%7C%7Bdata%7D"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "dfe61feb1b81689f87fd7980708b7e4e24b8ef7796e3b63e9625bab82a739063",
-          "url": "https://impdomain.com/api/v1/services/github.com/data/cidr4"
         },
         {
           "provider": "github",
@@ -162064,7 +161218,7 @@
       "updated": "2026-12-08"
     }
   ],
-  "version": "285fad4616f8f2ac",
+  "version": "2e8a4671886ed742",
   "visible_counts": {
     "foreign": 1645,
     "russian": 164

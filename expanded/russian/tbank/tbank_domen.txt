@@ -1,0 +1,3 @@
+imgproxy.cdn-tinkoff.ru
+tbank.ru
+tinkoff.ru

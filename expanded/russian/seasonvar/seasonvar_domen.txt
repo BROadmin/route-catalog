@@ -1,0 +1,13 @@
+cdn.bigsv.ru
+cdn.traffmovie.com
+data-hd.11cdn.org
+data-hd2.11cdn.org
+data-sub.11cdn.org
+data00-cdn.11cdn.org
+data01-cdn.11cdn.org
+data04-cdn.11cdn.org
+data05-cdn.11cdn.org
+data08-cdn.11cdn.org
+data11-cdn.11cdn.org
+seasonvar.ru
+temp-cdn.11cdn.org

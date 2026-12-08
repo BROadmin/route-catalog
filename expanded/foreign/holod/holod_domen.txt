@@ -1,0 +1,2 @@
+holod.global.ssl.fastly.net
+holod.media
