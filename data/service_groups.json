@@ -9,5 +9,7 @@
   {"slug":"twitch-combined","name":"Twitch — twitch.tv","description":"Основной сайт, прямые трансляции, доставка видео и расширения Twitch.","members":["service-twitch","feed-twitch-amazonaws","feed-twitch-cloudfront","feed-twitch-ext-twitch","feed-twitch-live-video","feed-twitch-ttvnw"]},
   {"slug":"github-combined","name":"GitHub — github.com","description":"Домены GitHub и опубликованные сети Web, API и Git.","members":["service-github","feed-github-core-official"]},
   {"slug":"cloudfront-combined","name":"Amazon CloudFront — cloudfront.net","description":"Домены и сети CDN Amazon CloudFront.","members":["feed-amazon-cloudfront","feed-aws-cloudfront-official"]},
-  {"slug":"fastly-combined","name":"Fastly — сеть CDN","description":"Домены и сети CDN Fastly из опубликованных списков.","members":["feed-fastly","feed-fastly-edge-official"]}
+  {"slug":"fastly-combined","name":"Fastly — сеть CDN","description":"Домены и сети CDN Fastly из опубликованных списков.","members":["feed-fastly","feed-fastly-edge-official"]},
+  {"slug":"windsurf-combined","name":"Windsurf (Codeium)","description":"Редактор Windsurf и расширение, ранее известное как Codeium.","members":["service-windsurf","feed-codeium"]},
+  {"slug":"kontur-combined","name":"Контур (СКБ Контур)","description":"Домены и сети сервисов группы компаний «Контур».","members":["feed-skbkontur","feed-kontur"]}
 ]
