@@ -1,7 +1,7 @@
 {
   "counts": {
     "foreign": 290,
-    "russian": 133
+    "russian": 134
   },
   "schema": 1,
   "services": [
@@ -5454,6 +5454,74 @@
           "provider": "impdomain",
           "sha256": "1cc7c5578ca71fa31fd5cfdf4fb1276ba654096acb6ed26c40d9deec38776818",
           "url": "https://impdomain.com/api/v1/services/mosenergosbyt.ru/data/domains"
+        }
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "aliases": [],
+      "bat_families": [
+        4
+      ],
+      "category": "Российские сервисы",
+      "description": "mosobleirc.ru, rtr.domopult.ru",
+      "families": [
+        4
+      ],
+      "files": {
+        "bat": {
+          "bytes": 105,
+          "label": "BAT",
+          "path": "russian/mosobleirc/mosobleirc.bat",
+          "sha256": "75037d48834818cb217926a4c3d9b28348769443f351cfabe94d8fa2acff8d1d"
+        },
+        "domains": {
+          "bytes": 141,
+          "label": "Домены TXT",
+          "path": "russian/mosobleirc/mosobleirc_domen.txt",
+          "sha256": "158a10015ec9eb9ea9626e09ff6240b82ebb96afcc860693c7ad0e1a5fd09b23"
+        },
+        "ip": {
+          "bytes": 33,
+          "label": "IP-сети TXT",
+          "path": "russian/mosobleirc/mosobleirc_ip.txt",
+          "sha256": "e1115a3bfc51bc63483f54d8d8429859027225fd1006797248087a305e6d0414"
+        }
+      },
+      "hosts": [
+        "mc.yandex.ru",
+        "mosobleirc.ru",
+        "nccchat.mosenergosbyt.ru",
+        "pos.gosuslugi.ru",
+        "rtr.domopult.ru",
+        "smartcaptcha.yandexcloud.net",
+        "xn--90aijkdmaud0d.xn--p1ai"
+      ],
+      "id": "feed-mosobleirc",
+      "name": "МосОблЕИРЦ — mosobleirc.ru",
+      "records": {
+        "bat": 2,
+        "domains": 7,
+        "ipv4": 2,
+        "ipv6": 0
+      },
+      "region": "russian",
+      "slug": "mosobleirc",
+      "sources": [
+        {
+          "provider": "rockblack",
+          "sha256": "111f6aa942ad5b96f05938ae1e9b0247377017f3862be0ddf7eac09de124faaf",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/%D0%BC%D0%BE%D1%81%D0%BE%D0%B1%D0%BB%D0%B5%D0%B8%D1%80%D1%86.%D1%80%D1%84.bat"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "e1115a3bfc51bc63483f54d8d8429859027225fd1006797248087a305e6d0414",
+          "url": "https://impdomain.com/api/v1/services/%D0%BC%D0%BE%D1%81%D0%BE%D0%B1%D0%BB%D0%B5%D0%B8%D1%80%D1%86.%D1%80%D1%84/data/cidr4"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "42263ff9270da1d44241691560fe1476ffa0b320903fcd806834ad916db76e48",
+          "url": "https://impdomain.com/api/v1/services/%D0%BC%D0%BE%D1%81%D0%BE%D0%B1%D0%BB%D0%B5%D0%B8%D1%80%D1%86.%D1%80%D1%84/data/domains"
         }
       ],
       "updated": "2026-12-08"
@@ -26676,9 +26744,9 @@
       "updated": "2026-12-08"
     }
   ],
-  "version": "76f253f712a035e3",
+  "version": "3d6f49f84ec0cbe9",
   "visible_counts": {
     "foreign": 287,
-    "russian": 132
+    "russian": 133
   }
 }

@@ -1,10 +1,14 @@
 avatars.dzeninfra.ru
+avatars.mds.yandex.net
 dzen.ru
 r.mradx.net
 rs.mail.ru
 s3.dzeninfra.ru
 sdk-api.apptracer.ru
+static-mon.yandex.net
 static.dzeninfra.ru
 sun1-54.userapi.com
 top-fwz1.mail.ru
+yandex.com
 yandex.ru
+yastatic.net

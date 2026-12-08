@@ -1,7 +1,7 @@
 {
   "counts": {
     "foreign": 290,
-    "russian": 133
+    "russian": 134
   },
   "schema": 1,
   "services": [
@@ -3848,6 +3848,11 @@
           "provider": "rockblack",
           "sha256": "237e6f7174038c3ca3da2afa8f97b65ceff9eb2f5789a4356d4208a6d7b8a92b",
           "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/tor/tor.bat"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "1a228a704ee7f6d9f46d3dead6a5faf15b533b43a755e1b74a5056cfc26cee3b",
+          "url": "https://impdomain.com/api/v1/services/tor.org/data/cidr4"
         }
       ],
       "updated": "2026-12-08"
@@ -5827,10 +5832,10 @@
           "sha256": "e7b9a1f515b1220275d22de1e841c7b990ef92a4ac6cbea06c85392d4e7bccdb"
         },
         "domains": {
-          "bytes": 156,
+          "bytes": 225,
           "label": "Домены TXT",
           "path": "russian/yandex/yandex_domen.txt",
-          "sha256": "7c73d60f572cc356c52981d0c4f5a9831e3073c30150fa9d41c899f12bc1a002"
+          "sha256": "ae02e90ff34582373a04820696331fe14b64c45009ec57af64b86aaba6e24258"
         },
         "ip": {
           "bytes": 450,
@@ -5841,21 +5846,25 @@
       },
       "hosts": [
         "avatars.dzeninfra.ru",
+        "avatars.mds.yandex.net",
         "dzen.ru",
         "r.mradx.net",
         "rs.mail.ru",
         "s3.dzeninfra.ru",
         "sdk-api.apptracer.ru",
+        "static-mon.yandex.net",
         "static.dzeninfra.ru",
         "sun1-54.userapi.com",
         "top-fwz1.mail.ru",
-        "yandex.ru"
+        "yandex.com",
+        "yandex.ru",
+        "yastatic.net"
       ],
       "id": "service-yandex",
       "name": "Яндекс — yandex.ru",
       "records": {
         "bat": 29,
-        "domains": 10,
+        "domains": 14,
         "ipv4": 29,
         "ipv6": 0
       },
@@ -5876,6 +5885,11 @@
           "provider": "impdomain",
           "sha256": "911b28eaa1e5da13591f88e38c783bdeb0ea81815282b80baca1580f60eeaba6",
           "url": "https://impdomain.com/api/v1/services/yandex.ru/data/domains"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "39b104acd31909ea66f8b0ae64127f11e6e43caefb634008bdb00a76bdbfc1f8",
+          "url": "https://impdomain.com/api/v1/services/yandex.com/data/domains"
         }
       ],
       "updated": "2026-12-08"
@@ -7813,6 +7827,74 @@
           "provider": "impdomain",
           "sha256": "1cc7c5578ca71fa31fd5cfdf4fb1276ba654096acb6ed26c40d9deec38776818",
           "url": "https://impdomain.com/api/v1/services/mosenergosbyt.ru/data/domains"
+        }
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "aliases": [],
+      "bat_families": [
+        4
+      ],
+      "category": "Российские сервисы",
+      "description": "mosobleirc.ru, rtr.domopult.ru",
+      "families": [
+        4
+      ],
+      "files": {
+        "bat": {
+          "bytes": 105,
+          "label": "BAT",
+          "path": "russian/mosobleirc/mosobleirc.bat",
+          "sha256": "75037d48834818cb217926a4c3d9b28348769443f351cfabe94d8fa2acff8d1d"
+        },
+        "domains": {
+          "bytes": 141,
+          "label": "Домены TXT",
+          "path": "russian/mosobleirc/mosobleirc_domen.txt",
+          "sha256": "158a10015ec9eb9ea9626e09ff6240b82ebb96afcc860693c7ad0e1a5fd09b23"
+        },
+        "ip": {
+          "bytes": 33,
+          "label": "IP-сети TXT",
+          "path": "russian/mosobleirc/mosobleirc_ip.txt",
+          "sha256": "e1115a3bfc51bc63483f54d8d8429859027225fd1006797248087a305e6d0414"
+        }
+      },
+      "hosts": [
+        "mc.yandex.ru",
+        "mosobleirc.ru",
+        "nccchat.mosenergosbyt.ru",
+        "pos.gosuslugi.ru",
+        "rtr.domopult.ru",
+        "smartcaptcha.yandexcloud.net",
+        "xn--90aijkdmaud0d.xn--p1ai"
+      ],
+      "id": "feed-mosobleirc",
+      "name": "МосОблЕИРЦ — mosobleirc.ru",
+      "records": {
+        "bat": 2,
+        "domains": 7,
+        "ipv4": 2,
+        "ipv6": 0
+      },
+      "region": "russian",
+      "slug": "mosobleirc",
+      "sources": [
+        {
+          "provider": "rockblack",
+          "sha256": "111f6aa942ad5b96f05938ae1e9b0247377017f3862be0ddf7eac09de124faaf",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/%D0%BC%D0%BE%D1%81%D0%BE%D0%B1%D0%BB%D0%B5%D0%B8%D1%80%D1%86.%D1%80%D1%84.bat"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "e1115a3bfc51bc63483f54d8d8429859027225fd1006797248087a305e6d0414",
+          "url": "https://impdomain.com/api/v1/services/%D0%BC%D0%BE%D1%81%D0%BE%D0%B1%D0%BB%D0%B5%D0%B8%D1%80%D1%86.%D1%80%D1%84/data/cidr4"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "42263ff9270da1d44241691560fe1476ffa0b320903fcd806834ad916db76e48",
+          "url": "https://impdomain.com/api/v1/services/%D0%BC%D0%BE%D1%81%D0%BE%D0%B1%D0%BB%D0%B5%D0%B8%D1%80%D1%86.%D1%80%D1%84/data/domains"
         }
       ],
       "updated": "2026-12-08"
@@ -29040,9 +29122,9 @@
     }
   ],
   "source_policy": "rockblack-impdomain",
-  "version": "daeb7b87e7cd3a13",
+  "version": "f25a7d2225d9f25d",
   "visible_counts": {
     "foreign": 287,
-    "russian": 132
+    "russian": 133
   }
 }
