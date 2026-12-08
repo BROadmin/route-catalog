@@ -2240,7 +2240,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "c8db2cad9b4a680a219b1bf5492b8054e3011c316c94f71fcbc8a5421ab5e5d1",
+          "sha256": "02d42c8fc732c2319557ef1df88818aedec6761f537ae0ea30c9917927e4fcc9",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
@@ -29040,7 +29040,7 @@
     }
   ],
   "source_policy": "rockblack-impdomain",
-  "version": "ddfbdb831acdab5d",
+  "version": "daeb7b87e7cd3a13",
   "visible_counts": {
     "foreign": 287,
     "russian": 132
