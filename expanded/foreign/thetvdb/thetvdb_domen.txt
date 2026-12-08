@@ -9,8 +9,10 @@ adncdn.net
 adnml.net
 ads.pubmatic.com
 analytics.google.com
+api.btloader.com
 api.intentiq.com
 api.receptivity.io
+artworks.thetvdb.com
 btloader.com
 btlr.sharethrough.com
 c.amazon-adsystem.com
@@ -50,6 +52,7 @@ rt.marphezis.com
 rtb.openx.net
 securepubads.g.doubleclick.net
 side-api.tvtime.com
+static.btloader.com
 static.kueezrtb.com
 static.vidazoo.com
 sync.cootlogix.com
@@ -62,3 +65,4 @@ unpkg.com
 www.google-analytics.com
 www.google.com
 www.googletagmanager.com
+www.thetvdb.com

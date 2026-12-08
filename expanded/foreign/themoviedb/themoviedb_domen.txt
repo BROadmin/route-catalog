@@ -1,2 +1,4 @@
+api.themoviedb.org
+api.tmdb.org
 themoviedb.org
 tmdb.org

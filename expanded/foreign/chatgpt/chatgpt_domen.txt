@@ -1,6 +1,13 @@
+ab.chatgpt.com
+api.openai.com
+arena.openai.com
+auth.openai.com
+auth0.openai.com
 browser-intake-datadoghq.com
+cdn.oaistatic.com
 cdn.openaimerge.com
 chat.com
+chat.openai.com
 chatgpt.com
 chatgpt.livekit.cloud
 crixet.com

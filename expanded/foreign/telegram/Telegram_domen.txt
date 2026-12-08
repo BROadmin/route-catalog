@@ -3,6 +3,7 @@ comments.app
 contest.com
 fragment.com
 graph.org
+k.telegram.org
 quiz.directory
 t.me
 tdesktop.com
@@ -18,3 +19,5 @@ tg.dev
 ton.org
 tx.me
 usercontent.dev
+web.telegram.org
+z.telegram.org

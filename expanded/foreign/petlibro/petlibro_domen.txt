@@ -1,4 +1,6 @@
 amplitude.com
+api.lab.amplitude.com
+api.us.petlibro.com
 appsflyersdk.com
 braze.com
 iotcplatform.com
