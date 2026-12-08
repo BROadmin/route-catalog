@@ -1,6 +1,7 @@
 """Build and verify a single immutable release of the public route catalog."""
 
 import argparse
+from bisect import bisect_left
 from collections import Counter
 from datetime import date
 import hashlib
@@ -45,6 +46,8 @@ PROVIDERS = {"rockblack": "RockBlack", "impdomain": "impDomain", "iplist": "ipli
              "telegram": "Telegram", "zoom": "Zoom"}
 LICENSES = ("rockblack-license.txt", "iplist-license.txt", "v2fly-license.txt", "robocyyp-license.txt", "hxehex-license.txt")
 BAT_LIMIT = 1024
+ROCKBLACK_PRIMARY_POLICY = "rockblack-primary-impdomain-gaps"
+TWO_SOURCE_POLICIES = {"rockblack-impdomain", ROCKBLACK_PRIMARY_POLICY}
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,62}\Z")
 STEM = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,62}\Z")
 DOMAIN = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\Z")
@@ -89,6 +92,36 @@ def compact_networks(networks):
     for net in networks:
         buckets.setdefault(net.supernet(new_prefix=16 if net.version == 4 else 32), set()).add(net)
     return [net for bucket in buckets.values() for net in ipaddress.collapse_addresses(bucket)]
+
+
+def additional_networks(primary, fallback):
+    result = []
+    grouped = {version: [] for version in (4, 6)}
+    for net in compact_networks(fallback):
+        grouped[net.version].append(net)
+    for version, candidates in grouped.items():
+        covered = [(int(net.network_address), int(net.broadcast_address))
+                   for net in ipaddress.collapse_addresses(net for net in primary if net.version == version)]
+        ends = [last for _, last in covered]
+        address = ipaddress.IPv4Address if version == 4 else ipaddress.IPv6Address
+        for net in candidates:
+            first, last = int(net.network_address), int(net.broadcast_address)
+            index = bisect_left(ends, first)
+            while index < len(covered) and covered[index][0] <= last:
+                cover_first, cover_last = covered[index]
+                if first < cover_first:
+                    result.extend(ipaddress.summarize_address_range(address(first), address(cover_first - 1)))
+                first = cover_last + 1
+                index += 1
+            if first <= last:
+                result.extend(ipaddress.summarize_address_range(address(first), address(last)))
+    return result
+
+
+def additional_domains(primary, fallback):
+    known = primary | fallback
+    return sorted(domain for domain in fallback - primary if not any(
+        domain.split(".", index)[-1] in known for index in range(1, domain.count("."))))
 
 
 def containing_network(network, known):
@@ -173,7 +206,7 @@ def validate(raw):
         raise ValueError("Карточки отличаются от утверждённого списка")
     paths = set()
     ids = set()
-    two_sources = raw.get("source_policy") == "rockblack-impdomain"
+    two_sources = raw.get("source_policy") in TWO_SOURCE_POLICIES
     for service in raw["services"]:
         card_id, region, stem, slug = (service[field] for field in ("id", "region", "stem", "slug"))
         if (card_id in ids or not SLUG.fullmatch(card_id) or region not in REGIONS
@@ -187,6 +220,11 @@ def validate(raw):
             raise ValueError(f"Карточка без обязательного описания: {card_id}")
         if not isinstance(service["aliases"], list) or not all(isinstance(value, str) for value in service["aliases"]):
             raise ValueError(f"Некорректные поисковые имена: {card_id}")
+        if raw.get("source_policy") == ROCKBLACK_PRIMARY_POLICY:
+            for field, count_key in (("prefixes", "rockblack_prefix_count"), ("domains", "rockblack_domain_count")):
+                count = service.get(count_key)
+                if type(count) is not int or not 0 <= count <= len(service[field]):
+                    raise ValueError(f"Некорректная граница данных RockBlack: {card_id}")
         if service.get("unlisted"):
             if service["prefixes"] or service["domains"] or service["sources"]:
                 raise ValueError(f"У скрытой карточки есть данные: {card_id}")
@@ -263,6 +301,19 @@ def compact_bundle(members):
     return prefixes, domains
 
 
+def preferred_bundle(members):
+    primary_nets, extra_nets, primary_names, extra_names = set(), set(), set(), set()
+    for member in members:
+        prefix_count, domain_count = member["rockblack_prefix_count"], member["rockblack_domain_count"]
+        primary_nets.update(canonical_networks(member["prefixes"][:prefix_count]))
+        extra_nets.update(canonical_networks(member["prefixes"][prefix_count:]))
+        primary_names.update(member["domains"][:domain_count])
+        extra_names.update(member["domains"][domain_count:])
+    networks = primary_nets.union(additional_networks(primary_nets, extra_nets))
+    return ([str(net) for net in sorted(networks, key=lambda net: (net.version, net))],
+            sorted(primary_names.union(additional_domains(primary_names, extra_names))))
+
+
 def combined_cards(data):
     cards = {card["id"]: card for card in data["services"]}
     occupied = {(card["region"], card["slug"]) for card in cards.values()}
@@ -282,7 +333,8 @@ def combined_cards(data):
             raise ValueError(f"Повторяющийся адрес общей карточки: {slug}")
         claimed.update(member_ids)
         occupied.add((first["region"], slug))
-        prefixes, domains = compact_bundle(members)
+        merge = preferred_bundle if data.get("source_policy") == ROCKBLACK_PRIMARY_POLICY else compact_bundle
+        prefixes, domains = merge(members)
         sources = {(source["provider"], source["url"], source["sha256"]): source
                    for member in members for source in member["sources"]}
         yield {"id": f"bundle-{slug}", "slug": slug, "stem": slug, "name": group["name"],
@@ -452,7 +504,7 @@ def verify(output, *, verified_subdirectory=None):
     if manifest["version"] != sha256(json_bytes(manifest["services"]))[:16]:
         raise ValueError("Общий манифест не соответствует версии")
     counts = dict(Counter(entry["region"] for entry in manifest["services"]))
-    two_sources = manifest.get("source_policy") == "rockblack-impdomain"
+    two_sources = manifest.get("source_policy") in TWO_SOURCE_POLICIES
     if counts != manifest["counts"] or (not two_sources and any(
         not required.issubset(entry["id"] for entry in manifest["services"] if entry["region"] == region)
         for region, required in REQUIRED_INITIAL.items()

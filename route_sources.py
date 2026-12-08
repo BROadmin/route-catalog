@@ -14,10 +14,10 @@ from zipfile import ZipFile
 
 import catalog
 import route_union
-from tools.expand_catalog import IMP, ROCK, compact_domains, hosts, key, rock_routes, source
+from tools.expand_catalog import IMP, ROCK, hosts, key, rock_routes, source
 
 
-POLICY = "rockblack-impdomain"
+POLICY = catalog.ROCKBLACK_PRIMARY_POLICY
 KINDS = ("cidr4", "ip6", "domains")
 IMP_ADDITIONAL = {"service-yandex": ("yandex.com",), "feed-mosobleirc": ("мособлеирц.рф",)}
 
@@ -115,14 +115,31 @@ def rock_read(cards, commit, body):
 
 
 def reconcile_card(card, offers, labels, today):
-    networks, domains, refs = set(), set(), {}
+    primary_networks, primary_domains, refs = set(), set(), {}
+    fallback = []
     for offered, names, ref in offers:
-        if offered or names:
-            networks.update(offered)
-            domains.update(names)
+        if not (offered or names):
+            continue
+        if ref["provider"] == "rockblack":
+            primary_networks.update(offered)
+            primary_domains.update(names)
             refs[ref["url"]] = ref
-    prefixes = sorted(catalog.compact_networks(networks), key=lambda net: (net.version, net))
-    row = {**card, "prefixes": [str(net) for net in prefixes], "domains": compact_domains(domains),
+        else:
+            fallback.append((offered, names, ref))
+    extra_networks, extra_domains = set(), set()
+    for offered, names, ref in fallback:
+        uncovered = catalog.additional_networks(primary_networks, offered)
+        new_names = catalog.additional_domains(primary_domains, names)
+        if uncovered or new_names:
+            extra_networks.update(uncovered)
+            extra_domains.update(new_names)
+            refs[ref["url"]] = ref
+    primary = sorted(primary_networks, key=lambda net: (net.version, net))
+    additions = sorted(catalog.compact_networks(extra_networks), key=lambda net: (net.version, net))
+    prefixes = primary + additions
+    domains = sorted(primary_domains) + catalog.additional_domains(primary_domains, extra_domains)
+    row = {**card, "prefixes": [str(net) for net in prefixes], "domains": domains,
+           "rockblack_prefix_count": len(primary), "rockblack_domain_count": len(primary_domains),
            "sources": list(refs.values()), "imp_labels": sorted(labels)}
     for field in ("unlisted", "dns_hosts", "dns_prefixes", "split_bat", "bat_priority"):
         row.pop(field, None)
@@ -130,7 +147,7 @@ def reconcile_card(card, offers, labels, today):
         row["unlisted"] = True
     if sum(net.version == 4 for net in prefixes) > catalog.BAT_LIMIT:
         row["split_bat"] = True
-    if all(row[k] == card[k] for k in ("prefixes", "domains")):
+    if all(set(row[k]) == set(card[k]) for k in ("prefixes", "domains")):
         return row
     return {**row, "updated": today}
 

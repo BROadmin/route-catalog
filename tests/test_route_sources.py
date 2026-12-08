@@ -41,6 +41,33 @@ class RouteSourcesTests(unittest.TestCase):
         self.assertNotIn("dns_hosts", row)
         self.assertTrue(route_sources.reconcile_card(card, [], set(), "2026-12-08")["unlisted"])
 
+    def test_rockblack_keeps_prefixes_and_impdomain_fills_only_missing_coverage(self):
+        card = {"prefixes": [], "domains": [], "updated": "2026-12-01"}
+        rock = set(catalog.canonical_networks(["23.36.12.0/26", "23.36.12.64/26"]))
+        imp = set(catalog.canonical_networks(["23.36.12.0/24", "23.36.12.1/32", "2001:b28:f23d::/48"]))
+        row = route_sources.reconcile_card(card, [
+            (imp, {"example.org", "other.example.net"}, {"provider": "impdomain", "url": "imp"}),
+            (rock, {"www.example.org"}, {"provider": "rockblack", "url": "rock"}),
+            ({next(net for net in imp if net.prefixlen == 32)}, {"www.example.org"},
+             {"provider": "impdomain", "url": "redundant"}),
+        ], set(), "2026-12-08")
+        self.assertEqual(row["prefixes"], [
+            "23.36.12.0/26", "23.36.12.64/26", "23.36.12.128/25", "2001:b28:f23d::/48",
+        ])
+        self.assertEqual(row["domains"], ["www.example.org", "example.org", "other.example.net"])
+        self.assertEqual(row["rockblack_prefix_count"], 2)
+        self.assertEqual(row["rockblack_domain_count"], 1)
+        self.assertEqual([ref["url"] for ref in row["sources"]], ["rock", "imp"])
+
+    def test_grouped_download_preserves_primary_routes_from_every_member(self):
+        first = {"prefixes": ["23.36.12.0/26", "23.36.12.128/25"], "rockblack_prefix_count": 1,
+                 "domains": ["example.org"], "rockblack_domain_count": 1}
+        second = {"prefixes": ["23.36.12.128/26", "23.36.12.64/26"], "rockblack_prefix_count": 1,
+                  "domains": ["sub.example.org"], "rockblack_domain_count": 0}
+        self.assertEqual(catalog.preferred_bundle([first, second]), (
+            ["23.36.12.0/26", "23.36.12.64/26", "23.36.12.128/26", "23.36.12.192/26"], ["example.org"],
+        ))
+
     def test_partial_provider_failure_does_not_authorize_deletion(self):
         card = {"id": "example", "prefixes": ["23.36.12.0/24"], "domains": ["example.org"]}
         visits = [("example", "example.org", {"example.org"})]
