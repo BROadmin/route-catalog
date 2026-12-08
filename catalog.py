@@ -409,7 +409,7 @@ def row(entry, base):
     )
 
 
-def render_page(template, manifest, region, base, repo):
+def render_page(template, manifest, region, base, repo, alternate=None):
     h = html.escape
     entries = [item for item in visible_cards(manifest["services"]) if item["region"] == region]
     entries.sort(key=lambda item: (item["name"].casefold(), item["slug"]))
@@ -428,11 +428,15 @@ def render_page(template, manifest, region, base, repo):
                     f'href="{base}{group["region"]}/#{group["anchor"]}">{h(group["name"])}</a></p>'
                     for group in manifest["services"] if group["region"] != region
                     for card_id in group.get("members", []) if (member := by_id[card_id])["region"] == region)
-    return template.substitute(base=base, region=region, tabs="".join(tabs), categories=categories, providers=providers, github=github,
+    alternate_link = ''
+    if alternate is not None:
+        text, relative = alternate
+        alternate_link = f'<a class="text-button" href="{h(base + relative, quote=True)}">{h(text)}</a>'
+    return template.substitute(base=base, region=region, tabs="".join(tabs), categories=categories, providers=providers, github=github, alternate=alternate_link,
                                count=len(entries), moved=moved, rows="\n".join(row(item, base) for item in entries))
 
 
-def verify(output):
+def verify(output, *, verified_subdirectory=None):
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     if manifest["version"] != sha256(json_bytes(manifest["services"]))[:16]:
         raise ValueError("Общий манифест не соответствует версии")
@@ -499,13 +503,14 @@ def verify(output):
         if "records" in entry and entry["records"] != counts:
             raise ValueError(f'Счётчики карточки отличаются: {entry["id"]}')
     actual = {file.relative_to(output).as_posix() for file in output.rglob("*")
-              if file.is_file() and file != output / ".git"}
+              if file.is_file() and file != output / ".git"
+              and file.relative_to(output).parts[0] != verified_subdirectory}
     if actual != expected:
         raise ValueError("Состав публикации отличается от манифеста")
     return manifest
 
 
-def build(data_path, output, web, repo=""):
+def build(data_path, output, web, repo="", *, alternate=None):
     data = load_catalog(data_path)
     if repo and not REPOSITORY.fullmatch(repo):
         raise ValueError("Имя GitHub-репозитория должно иметь вид owner/repo")
@@ -523,9 +528,9 @@ def build(data_path, output, web, repo=""):
         template = Template((web / "page.html").read_text(encoding="utf-8"))
         for region in REGIONS:
             (staged / region / "index.html").write_text(
-                render_page(template, manifest, region, "../", repo), encoding="utf-8")
+                render_page(template, manifest, region, "../", repo, alternate), encoding="utf-8")
         (staged / "index.html").write_text(
-            render_page(template, manifest, "foreign", "./", repo), encoding="utf-8")
+            render_page(template, manifest, "foreign", "./", repo, alternate), encoding="utf-8")
         verify(staged)
         os.rename(staged, output)
     return manifest

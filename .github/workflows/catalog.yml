@@ -32,8 +32,8 @@ jobs:
           python-version: "3.11"
       - run: python -m unittest discover -s tests -v
       - run: node --check web/app.js
-      - run: python catalog.py build --output public
-      - run: python catalog.py verify public
+      - run: python app_publication.py build --output public
+      - run: python app_publication.py verify public
       - uses: actions/upload-artifact@v4
         with:
           name: verified-catalog
@@ -72,7 +72,7 @@ jobs:
           python refresh.py --union-batch 80 --output "$RUNNER_TEMP/catalog.json" --report "$RUNNER_TEMP/catalog-review.json"
           if ! cmp -s data/catalog.json "$RUNNER_TEMP/catalog.json"; then
             cp "$RUNNER_TEMP/catalog.json" data/catalog.json
-            python catalog.py build --output "$RUNNER_TEMP/auto-check"
+            python app_publication.py build --output "$RUNNER_TEMP/auto-check"
             git add -- data/catalog.json
             git commit -m "Recheck verified route coverage"
             git push origin HEAD:main
@@ -81,8 +81,8 @@ jobs:
         env:
           CATALOG_REPO: ${{ github.repository }}
         run: |
-          python catalog.py build --output public --repo "$CATALOG_REPO"
-          python catalog.py verify public
+          python app_publication.py build --output public --repo "$CATALOG_REPO"
+          python app_publication.py verify public
           if git ls-remote --exit-code origin refs/heads/catalog-data; then
             git fetch --no-tags origin refs/heads/catalog-data
             git worktree add --detach "$RUNNER_TEMP/catalog-mirror" FETCH_HEAD
@@ -91,13 +91,13 @@ jobs:
             git -C "$RUNNER_TEMP/catalog-mirror" switch --orphan catalog-data
           fi
           rsync -a --checksum --delete --exclude=.git public/ "$RUNNER_TEMP/catalog-mirror/"
-          python catalog.py verify "$RUNNER_TEMP/catalog-mirror"
+          python app_publication.py verify "$RUNNER_TEMP/catalog-mirror"
           git -C "$RUNNER_TEMP/catalog-mirror" -c core.autocrlf=false add --all
           if ! git -C "$RUNNER_TEMP/catalog-mirror" diff --cached --quiet; then
             git -C "$RUNNER_TEMP/catalog-mirror" commit -m "Publish verified route files"
             mkdir "$RUNNER_TEMP/catalog-mirror-tree"
             git -C "$RUNNER_TEMP/catalog-mirror" -c core.autocrlf=false archive HEAD | tar -x -C "$RUNNER_TEMP/catalog-mirror-tree"
-            python catalog.py verify "$RUNNER_TEMP/catalog-mirror-tree"
+            python app_publication.py verify "$RUNNER_TEMP/catalog-mirror-tree"
             git -C "$RUNNER_TEMP/catalog-mirror" push origin HEAD:refs/heads/catalog-data
           fi
       - uses: actions/upload-pages-artifact@v4
