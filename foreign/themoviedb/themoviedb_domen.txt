@@ -1,3 +1,2 @@
 themoviedb.org
-themoviedb.org-media-platformy
 tmdb.org

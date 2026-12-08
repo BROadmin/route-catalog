@@ -1,4 +1,0 @@
-kick.com
-player.stats.live-video.net
-prod.ivs-device-config.live-video.net
-spade-staging.stats.live-video.net

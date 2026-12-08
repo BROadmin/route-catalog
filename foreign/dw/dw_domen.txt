@@ -1,2 +1,8 @@
-deutschewelle.h-cdn.com
+dw-world.com
+dw-world.de
 dw.com
+dw.de
+dwamdstream102.akamaized.net
+dwstream4-lh.akamaihd.net
+radiodownloaddw-a.akamaihd.net
+tvdownloaddw-a.akamaihd.net

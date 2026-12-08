@@ -1,3 +1,4 @@
-account.proton.me
-mail.proton.me
+images.prismic.io
+proton-me.cdn.prismic.io
+proton.me
 protonmail.com

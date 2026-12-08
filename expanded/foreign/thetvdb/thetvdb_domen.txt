@@ -55,7 +55,6 @@ static.vidazoo.com
 sync.cootlogix.com
 sync.kueezrtb.com
 thetvdb.com
-thetvdb.com-media-platformy
 trc.taboola.com
 u.openx.net
 udmserve.net

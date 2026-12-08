@@ -1,1 +1,3 @@
+browser-updater.yandex.net
 komus.ru
+yastatic.net

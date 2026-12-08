@@ -1,2 +1,0 @@
-ldstatic.com
-linux.do

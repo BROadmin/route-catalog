@@ -1,1 +1,9 @@
+appleid.cdn-apple.com
+d3nn82uaxijpm6.cloudfront.net
+dgalywyr863hv.cloudfront.net
+dgtzuqphqg23d.cloudfront.net
+fatmap.com
+o352714.ingest.sentry.io
+strava-app-assets.s3.amazonaws.com
+strava-web-assets.s3.amazonaws.com
 strava.com

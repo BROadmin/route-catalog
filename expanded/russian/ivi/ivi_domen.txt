@@ -1,1 +1,5 @@
-ivi.ru
+gambit-parent.dfs.ivi.ru
+mc.yandex.ru
+rocket.ivi.ru
+solea-parent.dfs.ivi.ru
+thumbs.dfs.ivi.ru

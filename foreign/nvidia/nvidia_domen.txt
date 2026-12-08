@@ -11,9 +11,6 @@ gputechconf.com.tw
 gputechconf.eu
 gputechconf.in
 gputechconf.jp
-hf.co
-hf.space
-huggingface.co
 nvidia.asia
 nvidia.at
 nvidia.be
@@ -34,7 +31,6 @@ nvidia.com.tr
 nvidia.com.tw
 nvidia.com.ua
 nvidia.com.ve
-nvidia.custhelp.com
 nvidia.cz
 nvidia.de
 nvidia.dk

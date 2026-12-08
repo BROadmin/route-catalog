@@ -1,6 +1,0 @@
-api.browser.yandex.com
-api.browser.yandex.ru
-audience.yandex.ru
-beru.ru
-bringly.ru
-news.yandex.ru

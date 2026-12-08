@@ -1,6 +1,2 @@
-poe.com
-poecdn.net
-qr.ae
+qsbr.cf2.quoracdn.net
 quora.com
-quoracdn.net
-www.quora.com.cdn.cloudflare.net

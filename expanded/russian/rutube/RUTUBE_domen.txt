@@ -1,1 +1,14 @@
+api.vigo.one
+cdn.uxfeedback.ru
+fb-cdn.premier.one
+gid.ru
+pic.rtbcdn.ru
+pladform.ru
+river-3-354.rtbcdn.ru
+rutube.com
+rutube.net
 rutube.ru
+rutube.sport
+rutubelist.ru
+static.rtbcdn.ru
+widget-api.uxfeedback.ru

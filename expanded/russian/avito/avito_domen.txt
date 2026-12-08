@@ -1,8 +1,2 @@
-24.auto.ru
-avito.com
 avito.ru
 avito.st
-avito.tech
-newbusiness.auto.ru
-redirect.business.auto.ru
-sso.auto.ru

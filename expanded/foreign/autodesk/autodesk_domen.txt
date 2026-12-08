@@ -1,1 +1,10 @@
+autocad.com
+autodesk.ae
+autodesk.be
 autodesk.com
+autodesk.eu
+autodesk.net
+autodesk360.com
+instructables.com
+tinkercad.com
+web-platform.io

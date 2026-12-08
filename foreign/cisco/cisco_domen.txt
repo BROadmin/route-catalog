@@ -88,7 +88,6 @@ parstream.com
 parstream.net
 parstream.org
 services-exchange.com
-splunk.com
 static-cisco.com
 tail-f.com
 tailf.com

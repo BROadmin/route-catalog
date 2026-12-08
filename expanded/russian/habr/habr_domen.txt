@@ -1,2 +1,13 @@
+cdn.skcrtxr.com
+fonts.googleapis.com
+fonts.gstatic.com
+geektimes.ru
 habr.com
+habr.ru
+habrahabr.ru
 habrastorage.org
+hsto.org
+tmtm.ru
+unpkg.com
+vk.com
+yandex.ru

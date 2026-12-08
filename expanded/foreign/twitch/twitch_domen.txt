@@ -1,1 +1,11 @@
+ext-twitch.tv
+jtvnw.net
+live-video.net
+ttvnw.net
+twitch-shadow.net
+twitch.a2z.com
 twitch.tv
+twitchcdn-shadow.net
+twitchcdn.net
+twitchsvc-staging.tech
+twitchsvc.net

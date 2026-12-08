@@ -1,3 +1,7 @@
+bt.t-ru.org
+bt2.t-ru.org
+bt3.t-ru.org
+bt4.t-ru.org
 maintracker.org
 rutracker.cc
 rutracker.cr
@@ -7,5 +11,5 @@ rutracker.nl
 rutracker.org
 rutracker.ru
 rutracker.wiki
+rutrecker.net
 rutrk.org
-t-ru.org

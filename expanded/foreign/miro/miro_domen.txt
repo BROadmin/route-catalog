@@ -1,2 +1,5 @@
+miro.app
 miro.com
 mirostatic.com
+realtimeboard.com
+static.miro-apps.com

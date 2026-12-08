@@ -1,4 +1,3 @@
 nyaa.land
-nyaa.net
 nyaa.si
 nyaa.tracker.wf

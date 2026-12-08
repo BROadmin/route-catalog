@@ -1,3 +1,13 @@
-imgproxy.cdn-tinkoff.ru
+cdn-tinkoff.ru
+eye.targetads.io
+mc.yandex.ru
+rap.skcrtxr.com
+rosbank.ru
+statad.ru
+t-bank-app.ru
+t-j.ru
+tbank-online.com
 tbank.ru
 tinkoff.ru
+tinkoffinsurance.ru
+top-fwz1.mail.ru

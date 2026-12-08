@@ -1,1 +1,9 @@
-amina.mos.ru
+firebaseinstallations.googleapis.com
+mail.ru
+mos.ru
+my.com
+rustore.ru
+vk-analytics.ru
+yandex.net
+yandex.ru
+yastatic.net

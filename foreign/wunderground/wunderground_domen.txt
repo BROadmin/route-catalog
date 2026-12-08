@@ -1,1 +1,9 @@
+api.amplitude.com
+c2.taboola.com
+cdn.taboola.com
+fonts.googleapis.com
+fonts.gstatic.com
+js-agent.newrelic.com
+s.w-x.co
+weather.com
 wunderground.com

@@ -1,1 +1,6 @@
-envato.com
+account.envato.com
+consent.cookiebot.com
+consentcdn.cookiebot.com
+datadoghq-browser-agent.com
+elements.envato.com
+imgsct.cookiebot.com

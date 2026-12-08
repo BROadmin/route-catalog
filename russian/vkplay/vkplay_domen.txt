@@ -1,1 +1,7 @@
+delivery.consentmanager.net
+mc.yandex.ru
+privacy-cs.mail.ru
+rs.mail.ru
+store.mrgcdn.ru
+trk.mail.ru
 vkplay.ru

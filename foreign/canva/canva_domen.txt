@@ -1,8 +1,8 @@
-affinity-beta.s3.amazonaws.com
-affinity-lessons.s3.amazonaws.com
-affinity.api.serifservices.com
-affinity.studio
 apps.canva-apps.com
+canva.ai
 canva.com
-canvastatus.com
+canva.link
+canva.site
+o13855.ingest.sentry.io
+static.cloudflareinsights.com
 thirdparty-public-apps-media.canva-apps.com

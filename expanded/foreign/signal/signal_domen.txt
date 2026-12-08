@@ -1,1 +1,8 @@
+debuglogs.org
+signal.art
+signal.group
+signal.link
+signal.me
 signal.org
+signal.tube
+whispersystems.org

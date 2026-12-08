@@ -1,1 +1,11 @@
+cdn.cookielaw.org
+cdn.mxpnl.com
+fonts.googleapis.com
+geolocation.onetrust.com
+vb.me
+vbcdn.com
+vbcdn.net
+viber.co
 viber.com
+viber.me
+vibr.me

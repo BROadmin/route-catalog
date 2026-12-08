@@ -1,2 +1,0 @@
-edx-cdn.org
-edx.org

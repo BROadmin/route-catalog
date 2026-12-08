@@ -1,1 +1,5 @@
 2407.pl
+client.crisp.chat
+consent.cookiebot.com
+sentry.tsk.exist.ua
+static.cloudflareinsights.com

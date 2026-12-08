@@ -1,9 +1,8 @@
 cloud.kodik-cdn.com
+cloud.kodik-storage.com
 kodik-add.com
-kodik-storage.com
-kodik.biz
-kodik.cc
 kodik.info
 kodikapi.com
 kodikdb.com
-kodikplayer.com
+st-5cva8vttppvjafpc7jvj.kodik.biz
+wt.kodik.biz

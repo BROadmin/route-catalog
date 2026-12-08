@@ -1,1 +1,9 @@
+fonts.googleapis.com
+fonts.gstatic.com
+mc.yandex.ru
+sentry.lfstrm.tv
+smotreshka.ru
+smotreshka.sequoia-api.lfstrm.tv
+smotreshka.server-img.lfstrm.tv
 smotreshka.tv
+vss3-s3.vod-streams.m9.lfstrm.tv

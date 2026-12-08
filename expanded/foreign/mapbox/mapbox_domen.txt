@@ -1,2 +1,0 @@
-mapbox.cn
-mapbox.com

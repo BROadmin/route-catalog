@@ -1,1 +1,4 @@
+a.allegroimg.com
 allegro.pl
+assets.allegrostatic.com
+ngastatic.com

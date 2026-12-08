@@ -1,7 +1,0 @@
-gamedownloads-rockstargames-com.akamaized.net
-media-rockstargames-com.akamaized.net
-rockstargames.com
-rockstarnorth.com
-rsg.ms
-rsg.sc
-videos-rockstargames-com.akamaized.net

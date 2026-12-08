@@ -1,1 +1,17 @@
+addlive.io
+bitmoji.com
+feelinsonice.com
+sc-cdn.net
+sc-corp.net
+sc-gw.com
+sc-jpl.com
+sc-prod.net
+sc-static.net
+snap-dev.net
+snap.com
+snapads.com
 snapchat.com
+snapkit.com
+snapmap.com
+snapmap.org
+snapmaps.com

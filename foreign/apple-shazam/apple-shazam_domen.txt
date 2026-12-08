@@ -1,4 +1,0 @@
-shazam-insights.cdn-apple.com
-shazam.apple.com
-shazam.cdn-apple.com
-shazam.com

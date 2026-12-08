@@ -1,1 +1,4 @@
 auto.ru
+auto.yandex
+autoru.static-storage.net
+s.avto.ru

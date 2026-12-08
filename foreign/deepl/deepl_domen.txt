@@ -1,1 +1,4 @@
 deepl.com
+linguee.com
+linguee.de
+linguee.ru

@@ -1,3 +1,8 @@
-ad-cdek.ru
+api.cdek.shopping
 cdek.ru
-cdek.shopping
+containers.ad-cdek.ru
+n.cdn.cdek.shopping
+n2.cdn.cdek.shopping
+ssp.ad-cdek.ru
+sync.ad-cdek.ru
+ui-api.ad-cdek.ru

@@ -1,1 +1,9 @@
 bizagi.com
+cdn.cookie-script.com
+fast.wistia.com
+fonts.googleapis.com
+fonts.gstatic.com
+js.driftt.com
+js.zi-scripts.com
+secure.quantserve.com
+tribl.io

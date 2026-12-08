@@ -1,1 +1,6 @@
+beat.vitrinabeat.ru
+mc.yandex.ru
+player.mediavitrina.ru
+static-api.mediavitrina.ru
+tns-counter.ru
 vitrina.tv

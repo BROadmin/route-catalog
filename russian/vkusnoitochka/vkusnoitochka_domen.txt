@@ -1,6 +1,5 @@
 grs.dbankcloud.com
 haproxy.qsrapp.ru
 openlocation-drru.map.dbankcloud.ru
-proxy.mob.maps.yandex.net
 tsms-drru.security.dbankcloud.ru
 vkusnoitochka.ru

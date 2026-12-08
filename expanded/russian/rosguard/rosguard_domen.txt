@@ -1,1 +1,2 @@
+informer.yandex.ru
 rosguard.gov.ru

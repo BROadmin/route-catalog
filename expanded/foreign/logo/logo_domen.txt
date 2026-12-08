@@ -1,1 +1,5 @@
+app.termly.io
+cdn.growthbook.io
 logo.com
+o1329669.ingest.us.sentry.io
+static.cloudflareinsights.com
