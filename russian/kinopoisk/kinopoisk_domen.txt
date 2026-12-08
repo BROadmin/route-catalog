@@ -1,1 +1,6 @@
+browser-updater.yandex.net
+csp.yandex.net
+kinopoisk-ru.clstorage.net
 kinopoisk.ru
+yandex.ru
+yastatic.net

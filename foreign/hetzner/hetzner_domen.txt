@@ -1,3 +1,6 @@
 hetzner.cloud
 hetzner.com
+hetzner.company
 hetzner.de
+your-server.de
+your-storagebox.de

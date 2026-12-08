@@ -1,1 +1,9 @@
+mediawiki.org
+wikibooks.org
+wikidata.org
+wikimedia.org
+wikinews.org
 wikipedia.org
+wikiquote.org
+wikisource.org
+wiktionary.org

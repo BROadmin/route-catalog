@@ -302,33 +302,59 @@
       ],
       "files": {
         "bat": {
-          "bytes": 4433,
+          "bytes": 5049,
           "label": "BAT",
           "path": "foreign/chatgpt/chatgpt.bat",
-          "sha256": "39fd55682bbad34d31908007cd5497b18340dbcb19bb77b3c162c03ed230c233"
+          "sha256": "01bdbc0a3bdf3e4be7eccc886138f7ae0cc0b2d640ba5eb0feb6a30816d9a1f5"
         },
         "domains": {
-          "bytes": 12,
+          "bytes": 475,
           "label": "Домены TXT",
           "path": "foreign/chatgpt/chatgpt_domen.txt",
-          "sha256": "fcf0ced4cf30e52df70f34614e5ea7e710b79e4c1d13d2c64021e5cf72838bc7"
+          "sha256": "23bf45f37ce489dbf130884da0d710f74b4b736f9cfedc98a44cb1b4eaa2de3f"
         },
         "ip": {
-          "bytes": 1384,
+          "bytes": 1580,
           "label": "IP-сети TXT",
           "path": "foreign/chatgpt/chatgpt_ip.txt",
-          "sha256": "b7c7019c1d65ed571763b4964ee80872e3772d2644dd7861d6f924b4e3e861aa"
+          "sha256": "882250890d1cef82cd28c772e2446ecce282f5c582f3f36794ce8c32a3ad645c"
         }
       },
       "hosts": [
-        "chatgpt.com"
+        "ab.chatgpt.com",
+        "api.openai.com",
+        "arena.openai.com",
+        "auth.openai.com",
+        "auth0.openai.com",
+        "browser-intake-datadoghq.com",
+        "cdn.oaistatic.com",
+        "cdn.openaimerge.com",
+        "chat.com",
+        "chat.openai.com",
+        "chatgpt.com",
+        "chatgpt.livekit.cloud",
+        "crixet.com",
+        "featureassets.org",
+        "featuregates.org",
+        "files.oaiusercontent.com",
+        "gpt3-openai.com",
+        "ns1.cloudflare.net",
+        "oaistatic.com",
+        "openai.com",
+        "openai.fund",
+        "openai.org",
+        "openaiapi-site.azureedge.net",
+        "prodregistryv2.org",
+        "production-openaicom-storage.azureedge.net",
+        "sora.com",
+        "statsigapi.net"
       ],
       "id": "chatgpt",
       "name": "ChatGPT (OpenAI)",
       "records": {
-        "bat": 85,
-        "domains": 1,
-        "ipv4": 85,
+        "bat": 97,
+        "domains": 27,
+        "ipv4": 97,
         "ipv6": 0
       },
       "region": "foreign",
@@ -340,9 +366,19 @@
           "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/ChatGPT%28OpenAI%29/ChatGPT%28OpenAI%29_0.0.6.bat"
         },
         {
+          "provider": "rockblack",
+          "sha256": "57367698a4583fb507db8fc0d399834bcc76a71b5a2d50679481d79c663ce8db",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/ChatGPT%28OpenAI%29/ChatGPT_domain"
+        },
+        {
           "provider": "impdomain",
           "sha256": "9f238e1cc3b7637f4069ce838890c25a74de0e800d9368c49b551bf91bc5b472",
           "url": "https://impdomain.com/api/v1/services/chatgpt.com/data/cidr4"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "171140fba4fc25f1b137656cda7dd7f82f963b7d96354c2f5de7a7d1264659c4",
+          "url": "https://impdomain.com/api/v1/services/chatgpt.com/data/domains"
         }
       ],
       "updated": "2026-12-08"
@@ -365,10 +401,10 @@
           "sha256": "e2f0c05a65866d6fb4bfa9a4482e9344dd27a535efe40a573e039141c38e30d1"
         },
         "domains": {
-          "bytes": 10,
+          "bytes": 444,
           "label": "Домены TXT",
           "path": "foreign/claude/claude_domen.txt",
-          "sha256": "7ea97dcf861f61065b9bdadea01741c1537b798f1cd174c057c4c3f58f05f3e0"
+          "sha256": "6b15a7bd6c38c235e900c1f7aa9144894c1dbc15538966d48dd9dd85c4c3a65b"
         },
         "ip": {
           "bytes": 3102,
@@ -378,13 +414,39 @@
         }
       },
       "hosts": [
-        "claude.ai"
+        "anthropic.com",
+        "cdn.prod.website-files.com",
+        "clau.de",
+        "claude.ai",
+        "claude.app",
+        "claude.com",
+        "claude.new",
+        "claude.site",
+        "claudemcpclient.com",
+        "claudemcpcontent.com",
+        "claudepages.dev",
+        "claudestudio.com",
+        "claudeusercontent.com",
+        "cloudfront.net",
+        "googleapis.com",
+        "googletagmanager.com",
+        "gstatic.com",
+        "hubspotonwebflow.com",
+        "intellimize.co",
+        "intercom.io",
+        "modelcontextprotocol.com",
+        "modelcontextprotocol.io",
+        "modelcontextprotocol.net",
+        "modelcontextprotocol.org",
+        "segment.com",
+        "sentry.io",
+        "youtube.com"
       ],
       "id": "claude",
       "name": "Claude",
       "records": {
         "bat": 194,
-        "domains": 1,
+        "domains": 27,
         "ipv4": 194,
         "ipv6": 0
       },
@@ -410,11 +472,6 @@
           "provider": "impdomain",
           "sha256": "281960367e1d2f1834faa992b0792c03925ed65677aee158f1022627fc92db11",
           "url": "https://impdomain.com/api/v1/services/claude.ai/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "849792d4a26755ba36bf071d0deedd8d9a208d96f47286ab1ad43571bad56794",
-          "url": "https://impdomain.com/services/claude.ai"
         }
       ],
       "updated": "2026-12-08"
@@ -616,10 +673,10 @@
           "sha256": "5df7ff0f211bf062019f942135ee4550dc393a968e455920eba72c1a3ecaf2ce"
         },
         "domains": {
-          "bytes": 13,
+          "bytes": 6902,
           "label": "Домены TXT",
           "path": "foreign/facebook/facebook_domen.txt",
-          "sha256": "225237d2d8c627dc83a0428da3c8b86105beee81163a01eeaa03d547ca7cabc2"
+          "sha256": "5c6cd4523da09c8c9cbe832caca1a66de73bc925ae1596f42b7a7d6df3b3648b"
         },
         "ip": {
           "bytes": 1730,
@@ -629,13 +686,449 @@
         }
       },
       "hosts": [
-        "facebook.com"
+        "aboutfacebook.com",
+        "accessfacebookfromschool.com",
+        "accountkit.com",
+        "acebooik.com",
+        "acebook.com",
+        "advancediddetection.com",
+        "askfacebook.net",
+        "askfacebook.org",
+        "atdmt2.com",
+        "atlasdmt.com",
+        "atlasonepoint.com",
+        "atscaleconference.com",
+        "botorch.org",
+        "buck.build",
+        "buckbuild.com",
+        "buyingfacebooklikes.com",
+        "careersatfb.com",
+        "celebgramme.com",
+        "china-facebook.com",
+        "click-url.com",
+        "como-hackearfacebook.com",
+        "componentkit.org",
+        "crowdtangle.com",
+        "dacebook.com",
+        "dlfacebook.com",
+        "dotfacebook.com",
+        "dotfacebook.net",
+        "draftjs.org",
+        "expresswifi.com",
+        "f8.com",
+        "faacebok.com",
+        "faacebook.com",
+        "faasbook.com",
+        "facbebook.com",
+        "facbeok.com",
+        "facboo.com",
+        "facbook.com",
+        "facbool.com",
+        "facboox.com",
+        "faccebook.com",
+        "faccebookk.com",
+        "facdbook.com",
+        "facdebook.com",
+        "face-book.com",
+        "faceabook.com",
+        "facebboc.com",
+        "facebbook.com",
+        "facebboook.com",
+        "facebcook.com",
+        "facebdok.com",
+        "facebgook.com",
+        "facebhook.com",
+        "facebkkk.com",
+        "facebo-ok.com",
+        "faceboak.com",
+        "facebock.com",
+        "facebocke.com",
+        "facebof.com",
+        "faceboik.com",
+        "facebok.com",
+        "facebokbook.com",
+        "facebokc.com",
+        "facebokk.com",
+        "facebokok.com",
+        "faceboks.com",
+        "facebol.com",
+        "facebolk.com",
+        "facebomok.com",
+        "faceboo.com",
+        "facebooa.com",
+        "faceboob.com",
+        "faceboobok.com",
+        "facebooc.com",
+        "faceboock.com",
+        "facebood.com",
+        "facebooe.com",
+        "faceboof.com",
+        "facebooi.com",
+        "facebooik.com",
+        "facebooik.org",
+        "facebooj.com",
+        "facebook-corp.com",
+        "facebook-covid-19.com",
+        "facebook-ebook.com",
+        "facebook-forum.com",
+        "facebook-hardware.com",
+        "facebook-inc.com",
+        "facebook-login.com",
+        "facebook-newsroom.com",
+        "facebook-newsroom.org",
+        "facebook-pmdcenter.com",
+        "facebook-pmdcenter.net",
+        "facebook-pmdcenter.org",
+        "facebook-privacy.com",
+        "facebook-program.com",
+        "facebook-studio.com",
+        "facebook-support.org",
+        "facebook-texas-holdem.com",
+        "facebook-texas-holdem.net",
+        "facebook.br",
+        "facebook.ca",
+        "facebook.cc",
+        "facebook.com",
+        "facebook.design",
+        "facebook.hu",
+        "facebook.in",
+        "facebook.net",
+        "facebook.nl",
+        "facebook.org",
+        "facebook.se",
+        "facebook.shop",
+        "facebook.tv",
+        "facebook.us",
+        "facebook.wang",
+        "facebook123.org",
+        "facebook30.com",
+        "facebook30.net",
+        "facebook30.org",
+        "facebook4business.com",
+        "facebookads.com",
+        "facebookadvertisingsecrets.com",
+        "facebookappcenter.info",
+        "facebookappcenter.net",
+        "facebookappcenter.org",
+        "facebookatschool.com",
+        "facebookawards.com",
+        "facebookblueprint.net",
+        "facebookbrand.com",
+        "facebookbrand.net",
+        "facebookcanadianelectionintegrityinitiative.com",
+        "facebookcareer.com",
+        "facebookcheats.com",
+        "facebookck.com",
+        "facebookclub.com",
+        "facebookcom.com",
+        "facebookconnect.com",
+        "facebookconsultant.org",
+        "facebookcoronavirus.com",
+        "facebookcovers.org",
+        "facebookcredits.info",
+        "facebookdating.net",
+        "facebookdevelopergarage.com",
+        "facebookdusexe.org",
+        "facebookemail.com",
+        "facebookenespanol.com",
+        "facebookexchange.com",
+        "facebookexchange.net",
+        "facebookfacebook.com",
+        "facebookflow.com",
+        "facebookgames.com",
+        "facebookgraphsearch.com",
+        "facebookgraphsearch.info",
+        "facebookgroups.com",
+        "facebookhome.cc",
+        "facebookhome.com",
+        "facebookhome.info",
+        "facebookhub.com",
+        "facebooki.com",
+        "facebookinc.com",
+        "facebookland.com",
+        "facebooklikeexchange.com",
+        "facebooklive.com",
+        "facebooklivestaging.net",
+        "facebooklivestaging.org",
+        "facebooklogin.com",
+        "facebooklogin.info",
+        "facebookloginhelp.net",
+        "facebooklogs.com",
+        "facebookmail.com",
+        "facebookmail.tv",
+        "facebookmanager.info",
+        "facebookmarketing.info",
+        "facebookmarketingpartner.com",
+        "facebookmarketingpartners.com",
+        "facebookmobile.com",
+        "facebookmsn.com",
+        "facebooknews.com",
+        "facebooknfl.com",
+        "facebooknude.com",
+        "facebookofsex.com",
+        "facebookook.com",
+        "facebookpaper.com",
+        "facebookpay.com",
+        "facebookphonenumber.net",
+        "facebookphoto.com",
+        "facebookphotos.com",
+        "facebookpmdcenter.com",
+        "facebookpoke.net",
+        "facebookpoke.org",
+        "facebookpoker.info",
+        "facebookpokerchips.info",
+        "facebookporn.net",
+        "facebookporn.org",
+        "facebookporno.net",
+        "facebookportal.com",
+        "facebooks.com",
+        "facebooksafety.com",
+        "facebooksecurity.net",
+        "facebookshop.com",
+        "facebooksignup.net",
+        "facebooksite.net",
+        "facebookstories.com",
+        "facebookstudios.net",
+        "facebookstudios.org",
+        "facebooksupplier.com",
+        "facebooksuppliers.com",
+        "facebookswagemea.com",
+        "facebookswagstore.com",
+        "facebooksz.com",
+        "facebookthreads.net",
+        "facebooktv.net",
+        "facebooktv.org",
+        "facebookvacation.com",
+        "facebookw.com",
+        "facebookwork.com",
+        "facebookworld.com",
+        "facebool.com",
+        "facebool.info",
+        "facebooll.com",
+        "faceboom.com",
+        "faceboon.com",
+        "faceboonk.com",
+        "faceboooik.com",
+        "faceboook.com",
+        "faceboop.com",
+        "faceboot.com",
+        "faceboox.com",
+        "facebopk.com",
+        "facebpook.com",
+        "facebuk.com",
+        "facebuok.com",
+        "facebvook.com",
+        "facebyook.com",
+        "facebzook.com",
+        "facecbgook.com",
+        "facecbook.com",
+        "facecbook.org",
+        "facecook.com",
+        "facecook.org",
+        "facedbook.com",
+        "faceebok.com",
+        "faceebook.com",
+        "faceebot.com",
+        "facegbok.com",
+        "facegbook.com",
+        "faceobk.com",
+        "faceobok.com",
+        "faceobook.com",
+        "faceook.com",
+        "facerbooik.com",
+        "facerbook.com",
+        "facesbooc.com",
+        "facesounds.com",
+        "facetook.com",
+        "facevbook.com",
+        "facewbook.co",
+        "facewook.com",
+        "facfacebook.com",
+        "facfebook.com",
+        "faciometrics.com",
+        "fackebook.com",
+        "facnbook.com",
+        "facrbook.com",
+        "facvebook.com",
+        "facwebook.com",
+        "facxebook.com",
+        "fadebook.com",
+        "faebok.com",
+        "faebook.com",
+        "faebookc.com",
+        "faeboook.com",
+        "faecebok.com",
+        "faesebook.com",
+        "fafacebook.com",
+        "faicbooc.com",
+        "fasebokk.com",
+        "fasebook.com",
+        "faseboox.com",
+        "fasttext.cc",
+        "favebook.com",
+        "faycbok.com",
+        "fb.careers",
+        "fb.com",
+        "fb.gg",
+        "fb.me",
+        "fb.watch",
+        "fbacebook.com",
+        "fbbmarket.com",
+        "fbboostyourbusiness.com",
+        "fbcdn-a.akamaihd.net",
+        "fbcdn.com",
+        "fbcdn.net",
+        "fbf8.com",
+        "fbfeedback.com",
+        "fbhome.com",
+        "fbidb.io",
+        "fbinc.com",
+        "fbinfer.com",
+        "fbinnovation.com",
+        "fblitho.com",
+        "fbmarketing.com",
+        "fbredex.com",
+        "fbreg.com",
+        "fbrell.com",
+        "fbrpms.com",
+        "fbsbx.com",
+        "fbsbx.net",
+        "fbsupport-covid.net",
+        "fbthirdpartypixel.com",
+        "fbthirdpartypixel.net",
+        "fbthirdpartypixel.org",
+        "fburl.com",
+        "fbwat.ch",
+        "fbworkmail.com",
+        "fcacebook.com",
+        "fcaebook.com",
+        "fcebook.com",
+        "fcebookk.com",
+        "fcfacebook.com",
+        "fdacebook.info",
+        "feacboo.com",
+        "feacbook.com",
+        "feacbooke.com",
+        "feacebook.com",
+        "fecbbok.com",
+        "fecbooc.com",
+        "fecbook.com",
+        "feceboock.com",
+        "fecebook.net",
+        "feceboox.com",
+        "fececbook.com",
+        "feook.com",
+        "ferabook.com",
+        "fescebook.com",
+        "fesebook.com",
+        "ffacebook.com",
+        "fgacebook.com",
+        "ficeboock.com",
+        "flow.dev",
+        "flow.org",
+        "flowtype.org",
+        "fmcebook.com",
+        "fnacebook.com",
+        "fosebook.com",
+        "fpacebook.com",
+        "fqcebook.com",
+        "fracebook.com",
+        "freeb.com",
+        "freebasics.com",
+        "freebasics.net",
+        "freebs.com",
+        "freefacebook.com",
+        "freefacebook.net",
+        "freefacebookads.net",
+        "freefblikes.com",
+        "freindfeed.com",
+        "frescolib.org",
+        "friendbook.info",
+        "friendfed.com",
+        "friendfeed-api.com",
+        "friendfeed-media.com",
+        "friendfeed.com",
+        "friendfeedmedia.com",
+        "fsacebok.com",
+        "fscebook.com",
+        "fundraisingwithfacebook.com",
+        "funnyfacebook.org",
+        "futureofbusinesssurvey.org",
+        "gacebook.com",
+        "gameroom.com",
+        "gfacecbook.com",
+        "groups.com",
+        "hackerfacebook.com",
+        "hackfacebook.com",
+        "hackfacebookid.com",
+        "hacklang.org",
+        "hhvm.com",
+        "hifacebook.info",
+        "howtohackfacebook-account.com",
+        "hsfacebook.com",
+        "httpfacebook.com",
+        "httpsfacebook.com",
+        "httpwwwfacebook.com",
+        "i.org",
+        "internet.org",
+        "klik.me",
+        "liverail.com",
+        "liverail.tv",
+        "login-account.net",
+        "makeitopen.com",
+        "markzuckerberg.com",
+        "mcrouter.net",
+        "mcrouter.org",
+        "messengerdevelopers.com",
+        "midentsolutions.com",
+        "mobilefacebook.com",
+        "moneywithfacebook.com",
+        "myfbfans.com",
+        "newsfeed.com",
+        "nextstop.com",
+        "ogp.me",
+        "online-deals.net",
+        "opencreate.org",
+        "opengraphprotocol.com",
+        "opengraphprotocol.org",
+        "parse.com",
+        "pyrobot.org",
+        "reachtheworldonfacebook.com",
+        "react.com",
+        "reactjs.com",
+        "reactjs.org",
+        "recoiljs.org",
+        "redkix.com",
+        "rocksdb.com",
+        "rocksdb.net",
+        "rocksdb.org",
+        "shopfacebook.com",
+        "sportsfacebook.com",
+        "sportstream.com",
+        "supportfacebook.com",
+        "terragraph.com",
+        "thefacebook.com",
+        "thefacebook.net",
+        "thefind.com",
+        "toplayerserver.com",
+        "viewpointsfromfacebook.com",
+        "whyfacebook.com",
+        "workplace.com",
+        "workplaceusecases.com",
+        "worldhack.com",
+        "www-facebook.com",
+        "wwwfacebok.com",
+        "wwwfacebook.com",
+        "wwwmfacebook.com",
+        "yogalayout.com",
+        "zuckerberg.com",
+        "zuckerberg.net"
       ],
       "id": "facebook",
       "name": "Facebook",
       "records": {
         "bat": 113,
-        "domains": 1,
+        "domains": 437,
         "ipv4": 113,
         "ipv6": 0
       },
@@ -656,11 +1149,6 @@
           "provider": "impdomain",
           "sha256": "4aef78d6a0a628111960f5b04cd8d701878a061b59a74882adc3fde0a0a72b05",
           "url": "https://impdomain.com/api/v1/services/facebook.com/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "222de58eea79f79327e3987e730a45417aa806af294a657863d16ac48ed2f418",
-          "url": "https://impdomain.com/services/facebook.com"
         }
       ],
       "updated": "2026-12-08"
@@ -865,34 +1353,35 @@
       ],
       "files": {
         "bat": {
-          "bytes": 1211,
+          "bytes": 1725,
           "label": "BAT",
           "path": "foreign/grok/grok.bat",
-          "sha256": "7b8812671d175401acb6694c30c9da975f76c6045c975f81f86acf3f46f53490"
+          "sha256": "f966523f8cc9fb77bf7d417467b5849d21dc098482af2bf0ed541490f07dfb2a"
         },
         "domains": {
-          "bytes": 14,
+          "bytes": 29,
           "label": "Домены TXT",
           "path": "foreign/grok/grok_domen.txt",
-          "sha256": "a390d58d68bf1c2c06084a9e9cc3fa85627547680eb7e940e9a2d4e463062ad5"
+          "sha256": "646fc86cc3788682d8629bb2082c764cd780984fbd1974a8a8a73f33b58a31cd"
         },
         "ip": {
-          "bytes": 367,
+          "bytes": 523,
           "label": "IP-сети TXT",
           "path": "foreign/grok/grok_ip.txt",
-          "sha256": "5fdf2bb5581aa51e7a2075d8907bb104eb7864087b1a3ae943aead60bb7888a5"
+          "sha256": "6cf143bede5de26628b683e64ddeae55f2d3a80af91ca0fbeec3d3aa9d980e03"
         }
       },
       "hosts": [
         "grok.com",
+        "grokipedia.com",
         "x.ai"
       ],
       "id": "service-grok",
       "name": "Grok",
       "records": {
-        "bat": 24,
-        "domains": 2,
-        "ipv4": 24,
+        "bat": 34,
+        "domains": 3,
+        "ipv4": 34,
         "ipv6": 0
       },
       "region": "foreign",
@@ -912,11 +1401,6 @@
           "provider": "impdomain",
           "sha256": "6dd35a136d2c4bc4aa83083f9563794adb0481a09b7233efe014aef1ef3c8f01",
           "url": "https://impdomain.com/api/v1/services/grok.com/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "050e2725fc97ede198285cbeda176a6088a8be1e82e3b3a79c1206e45b9b388a",
-          "url": "https://impdomain.com/services/grok.com"
         }
       ],
       "updated": "2026-12-08"
@@ -933,35 +1417,38 @@
       ],
       "files": {
         "bat": {
-          "bytes": 4516,
+          "bytes": 4724,
           "label": "BAT",
           "path": "foreign/hetzner/hetzner.bat",
-          "sha256": "ba6e80be55c974095a57d006d8dad3af874d0a86b5dd2d4acb7b1c203ad3620d"
+          "sha256": "b937d017c8db976a00b08efbf797e40e90107f3e8073d5f0011f73b5a111dd67"
         },
         "domains": {
-          "bytes": 37,
+          "bytes": 87,
           "label": "Домены TXT",
           "path": "foreign/hetzner/hetzner_domen.txt",
-          "sha256": "bdccfa713c5e18fdff3a141efa2755c01a9b6a6aa0838e869c1738d04f88a112"
+          "sha256": "eea2e6b9f096e8d07b93b362d876d4b47c0d284b47b46629ef0a9a0a0d7b0db7"
         },
         "ip": {
-          "bytes": 1368,
+          "bytes": 1436,
           "label": "IP-сети TXT",
           "path": "foreign/hetzner/hetzner_ip.txt",
-          "sha256": "036b05f4198def0a66e35c04fed578dc745c03b8ce395a52e8c8a714f4131808"
+          "sha256": "c8221a34a782ffe5a80f1335da1bc8ccd2941eefe9ca0afbe8d27212628597dc"
         }
       },
       "hosts": [
         "hetzner.cloud",
         "hetzner.com",
-        "hetzner.de"
+        "hetzner.company",
+        "hetzner.de",
+        "your-server.de",
+        "your-storagebox.de"
       ],
       "id": "service-hetzner",
       "name": "Hetzner",
       "records": {
-        "bat": 92,
-        "domains": 3,
-        "ipv4": 92,
+        "bat": 96,
+        "domains": 6,
+        "ipv4": 96,
         "ipv6": 0
       },
       "region": "foreign",
@@ -981,11 +1468,6 @@
           "provider": "impdomain",
           "sha256": "2e2cf46e2a1be471765ced1f4817f8266dcaf293c63a28bb122faac5975e05cb",
           "url": "https://impdomain.com/api/v1/services/hetzner.com/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "600500b60db71b03b0b26ff3dbffa13f9077709fa7de817b26231a3746574afd",
-          "url": "https://impdomain.com/services/hetzner.com"
         }
       ],
       "updated": "2026-12-08"
@@ -1008,10 +1490,10 @@
           "sha256": "edd729699028ae7458d8afd2bae8983e56082ab27d719f450832bc43bcabdb69"
         },
         "domains": {
-          "bytes": 14,
+          "bytes": 6344,
           "label": "Домены TXT",
           "path": "foreign/instagram/instagram_domen.txt",
-          "sha256": "6b599d839a95b821183711e89f4851a1403f2d313afcb1fdc12b58e5a1f7716a"
+          "sha256": "b8039348a77e335d8c88db67ddc0b3bcf9cbb5b12df90300646cf4d1e43b00cf"
         },
         "ip": {
           "bytes": 1633,
@@ -1021,13 +1503,410 @@
         }
       },
       "hosts": [
-        "instagram.com"
+        "aboutfacebook.com",
+        "accessfacebookfromschool.com",
+        "acebooik.com",
+        "acebook.com",
+        "advancediddetection.com",
+        "akamaihd.net",
+        "askfacebook.net",
+        "askfacebook.org",
+        "atdmt2.com",
+        "atlasdmt.com",
+        "atlasonepoint.com",
+        "buyingfacebooklikes.com",
+        "careersatfb.com",
+        "cdninstagram.com",
+        "celebgramme.com",
+        "china-facebook.com",
+        "click-url.com",
+        "como-hackearfacebook.com",
+        "crowdtangle.com",
+        "dacebook.com",
+        "dlfacebook.com",
+        "dotfacebook.com",
+        "dotfacebook.net",
+        "expresswifi.com",
+        "faacebok.com",
+        "faacebook.com",
+        "faasbook.com",
+        "facbebook.com",
+        "facbeok.com",
+        "facboo.com",
+        "facbook.com",
+        "facbool.com",
+        "facboox.com",
+        "faccebook.com",
+        "faccebookk.com",
+        "facdbook.com",
+        "facdebook.com",
+        "face-book.com",
+        "faceabook.com",
+        "facebboc.com",
+        "facebbook.com",
+        "facebboook.com",
+        "facebcook.com",
+        "facebdok.com",
+        "facebgook.com",
+        "facebhook.com",
+        "facebkkk.com",
+        "facebo-ok.com",
+        "faceboak.com",
+        "facebock.com",
+        "facebocke.com",
+        "facebof.com",
+        "faceboik.com",
+        "facebok.com",
+        "facebokbook.com",
+        "facebokc.com",
+        "facebokk.com",
+        "facebokok.com",
+        "faceboks.com",
+        "facebol.com",
+        "facebolk.com",
+        "facebomok.com",
+        "faceboo.com",
+        "facebooa.com",
+        "faceboob.com",
+        "faceboobok.com",
+        "facebooc.com",
+        "faceboock.com",
+        "facebood.com",
+        "facebooe.com",
+        "faceboof.com",
+        "facebooi.com",
+        "facebooik.com",
+        "facebooik.org",
+        "facebooj.com",
+        "facebook-corp.com",
+        "facebook-covid-19.com",
+        "facebook-ebook.com",
+        "facebook-forum.com",
+        "facebook-hardware.com",
+        "facebook-inc.com",
+        "facebook-login.com",
+        "facebook-newsroom.com",
+        "facebook-newsroom.org",
+        "facebook-pmdcenter.com",
+        "facebook-pmdcenter.net",
+        "facebook-pmdcenter.org",
+        "facebook-privacy.com",
+        "facebook-program.com",
+        "facebook-studio.com",
+        "facebook-support.org",
+        "facebook-texas-holdem.com",
+        "facebook-texas-holdem.net",
+        "facebook.br",
+        "facebook.ca",
+        "facebook.cc",
+        "facebook.com",
+        "facebook.design",
+        "facebook.hu",
+        "facebook.in",
+        "facebook.net",
+        "facebook.nl",
+        "facebook.org",
+        "facebook.se",
+        "facebook.shop",
+        "facebook.tv",
+        "facebook.us",
+        "facebook.wang",
+        "facebook123.org",
+        "facebook30.com",
+        "facebook30.net",
+        "facebook30.org",
+        "facebook4business.com",
+        "facebookads.com",
+        "facebookadvertisingsecrets.com",
+        "facebookatschool.com",
+        "facebookawards.com",
+        "facebookblueprint.net",
+        "facebookbrand.com",
+        "facebookbrand.net",
+        "facebookcanadianelectionintegrityinitiative.com",
+        "facebookcareer.com",
+        "facebookcheats.com",
+        "facebookck.com",
+        "facebookclub.com",
+        "facebookcom.com",
+        "facebookconsultant.org",
+        "facebookcoronavirus.com",
+        "facebookcovers.org",
+        "facebookcredits.info",
+        "facebookdating.net",
+        "facebookdusexe.org",
+        "facebookemail.com",
+        "facebookenespanol.com",
+        "facebookexchange.com",
+        "facebookexchange.net",
+        "facebookfacebook.com",
+        "facebookflow.com",
+        "facebookgames.com",
+        "facebookgraphsearch.com",
+        "facebookgraphsearch.info",
+        "facebookgroups.com",
+        "facebookhome.cc",
+        "facebookhome.com",
+        "facebookhome.info",
+        "facebookhub.com",
+        "facebooki.com",
+        "facebookinc.com",
+        "facebookland.com",
+        "facebooklikeexchange.com",
+        "facebooklive.com",
+        "facebooklivestaging.net",
+        "facebooklivestaging.org",
+        "facebooklogin.com",
+        "facebooklogin.info",
+        "facebookloginhelp.net",
+        "facebooklogs.com",
+        "facebookmail.com",
+        "facebookmail.tv",
+        "facebookmanager.info",
+        "facebookmarketing.info",
+        "facebookmarketingpartner.com",
+        "facebookmarketingpartners.com",
+        "facebookmobile.com",
+        "facebookmsn.com",
+        "facebooknews.com",
+        "facebooknfl.com",
+        "facebooknude.com",
+        "facebookofsex.com",
+        "facebookook.com",
+        "facebookpaper.com",
+        "facebookpay.com",
+        "facebookphonenumber.net",
+        "facebookphoto.com",
+        "facebookphotos.com",
+        "facebookpmdcenter.com",
+        "facebookpoke.net",
+        "facebookpoke.org",
+        "facebookpoker.info",
+        "facebookpokerchips.info",
+        "facebookporn.net",
+        "facebookporn.org",
+        "facebookporno.net",
+        "facebookportal.com",
+        "facebooks.com",
+        "facebooksafety.com",
+        "facebooksecurity.net",
+        "facebookshop.com",
+        "facebooksignup.net",
+        "facebooksite.net",
+        "facebookstories.com",
+        "facebookstudios.net",
+        "facebookstudios.org",
+        "facebooksupplier.com",
+        "facebooksuppliers.com",
+        "facebookswagemea.com",
+        "facebookswagstore.com",
+        "facebooksz.com",
+        "facebookthreads.net",
+        "facebooktv.net",
+        "facebooktv.org",
+        "facebookvacation.com",
+        "facebookw.com",
+        "facebookwork.com",
+        "facebookworld.com",
+        "facebool.com",
+        "facebool.info",
+        "facebooll.com",
+        "faceboom.com",
+        "faceboon.com",
+        "faceboonk.com",
+        "faceboooik.com",
+        "faceboook.com",
+        "faceboop.com",
+        "faceboot.com",
+        "faceboox.com",
+        "facebopk.com",
+        "facebpook.com",
+        "facebuk.com",
+        "facebuok.com",
+        "facebvook.com",
+        "facebyook.com",
+        "facebzook.com",
+        "facecbgook.com",
+        "facecbook.com",
+        "facecbook.org",
+        "facecook.com",
+        "facecook.org",
+        "facedbook.com",
+        "faceebok.com",
+        "faceebook.com",
+        "faceebot.com",
+        "facegbok.com",
+        "facegbook.com",
+        "faceobk.com",
+        "faceobok.com",
+        "faceobook.com",
+        "faceook.com",
+        "facerbooik.com",
+        "facerbook.com",
+        "facesbooc.com",
+        "facesounds.com",
+        "facetook.com",
+        "facevbook.com",
+        "facewbook.co",
+        "facewook.com",
+        "facfacebook.com",
+        "facfebook.com",
+        "fackebook.com",
+        "facnbook.com",
+        "facrbook.com",
+        "facvebook.com",
+        "facwebook.com",
+        "facxebook.com",
+        "fadebook.com",
+        "faebok.com",
+        "faebook.com",
+        "faebookc.com",
+        "faeboook.com",
+        "faecebok.com",
+        "faesebook.com",
+        "fafacebook.com",
+        "faicbooc.com",
+        "fasebokk.com",
+        "fasebook.com",
+        "faseboox.com",
+        "favebook.com",
+        "faycbok.com",
+        "fb.careers",
+        "fb.com",
+        "fb.gg",
+        "fb.me",
+        "fb.watch",
+        "fbacebook.com",
+        "fbbmarket.com",
+        "fbboostyourbusiness.com",
+        "fbcdn.com",
+        "fbcdn.net",
+        "fbfeedback.com",
+        "fbhome.com",
+        "fbidb.io",
+        "fbinc.com",
+        "fbinnovation.com",
+        "fbmarketing.com",
+        "fbreg.com",
+        "fbrpms.com",
+        "fbsbx.com",
+        "fbsbx.net",
+        "fbsupport-covid.net",
+        "fbthirdpartypixel.com",
+        "fbthirdpartypixel.net",
+        "fbthirdpartypixel.org",
+        "fburl.com",
+        "fbwat.ch",
+        "fbworkmail.com",
+        "fcacebook.com",
+        "fcaebook.com",
+        "fcebook.com",
+        "fcebookk.com",
+        "fcfacebook.com",
+        "fdacebook.info",
+        "feacboo.com",
+        "feacbook.com",
+        "feacbooke.com",
+        "feacebook.com",
+        "fecbbok.com",
+        "fecbooc.com",
+        "fecbook.com",
+        "feceboock.com",
+        "fecebook.net",
+        "feceboox.com",
+        "fececbook.com",
+        "feook.com",
+        "ferabook.com",
+        "fescebook.com",
+        "fesebook.com",
+        "ffacebook.com",
+        "fgacebook.com",
+        "ficeboock.com",
+        "fmcebook.com",
+        "fnacebook.com",
+        "fosebook.com",
+        "fpacebook.com",
+        "fqcebook.com",
+        "fracebook.com",
+        "freeb.com",
+        "freebasics.com",
+        "freebasics.net",
+        "freebs.com",
+        "freefacebook.com",
+        "freefacebook.net",
+        "freefacebookads.net",
+        "freefblikes.com",
+        "freindfeed.com",
+        "friendbook.info",
+        "friendfed.com",
+        "friendfeed-api.com",
+        "friendfeed-media.com",
+        "friendfeed.com",
+        "friendfeedmedia.com",
+        "fsacebok.com",
+        "fscebook.com",
+        "fundraisingwithfacebook.com",
+        "funnyfacebook.org",
+        "futureofbusinesssurvey.org",
+        "gacebook.com",
+        "gameroom.com",
+        "gfacecbook.com",
+        "groups.com",
+        "hackerfacebook.com",
+        "hackfacebook.com",
+        "hackfacebookid.com",
+        "hifacebook.info",
+        "howtohackfacebook-account.com",
+        "hsfacebook.com",
+        "httpfacebook.com",
+        "httpsfacebook.com",
+        "httpwwwfacebook.com",
+        "i.org",
+        "instagram.com",
+        "instagramstatic.com",
+        "internet.org",
+        "klik.me",
+        "liverail.com",
+        "liverail.tv",
+        "login-account.net",
+        "markzuckerberg.com",
+        "midentsolutions.com",
+        "mobilefacebook.com",
+        "moneywithfacebook.com",
+        "myfbfans.com",
+        "newsfeed.com",
+        "nextstop.com",
+        "online-deals.net",
+        "opencreate.org",
+        "reachtheworldonfacebook.com",
+        "redkix.com",
+        "rocksdb.org",
+        "shopfacebook.com",
+        "sportsfacebook.com",
+        "sportstream.com",
+        "supportfacebook.com",
+        "terragraph.com",
+        "thefacebook.com",
+        "thefacebook.net",
+        "thefind.com",
+        "toplayerserver.com",
+        "viewpointsfromfacebook.com",
+        "whyfacebook.com",
+        "workplace.com",
+        "workplaceusecases.com",
+        "worldhack.com",
+        "www-facebook.com",
+        "wwwfacebok.com",
+        "wwwfacebook.com",
+        "wwwmfacebook.com",
+        "zuckerberg.com",
+        "zuckerberg.net"
       ],
       "id": "instagram",
       "name": "Instagram",
       "records": {
         "bat": 103,
-        "domains": 1,
+        "domains": 398,
         "ipv4": 103,
         "ipv6": 0
       },
@@ -1048,11 +1927,6 @@
           "provider": "impdomain",
           "sha256": "9b7569ff1b9a590a2fff0c2c9ed746fa6b52d2985e38b6d8c82c8e457c061f20",
           "url": "https://impdomain.com/api/v1/services/instagram.com/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "16583f8359b78a7522528691a2f8a98e52e946346b93dbb6b800db9823708b25",
-          "url": "https://impdomain.com/services/instagram.com"
         }
       ],
       "updated": "2026-12-08"
@@ -1240,33 +2114,577 @@
       ],
       "files": {
         "bat": {
-          "bytes": 3547,
+          "bytes": 3598,
           "label": "BAT",
           "path": "foreign/meta/meta.bat",
-          "sha256": "0eecfc5f6bfed8210a823326b74664c31acc2f0339580294321a36ef0a00627c"
+          "sha256": "bbf9b9247b87dde1307f2ba93458a0de85108ce57d24c1b771670b34f3c8e639"
         },
         "domains": {
-          "bytes": 9,
+          "bytes": 8653,
           "label": "Домены TXT",
           "path": "foreign/meta/meta_domen.txt",
-          "sha256": "13d44199621d8629cf9e59891c99ccf63f1a5cca76379889ae4e36419896de1c"
+          "sha256": "ddef8a3054a6a4174e130d2e3a765b6db02dd7e3b7627a57bd2b2eba91fc1728"
         },
         "ip": {
-          "bytes": 1132,
+          "bytes": 1148,
           "label": "IP-сети TXT",
           "path": "foreign/meta/meta_ip.txt",
-          "sha256": "5c9ec2d05cbc6fbdecc0ff0818305a60c05b8c1d7fcaed2c1db26ddf5634445a"
+          "sha256": "fd078f018052a2b9ad8408ae3495b7835a8e63404409f2600a24d1025574df4b"
         }
       },
       "hosts": [
-        "meta.com"
+        "aboutfacebook.com",
+        "accessfacebookfromschool.com",
+        "accountkit.com",
+        "acebooik.com",
+        "acebook.com",
+        "achat-followers-instagram.com",
+        "acheter-followers-instagram.com",
+        "acheterdesfollowersinstagram.com",
+        "acheterfollowersinstagram.com",
+        "advancediddetection.com",
+        "askfacebook.net",
+        "askfacebook.org",
+        "atdmt2.com",
+        "atlasdmt.com",
+        "atlasonepoint.com",
+        "atscaleconference.com",
+        "binoculus.com",
+        "bookstagram.com",
+        "botorch.org",
+        "buck.build",
+        "buckbuild.com",
+        "buyingfacebooklikes.com",
+        "buyoculus.com",
+        "careersatfb.com",
+        "carstagram.com",
+        "cdninstagram.com",
+        "celebgramme.com",
+        "chickstagram.com",
+        "china-facebook.com",
+        "click-url.com",
+        "como-hackearfacebook.com",
+        "componentkit.org",
+        "crowdtangle.com",
+        "dacebook.com",
+        "dlfacebook.com",
+        "dotfacebook.com",
+        "dotfacebook.net",
+        "draftjs.org",
+        "expresswifi.com",
+        "f8.com",
+        "faacebok.com",
+        "faacebook.com",
+        "faasbook.com",
+        "facbebook.com",
+        "facbeok.com",
+        "facboo.com",
+        "facbook.com",
+        "facbool.com",
+        "facboox.com",
+        "faccebook.com",
+        "faccebookk.com",
+        "facdbook.com",
+        "facdebook.com",
+        "face-book.com",
+        "faceabook.com",
+        "facebboc.com",
+        "facebbook.com",
+        "facebboook.com",
+        "facebcook.com",
+        "facebdok.com",
+        "facebgook.com",
+        "facebhook.com",
+        "facebkkk.com",
+        "facebo-ok.com",
+        "faceboak.com",
+        "facebock.com",
+        "facebocke.com",
+        "facebof.com",
+        "faceboik.com",
+        "facebok.com",
+        "facebokbook.com",
+        "facebokc.com",
+        "facebokk.com",
+        "facebokok.com",
+        "faceboks.com",
+        "facebol.com",
+        "facebolk.com",
+        "facebomok.com",
+        "faceboo.com",
+        "facebooa.com",
+        "faceboob.com",
+        "faceboobok.com",
+        "facebooc.com",
+        "faceboock.com",
+        "facebood.com",
+        "facebooe.com",
+        "faceboof.com",
+        "facebooi.com",
+        "facebooik.com",
+        "facebooik.org",
+        "facebooj.com",
+        "facebook-corp.com",
+        "facebook-covid-19.com",
+        "facebook-ebook.com",
+        "facebook-forum.com",
+        "facebook-hardware.com",
+        "facebook-inc.com",
+        "facebook-login.com",
+        "facebook-newsroom.com",
+        "facebook-newsroom.org",
+        "facebook-pmdcenter.com",
+        "facebook-pmdcenter.net",
+        "facebook-pmdcenter.org",
+        "facebook-privacy.com",
+        "facebook-program.com",
+        "facebook-studio.com",
+        "facebook-support.org",
+        "facebook-texas-holdem.com",
+        "facebook-texas-holdem.net",
+        "facebook.br",
+        "facebook.ca",
+        "facebook.cc",
+        "facebook.com",
+        "facebook.design",
+        "facebook.hu",
+        "facebook.in",
+        "facebook.net",
+        "facebook.nl",
+        "facebook.org",
+        "facebook.se",
+        "facebook.shop",
+        "facebook.tv",
+        "facebook.us",
+        "facebook.wang",
+        "facebook123.org",
+        "facebook30.com",
+        "facebook30.net",
+        "facebook30.org",
+        "facebook4business.com",
+        "facebookads.com",
+        "facebookadvertisingsecrets.com",
+        "facebookappcenter.info",
+        "facebookappcenter.net",
+        "facebookappcenter.org",
+        "facebookatschool.com",
+        "facebookawards.com",
+        "facebookblueprint.net",
+        "facebookbrand.com",
+        "facebookbrand.net",
+        "facebookcanadianelectionintegrityinitiative.com",
+        "facebookcareer.com",
+        "facebookcheats.com",
+        "facebookck.com",
+        "facebookclub.com",
+        "facebookcom.com",
+        "facebookconnect.com",
+        "facebookconsultant.org",
+        "facebookcoronavirus.com",
+        "facebookcovers.org",
+        "facebookcredits.info",
+        "facebookdating.net",
+        "facebookdevelopergarage.com",
+        "facebookdusexe.org",
+        "facebookemail.com",
+        "facebookenespanol.com",
+        "facebookexchange.com",
+        "facebookexchange.net",
+        "facebookfacebook.com",
+        "facebookflow.com",
+        "facebookgames.com",
+        "facebookgraphsearch.com",
+        "facebookgraphsearch.info",
+        "facebookgroups.com",
+        "facebookhome.cc",
+        "facebookhome.com",
+        "facebookhome.info",
+        "facebookhub.com",
+        "facebooki.com",
+        "facebookinc.com",
+        "facebookland.com",
+        "facebooklikeexchange.com",
+        "facebooklive.com",
+        "facebooklivestaging.net",
+        "facebooklivestaging.org",
+        "facebooklogin.com",
+        "facebooklogin.info",
+        "facebookloginhelp.net",
+        "facebooklogs.com",
+        "facebookmail.com",
+        "facebookmail.tv",
+        "facebookmanager.info",
+        "facebookmarketing.info",
+        "facebookmarketingpartner.com",
+        "facebookmarketingpartners.com",
+        "facebookmobile.com",
+        "facebookmsn.com",
+        "facebooknews.com",
+        "facebooknfl.com",
+        "facebooknude.com",
+        "facebookofsex.com",
+        "facebookook.com",
+        "facebookpaper.com",
+        "facebookpay.com",
+        "facebookphonenumber.net",
+        "facebookphoto.com",
+        "facebookphotos.com",
+        "facebookpmdcenter.com",
+        "facebookpoke.net",
+        "facebookpoke.org",
+        "facebookpoker.info",
+        "facebookpokerchips.info",
+        "facebookporn.net",
+        "facebookporn.org",
+        "facebookporno.net",
+        "facebookportal.com",
+        "facebooks.com",
+        "facebooksafety.com",
+        "facebooksecurity.net",
+        "facebookshop.com",
+        "facebooksignup.net",
+        "facebooksite.net",
+        "facebookstories.com",
+        "facebookstudios.net",
+        "facebookstudios.org",
+        "facebooksupplier.com",
+        "facebooksuppliers.com",
+        "facebookswagemea.com",
+        "facebookswagstore.com",
+        "facebooksz.com",
+        "facebookthreads.net",
+        "facebooktv.net",
+        "facebooktv.org",
+        "facebookvacation.com",
+        "facebookw.com",
+        "facebookwork.com",
+        "facebookworld.com",
+        "facebool.com",
+        "facebool.info",
+        "facebooll.com",
+        "faceboom.com",
+        "faceboon.com",
+        "faceboonk.com",
+        "faceboooik.com",
+        "faceboook.com",
+        "faceboop.com",
+        "faceboot.com",
+        "faceboox.com",
+        "facebopk.com",
+        "facebpook.com",
+        "facebuk.com",
+        "facebuok.com",
+        "facebvook.com",
+        "facebyook.com",
+        "facebzook.com",
+        "facecbgook.com",
+        "facecbook.com",
+        "facecbook.org",
+        "facecook.com",
+        "facecook.org",
+        "facedbook.com",
+        "faceebok.com",
+        "faceebook.com",
+        "faceebot.com",
+        "facegbok.com",
+        "facegbook.com",
+        "faceobk.com",
+        "faceobok.com",
+        "faceobook.com",
+        "faceook.com",
+        "facerbooik.com",
+        "facerbook.com",
+        "facesbooc.com",
+        "facesounds.com",
+        "facetook.com",
+        "facevbook.com",
+        "facewbook.co",
+        "facewook.com",
+        "facfacebook.com",
+        "facfebook.com",
+        "faciometrics.com",
+        "fackebook.com",
+        "facnbook.com",
+        "facrbook.com",
+        "facvebook.com",
+        "facwebook.com",
+        "facxebook.com",
+        "fadebook.com",
+        "faebok.com",
+        "faebook.com",
+        "faebookc.com",
+        "faeboook.com",
+        "faecebok.com",
+        "faesebook.com",
+        "fafacebook.com",
+        "faicbooc.com",
+        "fasebokk.com",
+        "fasebook.com",
+        "faseboox.com",
+        "fasttext.cc",
+        "favebook.com",
+        "faycbok.com",
+        "fb.careers",
+        "fb.com",
+        "fb.gg",
+        "fb.me",
+        "fb.watch",
+        "fbacebook.com",
+        "fbbmarket.com",
+        "fbboostyourbusiness.com",
+        "fbcdn-a.akamaihd.net",
+        "fbcdn.com",
+        "fbcdn.net",
+        "fbf8.com",
+        "fbfeedback.com",
+        "fbhome.com",
+        "fbidb.io",
+        "fbinc.com",
+        "fbinfer.com",
+        "fbinnovation.com",
+        "fblitho.com",
+        "fbmarketing.com",
+        "fbmessenger.com",
+        "fbredex.com",
+        "fbreg.com",
+        "fbrell.com",
+        "fbrpms.com",
+        "fbsbx.com",
+        "fbsbx.net",
+        "fbsupport-covid.net",
+        "fbthirdpartypixel.com",
+        "fbthirdpartypixel.net",
+        "fbthirdpartypixel.org",
+        "fburl.com",
+        "fbwat.ch",
+        "fbworkmail.com",
+        "fcacebook.com",
+        "fcaebook.com",
+        "fcebook.com",
+        "fcebookk.com",
+        "fcfacebook.com",
+        "fdacebook.info",
+        "feacboo.com",
+        "feacbook.com",
+        "feacbooke.com",
+        "feacebook.com",
+        "fecbbok.com",
+        "fecbooc.com",
+        "fecbook.com",
+        "feceboock.com",
+        "fecebook.net",
+        "feceboox.com",
+        "fececbook.com",
+        "feook.com",
+        "ferabook.com",
+        "fescebook.com",
+        "fesebook.com",
+        "ffacebook.com",
+        "fgacebook.com",
+        "ficeboock.com",
+        "flow.dev",
+        "flow.org",
+        "flowtype.org",
+        "fmcebook.com",
+        "fnacebook.com",
+        "fosebook.com",
+        "fpacebook.com",
+        "fqcebook.com",
+        "fracebook.com",
+        "freeb.com",
+        "freebasics.com",
+        "freebasics.net",
+        "freebs.com",
+        "freefacebook.com",
+        "freefacebook.net",
+        "freefacebookads.net",
+        "freefblikes.com",
+        "freindfeed.com",
+        "frescolib.org",
+        "friendbook.info",
+        "friendfed.com",
+        "friendfeed-api.com",
+        "friendfeed-media.com",
+        "friendfeed.com",
+        "friendfeedmedia.com",
+        "fsacebok.com",
+        "fscebook.com",
+        "fundraisingwithfacebook.com",
+        "funnyfacebook.org",
+        "futureofbusinesssurvey.org",
+        "gacebook.com",
+        "gameroom.com",
+        "gfacecbook.com",
+        "groups.com",
+        "hackerfacebook.com",
+        "hackfacebook.com",
+        "hackfacebookid.com",
+        "hacklang.org",
+        "hhvm.com",
+        "hifacebook.info",
+        "howtohackfacebook-account.com",
+        "hsfacebook.com",
+        "httpfacebook.com",
+        "httpsfacebook.com",
+        "httpwwwfacebook.com",
+        "i.org",
+        "ig.me",
+        "igcdn.com",
+        "igsonar.com",
+        "igtv.com",
+        "imstagram.com",
+        "imtagram.com",
+        "instaadder.com",
+        "instachecker.com",
+        "instafallow.com",
+        "instafollower.com",
+        "instagainer.com",
+        "instagda.com",
+        "instagify.com",
+        "instagmania.com",
+        "instagor.com",
+        "instagram-brand.com",
+        "instagram-engineering.com",
+        "instagram-help.com",
+        "instagram-press.com",
+        "instagram-press.net",
+        "instagram.com",
+        "instagramci.com",
+        "instagramcn.com",
+        "instagramdi.com",
+        "instagramhashtags.net",
+        "instagramhilecim.com",
+        "instagramhilesi.org",
+        "instagramium.com",
+        "instagramizlenme.com",
+        "instagramkusu.com",
+        "instagramlogin.com",
+        "instagramm.com",
+        "instagramn.com",
+        "instagrampartners.com",
+        "instagramphoto.com",
+        "instagramq.com",
+        "instagramsepeti.com",
+        "instagramtakipcisatinal.net",
+        "instagramtakiphilesi.com",
+        "instagramtips.com",
+        "instagramtr.com",
+        "instagran.com",
+        "instagranm.com",
+        "instagrem.com",
+        "instagrm.com",
+        "instagtram.com",
+        "instagy.com",
+        "instamgram.com",
+        "instangram.com",
+        "instanttelegram.com",
+        "instaplayer.net",
+        "instastyle.tv",
+        "instgram.com",
+        "intagram.com",
+        "intagrm.com",
+        "internet.org",
+        "intgram.com",
+        "kingstagram.com",
+        "klik.me",
+        "liverail.com",
+        "liverail.tv",
+        "lnstagram-help.com",
+        "login-account.net",
+        "m.me",
+        "makeitopen.com",
+        "markzuckerberg.com",
+        "mcrouter.net",
+        "mcrouter.org",
+        "messenger.com",
+        "messengerdevelopers.com",
+        "meta.ai",
+        "meta.com",
+        "midentsolutions.com",
+        "mobilefacebook.com",
+        "moneywithfacebook.com",
+        "myfbfans.com",
+        "nbabot.net",
+        "newsfeed.com",
+        "nextstop.com",
+        "ocul.us",
+        "oculus-china.com",
+        "oculus.com",
+        "oculus2014.com",
+        "oculus3d.com",
+        "oculusblog.com",
+        "oculusbrand.com",
+        "oculuscasino.net",
+        "oculuscdn.com",
+        "oculusconnect.com",
+        "oculusdiving.com",
+        "oculusforbusiness.com",
+        "oculusrift.com",
+        "oculusvr.com",
+        "ogp.me",
+        "oninstagram.com",
+        "online-deals.net",
+        "online-instagram.com",
+        "onlineinstagram.com",
+        "opencreate.org",
+        "opengraphprotocol.com",
+        "opengraphprotocol.org",
+        "parse.com",
+        "powersunitedvr.com",
+        "pyrobot.org",
+        "reachtheworldonfacebook.com",
+        "react.com",
+        "reactjs.com",
+        "reactjs.org",
+        "recoiljs.org",
+        "redkix.com",
+        "rocksdb.com",
+        "rocksdb.net",
+        "rocksdb.org",
+        "shopfacebook.com",
+        "sportsfacebook.com",
+        "sportstream.com",
+        "supportfacebook.com",
+        "terragraph.com",
+        "thefacebook.com",
+        "thefacebook.net",
+        "thefind.com",
+        "theinstagramhack.com",
+        "threads.com",
+        "threads.net",
+        "toplayerserver.com",
+        "viewpointsfromfacebook.com",
+        "wa.me",
+        "web-instagram.net",
+        "whatsapp-plus.info",
+        "whatsapp-plus.me",
+        "whatsapp-plus.net",
+        "whatsapp.cc",
+        "whatsapp.com",
+        "whatsapp.info",
+        "whatsapp.net",
+        "whatsapp.org",
+        "whatsapp.tv",
+        "whatsappbrand.com",
+        "whyfacebook.com",
+        "workplace.com",
+        "workplaceusecases.com",
+        "worldhack.com",
+        "www-facebook.com",
+        "wwwfacebok.com",
+        "wwwfacebook.com",
+        "wwwinstagram.com",
+        "wwwmfacebook.com",
+        "yogalayout.com",
+        "zuckerberg.com",
+        "zuckerberg.net"
       ],
       "id": "meta",
       "name": "Meta",
       "records": {
-        "bat": 69,
-        "domains": 1,
-        "ipv4": 69,
+        "bat": 70,
+        "domains": 545,
+        "ipv4": 70,
         "ipv6": 0
       },
       "region": "foreign",
@@ -1286,11 +2704,6 @@
           "provider": "impdomain",
           "sha256": "2c420317448c1eea50be64e40f4abe39de009359b4fac583b69ae5af2490bdd5",
           "url": "https://impdomain.com/api/v1/services/meta.com/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "409c2d84612be05819846c1247d8e4bcabfc9c78eaca162f1d2612b8f8dbb1a0",
-          "url": "https://impdomain.com/services/meta.com"
         }
       ],
       "updated": "2026-12-08"
@@ -1309,33 +2722,77 @@
       ],
       "files": {
         "bat": {
-          "bytes": 46740,
+          "bytes": 48050,
           "label": "BAT",
           "path": "foreign/netflix/netflix.bat",
-          "sha256": "95cdd267a3be708f6a3130d907bf8ed73b4c93aa9b50d3501f77aed5d0f37904"
+          "sha256": "31a59879d67210b8f4290dda97665cd92edfa27c3e16452c0593df93ddbb8672"
         },
         "domains": {
-          "bytes": 12,
+          "bytes": 1010,
           "label": "Домены TXT",
           "path": "foreign/netflix/netflix_domen.txt",
-          "sha256": "836487563e633075700fbd95159748daa00b7dfd847cbd47b95070b6232bd384"
+          "sha256": "dae41a50f2e4dae95f05f926002e3710a695b3522edd817d707934c9d2ccfd46"
         },
         "ip": {
-          "bytes": 14173,
+          "bytes": 14571,
           "label": "IP-сети TXT",
           "path": "foreign/netflix/netflix_ip.txt",
-          "sha256": "3f57e24feaf3b78d1eec3296c6be7265beccc49c55a9980981049733b9a0559a"
+          "sha256": "503797c3d5156aabf5aa75b9f4cc6dc77751d8c9b98555eb7fb1fa697f2de584"
         }
       },
       "hosts": [
-        "netflix.com"
+        "ae.nflximg.net",
+        "assets.netflix.com",
+        "assets.nflxext.com",
+        "fast.com",
+        "geolocation.onetrust.com",
+        "help.nflxext.com",
+        "ipv4-c001-bud001-retn-isp.1.oca.nflxvideo.net",
+        "ipv4-c002-bud001-retn-isp.1.oca.nflxvideo.net",
+        "ipv4-c002-rix001-retn-isp.1.oca.nflxvideo.net",
+        "ipv4-c002-waw001-retn-isp.1.oca.nflxvideo.net",
+        "ipv4-c003-bud001-retn-isp.1.oca.nflxvideo.net",
+        "ipv4-c003-waw001-retn-isp.1.oca.nflxvideo.net",
+        "ipv4-c224-fra002-ix.1.oca.nflxvideo.net",
+        "ipv4-c231-fra002-ix.1.oca.nflxvideo.net",
+        "netflix.ca",
+        "netflix.co.uk",
+        "netflix.com",
+        "netflix.com.au",
+        "netflix.com.edgesuite.net",
+        "netflix.de",
+        "netflix.net",
+        "netflixdnstest0.com",
+        "netflixdnstest1.com",
+        "netflixdnstest10.com",
+        "netflixdnstest2.com",
+        "netflixdnstest3.com",
+        "netflixdnstest4.com",
+        "netflixdnstest5.com",
+        "netflixdnstest6.com",
+        "netflixdnstest7.com",
+        "netflixdnstest8.com",
+        "netflixdnstest9.com",
+        "netflixinvestor.com",
+        "netflixstudios.com",
+        "netflixtechblog.com",
+        "nflxext.com",
+        "nflximg.com",
+        "nflximg.net",
+        "nflxsearch.net",
+        "nflxso.net",
+        "nflxvideo.net",
+        "occ-0-3565-769.1.nflxso.net",
+        "push.prod.netflix.com",
+        "web.prod.cloud.netflix.com",
+        "www.netflix.com"
       ],
       "id": "netflix",
       "name": "Netflix",
       "records": {
-        "bat": 931,
-        "domains": 1,
-        "ipv4": 931,
+        "bat": 957,
+        "domains": 45,
+        "ipv4": 957,
         "ipv6": 0
       },
       "region": "foreign",
@@ -1360,11 +2817,6 @@
           "provider": "impdomain",
           "sha256": "565b17b49bc1eaa487fb6caf0a1521a1da43e45d97482b524e27086afbc1e612",
           "url": "https://impdomain.com/api/v1/services/netflix.com/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "fb460848509dd06a54d716b095e73f604bcfca2aa95f37306f0734f92e729edc",
-          "url": "https://impdomain.com/services/netflix.com"
         }
       ],
       "updated": "2026-12-08"
@@ -1844,10 +3296,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 14273,
+          "bytes": 15817,
           "label": "BAT",
           "path": "foreign/speedtest/speedtest.bat",
-          "sha256": "8b20598a67f8bf481e89e0bc6d4cf613a0ea106f7c5c3c548ed0475a0b09e573"
+          "sha256": "a767370a7bed664a2d6f04c0ce5c79cfa0d26fa34fd39d398dbe0a08218b3f9d"
         },
         "domains": {
           "bytes": 14,
@@ -1856,10 +3308,10 @@
           "sha256": "f381d95565506ce04948716f2732221fb7361243757e7a986ab936043cff25be"
         },
         "ip": {
-          "bytes": 4337,
+          "bytes": 4829,
           "label": "IP-сети TXT",
           "path": "foreign/speedtest/speedtest_ip.txt",
-          "sha256": "9229393da99192bd9d5427da8da6b3993ee41c036adb28becfd0772156574322"
+          "sha256": "840f5d5374fab7e6ef9e1aa7d3c14e43ffe2b7cbdbf54d252cbed21eb8424cb8"
         }
       },
       "hosts": [
@@ -1868,9 +3320,9 @@
       "id": "speedtest",
       "name": "Speedtest",
       "records": {
-        "bat": 284,
+        "bat": 314,
         "domains": 1,
-        "ipv4": 284,
+        "ipv4": 314,
         "ipv6": 0
       },
       "region": "foreign",
@@ -1967,33 +3419,55 @@
       ],
       "files": {
         "bat": {
-          "bytes": 1304,
+          "bytes": 1818,
           "label": "BAT",
           "path": "foreign/telegram/Telegram.bat",
-          "sha256": "ba61fa1b397723a4f0079f150e6195a4f58ada2726aaddf6376a71859aa81ed5"
+          "sha256": "5a8c40c72d4eaacc0338c620f7552ef213a5cba5ca03c511b9e42a8c76f0f3e2"
         },
         "domains": {
-          "bytes": 13,
+          "bytes": 285,
           "label": "Домены TXT",
           "path": "foreign/telegram/Telegram_domen.txt",
-          "sha256": "16dc0c3c646ce7243997284e28f9a2319995b57cda60931d6cf5217d21494461"
+          "sha256": "3e7e101f4a36fd5e6d0287b895911562d1dec4737d3c3d94155d5785c5c7f676"
         },
         "ip": {
-          "bytes": 488,
+          "bytes": 652,
           "label": "IP-сети TXT",
           "path": "foreign/telegram/Telegram_ip.txt",
-          "sha256": "c73cb93f96ca9edf82543fb90dea6272ed1a86ed109e9f650b17b7f3ff7c9390"
+          "sha256": "1fb4b92eadd7c2625c213fbeaa4b4b03d8c6093654750e53c56c3d422ed735c2"
         }
       },
       "hosts": [
-        "telegram.org"
+        "cdn-telegram.org",
+        "comments.app",
+        "contest.com",
+        "fragment.com",
+        "graph.org",
+        "k.telegram.org",
+        "quiz.directory",
+        "t.me",
+        "tdesktop.com",
+        "telega.one",
+        "telegra.ph",
+        "telegram-cdn.org",
+        "telegram.dog",
+        "telegram.me",
+        "telegram.org",
+        "telegram.space",
+        "telesco.pe",
+        "tg.dev",
+        "ton.org",
+        "tx.me",
+        "usercontent.dev",
+        "web.telegram.org",
+        "z.telegram.org"
       ],
       "id": "telegram",
       "name": "Telegram",
       "records": {
-        "bat": 26,
-        "domains": 1,
-        "ipv4": 26,
+        "bat": 36,
+        "domains": 23,
+        "ipv4": 36,
         "ipv6": 5
       },
       "region": "foreign",
@@ -2046,33 +3520,74 @@
       ],
       "files": {
         "bat": {
-          "bytes": 22863,
+          "bytes": 23471,
           "label": "BAT",
           "path": "foreign/tiktok/tiktok.bat",
-          "sha256": "7a0e1d38b9a57f8ac65b14432e29d4ac2045012a662f6dc84362021ae1cf9b19"
+          "sha256": "aaab3042e25ebb0614824ba22ce2bc70ca1629a3273b6e6b48ae570a13afbd09"
         },
         "domains": {
-          "bytes": 11,
+          "bytes": 664,
           "label": "Домены TXT",
           "path": "foreign/tiktok/tiktok_domen.txt",
-          "sha256": "db35a2991cdd8d71a9bd12bb64048a8c1fe26d79ab2fa2e9085b96b733be2b47"
+          "sha256": "a8ee8278f4cf3b7c566f8998c1f3977a084678d8609c03b601315f8ddba8a01d"
         },
         "ip": {
-          "bytes": 7107,
+          "bytes": 7295,
           "label": "IP-сети TXT",
           "path": "foreign/tiktok/tiktok_ip.txt",
-          "sha256": "6ee5feb4b2eb0722038ef628196c1e48aa82583a474e1810f00e18f5f0be0794"
+          "sha256": "d63fd82265c6dbddce0cddb0a7679f1f1556016807f5d29024ac3450d94a8f93"
         }
       },
       "hosts": [
-        "tiktok.com"
+        "account-tiktok.com",
+        "bsync-ie.tiktokv.eu",
+        "bytecdn.cn",
+        "byted.org",
+        "byteoversea.com",
+        "gts.byteoversea.net",
+        "ibytedtos.com",
+        "ibyteimg.com",
+        "isnssdk.com",
+        "muscdn.com",
+        "musemuse.cn",
+        "musica.ly",
+        "musical.ly",
+        "p1-tt.byteimg.com",
+        "p16-tiktokcdn-com.akamaized.net",
+        "p26-tt.byteimg.com",
+        "p9-tt.byteimg.com",
+        "sgsnssdk.com",
+        "tik-tokapi.com",
+        "tiktok.com",
+        "tiktok.com.c.footprint.net",
+        "tiktok.net",
+        "tiktokcdn-in.com",
+        "tiktokcdn-us.com",
+        "tiktokcdn.com",
+        "tiktokcdn.com.c.worldfcdn.com",
+        "tiktokcdn.com.wsdvs.com",
+        "tiktokcdn.liveplay.myqcloud.com",
+        "tiktokd.net",
+        "tiktokd.org",
+        "tiktokglobalshop.com",
+        "tiktokv.com",
+        "tiktokv.us",
+        "tiktokw.eu",
+        "tiktokw.us",
+        "tlivecdn.com",
+        "ttlivecdn.com",
+        "ttoversea.net",
+        "ttoverseaus.net",
+        "ttwstatic.com",
+        "v.tiktok.com",
+        "v.tiktok.net"
       ],
       "id": "tiktok",
       "name": "TikTok",
       "records": {
-        "bat": 448,
-        "domains": 1,
-        "ipv4": 448,
+        "bat": 460,
+        "domains": 42,
+        "ipv4": 460,
         "ipv6": 0
       },
       "region": "foreign",
@@ -2097,11 +3612,6 @@
           "provider": "impdomain",
           "sha256": "55328a67276806557643e7909eca87c78f154a1be43b6cc1fe0326d1fc78d16d",
           "url": "https://impdomain.com/api/v1/services/tiktok.com/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "b74cc8509bb649bda1ef980e3c792ee6690056eb6ef163963c7ead71fe73f033",
-          "url": "https://impdomain.com/services/tiktok.com"
         }
       ],
       "updated": "2026-12-08"
@@ -2118,10 +3628,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 635,
+          "bytes": 797,
           "label": "BAT",
           "path": "foreign/tor/tor.bat",
-          "sha256": "454cc1be61a06d56bb5640c15f2ef22249e9f152de5c708602f43c399f71ec5b"
+          "sha256": "4c1b491affd1f576c3389a8951fe7e5b284e9157479d99b8c2128412a0ae56ae"
         },
         "domains": {
           "bytes": 15,
@@ -2130,10 +3640,10 @@
           "sha256": "6e53088ba144290741ee76729dcf783445aeb5868edf55da82d88fc1138ef9d8"
         },
         "ip": {
-          "bytes": 203,
+          "bytes": 254,
           "label": "IP-сети TXT",
           "path": "foreign/tor/tor_ip.txt",
-          "sha256": "d75481978974459c7907091e6f69d4d2cf17c2e72a37adbc721ad8d53169efca"
+          "sha256": "938006206609c54f6789a875353b0a86eb191af5e8b4506e258cca96df9bb86c"
         }
       },
       "hosts": [
@@ -2142,9 +3652,9 @@
       "id": "service-tor",
       "name": "Tor",
       "records": {
-        "bat": 12,
+        "bat": 15,
         "domains": 1,
-        "ipv4": 12,
+        "ipv4": 15,
         "ipv6": 0
       },
       "region": "foreign",
@@ -2477,10 +3987,10 @@
           "sha256": "fc9868362b6cd7e1dc1932e62e3f617275247f1160b759227ab8037a99b619df"
         },
         "domains": {
-          "bytes": 13,
+          "bytes": 155,
           "label": "Домены TXT",
           "path": "foreign/whatsapp/whatsapp_domen.txt",
-          "sha256": "166719fb46155368dfb12931d014b74b1d4d0f50369d5d15b3c310978a2eeef5"
+          "sha256": "634ba03bd6f270947089332020f679126d5d80810898f0e1c442c2344af67efe"
         },
         "ip": {
           "bytes": 875,
@@ -2490,13 +4000,23 @@
         }
       },
       "hosts": [
-        "whatsapp.com"
+        "wa.me",
+        "whatsapp-plus.info",
+        "whatsapp-plus.me",
+        "whatsapp-plus.net",
+        "whatsapp.cc",
+        "whatsapp.com",
+        "whatsapp.info",
+        "whatsapp.net",
+        "whatsapp.org",
+        "whatsapp.tv",
+        "whatsappbrand.com"
       ],
       "id": "whatsapp",
       "name": "WhatsApp",
       "records": {
         "bat": 57,
-        "domains": 1,
+        "domains": 11,
         "ipv4": 57,
         "ipv6": 0
       },
@@ -2517,11 +4037,6 @@
           "provider": "impdomain",
           "sha256": "b7aa29bbe935b22e73b7c0248ae5ed5b4c64a260cbb38ce71fae22ee2faa0625",
           "url": "https://impdomain.com/api/v1/services/whatsapp.com/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "6273453f6e38ed140711800ad1abe365c22d0db1f35bb12f500f42fbd83ce0f5",
-          "url": "https://impdomain.com/services/whatsapp.com"
         }
       ],
       "updated": "2026-12-08"
@@ -2538,33 +4053,41 @@
       ],
       "files": {
         "bat": {
-          "bytes": 354,
+          "bytes": 605,
           "label": "BAT",
           "path": "foreign/wikipedia/wikipedia.bat",
-          "sha256": "d56a7fc70a7d03a46250b21669c130b40beb35dac7c89ecd05d70dc3b6135b7d"
+          "sha256": "11bc3a9744b77bbefc7aa5aa565a85d656c3356bc91ab2e6dfc575ff3a6c9392"
         },
         "domains": {
-          "bytes": 14,
+          "bytes": 126,
           "label": "Домены TXT",
           "path": "foreign/wikipedia/wikipedia_domen.txt",
-          "sha256": "56310fd29714286078b3ef931c782c666b9d259d40af84fbd8b7811a7c129a68"
+          "sha256": "f285a57c7ae422621c023ab2f6a38344ec34fb88de142d84af299e7d1eac802d"
         },
         "ip": {
-          "bytes": 109,
+          "bytes": 185,
           "label": "IP-сети TXT",
           "path": "foreign/wikipedia/wikipedia_ip.txt",
-          "sha256": "a71dbab4bb9517638668c893f7d3a8c8469dd043fcd8b4ec1cf2830df2023dba"
+          "sha256": "be7237a4de96d8ee232a9250863dfd98a9a6d1e2182e343297688fdb9f8831bc"
         }
       },
       "hosts": [
-        "wikipedia.org"
+        "mediawiki.org",
+        "wikibooks.org",
+        "wikidata.org",
+        "wikimedia.org",
+        "wikinews.org",
+        "wikipedia.org",
+        "wikiquote.org",
+        "wikisource.org",
+        "wiktionary.org"
       ],
       "id": "wikipedia",
       "name": "Wikipedia",
       "records": {
-        "bat": 7,
-        "domains": 1,
-        "ipv4": 7,
+        "bat": 12,
+        "domains": 9,
+        "ipv4": 12,
         "ipv6": 0
       },
       "region": "foreign",
@@ -2577,18 +4100,8 @@
         },
         {
           "provider": "impdomain",
-          "sha256": "ef3835cf52d6c8b6f439ea3e5a998f462f028d1da04f2de3e90e96af037cc391",
-          "url": "https://impdomain.com/api/v1/services/wikipedia.org/data/cidr4"
-        },
-        {
-          "provider": "impdomain",
           "sha256": "0432f68a1b6611354ad20cf6db3615b5ef631bea04a494f5e1a4e9b0e473e113",
           "url": "https://impdomain.com/api/v1/services/wikipedia.org/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "36b5403c3e7a131342fe9925d13963ce89e6b032231d4a95275205cfafc43500",
-          "url": "https://impdomain.com/services/wikipedia.org"
         }
       ],
       "updated": "2026-12-08"
@@ -2738,10 +4251,10 @@
           "sha256": "9ea3f289ed00709a5390de63bca04bb9b8f8935ae26ac05b964ec26903d3183c"
         },
         "domains": {
-          "bytes": 168,
+          "bytes": 2862,
           "label": "Домены TXT",
           "path": "foreign/youtube/YouTube_domen.txt",
-          "sha256": "7929e637001d5b88314a0caabb5b977b56d2c6d8fa1925f2babbba85f2b7e1e6"
+          "sha256": "e61045fc341238f820d148328e1c382a1b9f80ed3cd4e2ddaded6654786fc544"
         },
         "ip": {
           "bytes": 4105,
@@ -2751,21 +4264,213 @@
         }
       },
       "hosts": [
+        "android.clients.google.com",
+        "connectivitycheck.gstatic.com",
+        "eligibility-panelresearch.googlevideo.com",
+        "ggpht.com",
+        "google.com",
+        "googleads.g.doubleclick.net",
+        "googleapis.com",
+        "googleusercontent.com",
         "googlevideo.com",
+        "gstatic.com",
+        "i.ytimg.com",
+        "i9.ytimg.com",
+        "imasdk.googleapis.com",
+        "jnn-pa.googleapis.com",
+        "l.google.com",
+        "lh3.googleusercontent.com",
+        "m.youtube.com",
+        "manifest.googlevideo.com",
+        "nhacmp3youtube.com",
+        "play.google.com",
+        "play.googleapis.com",
+        "redirector.googlevideo.com",
+        "s.youtube.com",
+        "s.ytimg.com",
+        "wide-youtube.l.google.com",
+        "withyoutube.com",
+        "www.youtube.com",
         "youtu.be",
         "youtube-nocookie.com",
+        "youtube-ui.l.google.com",
+        "youtube.ae",
+        "youtube.al",
+        "youtube.am",
+        "youtube.at",
+        "youtube.az",
+        "youtube.ba",
+        "youtube.be",
+        "youtube.bg",
+        "youtube.bh",
+        "youtube.bo",
+        "youtube.by",
+        "youtube.ca",
+        "youtube.cat",
+        "youtube.ch",
+        "youtube.cl",
+        "youtube.co",
+        "youtube.co.ae",
+        "youtube.co.at",
+        "youtube.co.cr",
+        "youtube.co.hu",
+        "youtube.co.id",
+        "youtube.co.il",
+        "youtube.co.in",
+        "youtube.co.jp",
+        "youtube.co.ke",
+        "youtube.co.kr",
+        "youtube.co.ma",
+        "youtube.co.nz",
+        "youtube.co.th",
+        "youtube.co.tz",
+        "youtube.co.ug",
+        "youtube.co.uk",
+        "youtube.co.ve",
+        "youtube.co.za",
+        "youtube.co.zw",
         "youtube.com",
+        "youtube.com.ar",
+        "youtube.com.au",
+        "youtube.com.az",
+        "youtube.com.bd",
+        "youtube.com.bh",
+        "youtube.com.bo",
+        "youtube.com.br",
+        "youtube.com.by",
+        "youtube.com.co",
+        "youtube.com.do",
+        "youtube.com.ec",
+        "youtube.com.ee",
+        "youtube.com.eg",
+        "youtube.com.es",
+        "youtube.com.gh",
+        "youtube.com.gr",
+        "youtube.com.gt",
+        "youtube.com.hk",
+        "youtube.com.hn",
+        "youtube.com.hr",
+        "youtube.com.jm",
+        "youtube.com.jo",
+        "youtube.com.kw",
+        "youtube.com.lb",
+        "youtube.com.lv",
+        "youtube.com.ly",
+        "youtube.com.mk",
+        "youtube.com.mt",
+        "youtube.com.mx",
+        "youtube.com.my",
+        "youtube.com.ng",
+        "youtube.com.ni",
+        "youtube.com.om",
+        "youtube.com.pa",
+        "youtube.com.pe",
+        "youtube.com.ph",
+        "youtube.com.pk",
+        "youtube.com.pt",
+        "youtube.com.py",
+        "youtube.com.qa",
+        "youtube.com.ro",
+        "youtube.com.sa",
+        "youtube.com.sg",
+        "youtube.com.sv",
+        "youtube.com.tn",
+        "youtube.com.tr",
+        "youtube.com.tw",
+        "youtube.com.ua",
+        "youtube.com.uy",
+        "youtube.com.ve",
+        "youtube.cr",
+        "youtube.cz",
+        "youtube.de",
+        "youtube.dk",
+        "youtube.ee",
+        "youtube.es",
+        "youtube.fi",
+        "youtube.fr",
+        "youtube.ge",
         "youtube.googleapis.com",
+        "youtube.gr",
+        "youtube.gt",
+        "youtube.hk",
+        "youtube.hr",
+        "youtube.hu",
+        "youtube.ie",
+        "youtube.in",
+        "youtube.iq",
+        "youtube.is",
+        "youtube.it",
+        "youtube.jo",
+        "youtube.jp",
+        "youtube.kr",
+        "youtube.kz",
+        "youtube.la",
+        "youtube.lk",
+        "youtube.lt",
+        "youtube.lu",
+        "youtube.lv",
+        "youtube.ly",
+        "youtube.ma",
+        "youtube.md",
+        "youtube.me",
+        "youtube.mk",
+        "youtube.mn",
+        "youtube.mx",
+        "youtube.my",
+        "youtube.ng",
+        "youtube.ni",
+        "youtube.nl",
+        "youtube.no",
+        "youtube.pa",
+        "youtube.pe",
+        "youtube.ph",
+        "youtube.pk",
+        "youtube.pl",
+        "youtube.pr",
+        "youtube.pt",
+        "youtube.qa",
+        "youtube.ro",
+        "youtube.rs",
+        "youtube.ru",
+        "youtube.sa",
+        "youtube.se",
+        "youtube.sg",
+        "youtube.si",
+        "youtube.sk",
+        "youtube.sn",
+        "youtube.soy",
+        "youtube.sv",
+        "youtube.tn",
+        "youtube.tv",
+        "youtube.ua",
+        "youtube.ug",
+        "youtube.uy",
+        "youtube.vn",
+        "youtubeeducation.com",
         "youtubeembeddedplayer.googleapis.com",
+        "youtubefanfest.com",
+        "youtubegaming.com",
+        "youtubego.co.id",
+        "youtubego.co.in",
+        "youtubego.com",
+        "youtubego.com.br",
+        "youtubego.id",
+        "youtubego.in",
         "youtubei.googleapis.com",
         "youtubekids.com",
-        "ytimg.com"
+        "youtubemobilesupport.com",
+        "yt.be",
+        "yt3.ggpht.com",
+        "yt3.googleusercontent.com",
+        "yt4.ggpht.com",
+        "ytimg.com",
+        "ytimg.l.google.com"
       ],
       "id": "youtube",
       "name": "YouTube",
       "records": {
         "bat": 254,
-        "domains": 9,
+        "domains": 201,
         "ipv4": 254,
         "ipv6": 0
       },
@@ -2791,11 +4496,6 @@
           "provider": "impdomain",
           "sha256": "057ec84858c0978048d9838a85afb39e09553a3467d7a07e7a261a936bfde150",
           "url": "https://impdomain.com/api/v1/services/youtube.com/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "ae2b485f5f412f067119a0bd2a6764d950c3ec0492be1231769e67f4f1e1f101",
-          "url": "https://impdomain.com/services/youtube.com"
         }
       ],
       "updated": "2026-12-08"
@@ -2882,10 +4582,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 972,
+          "bytes": 1121,
           "label": "BAT",
           "path": "russian/aeroflot/aeroflot.bat",
-          "sha256": "da271b83b2d8e97dbf2dccc683bc461067c9fecc30a85b3d0a81eccb6a8f9c0e"
+          "sha256": "18355ae95c469d9632c397e8a548dc03c93ee46c25b7c4212e5290cc864dbbc9"
         },
         "domains": {
           "bytes": 12,
@@ -2894,10 +4594,10 @@
           "sha256": "74d10ee13e0afc710592c27b780ad073d692fb4483dc01acd4a6f0e3a85709cf"
         },
         "ip": {
-          "bytes": 301,
+          "bytes": 345,
           "label": "IP-сети TXT",
           "path": "russian/aeroflot/aeroflot_ip.txt",
-          "sha256": "8cad5aa19e78636c07ba3980d17ebc090e92a1da2c683d5a9d194c0f68a69f8d"
+          "sha256": "7a37a575b06ab92ef5af98a144d71eb35ed4cdb0ce1eae270ffaea5a5de0517c"
         }
       },
       "hosts": [
@@ -2906,9 +4606,9 @@
       "id": "service-aeroflot",
       "name": "Аэрофлот",
       "records": {
-        "bat": 19,
+        "bat": 22,
         "domains": 1,
-        "ipv4": 19,
+        "ipv4": 22,
         "ipv6": 0
       },
       "region": "russian",
@@ -3021,33 +4721,37 @@
       ],
       "files": {
         "bat": {
-          "bytes": 1612,
+          "bytes": 2424,
           "label": "BAT",
           "path": "russian/gosuslugi/gosuslugi.bat",
-          "sha256": "a36929eadda2ce8c6bcd80d5bfadefb7595cd9d00f2a70108dd5ead0a19e7c0d"
+          "sha256": "482b5aa89d669fc4fda28a498b893205837152384779b6c7f775c37e7a8220d3"
         },
         "domains": {
-          "bytes": 13,
+          "bytes": 62,
           "label": "Домены TXT",
           "path": "russian/gosuslugi/gosuslugi_domen.txt",
-          "sha256": "b82e7be608b5f771da0abaf4d03448b1b0e0bee325d5ecb37a7d78e483e088e8"
+          "sha256": "aa76156444329cdcee0e32c73f1b6b41ecbcb26cba24233687bb1adc0402b4e0"
         },
         "ip": {
-          "bytes": 507,
+          "bytes": 759,
           "label": "IP-сети TXT",
           "path": "russian/gosuslugi/gosuslugi_ip.txt",
-          "sha256": "d3cf9f2a4093614fbb50d36ebab6afe99ca70343eefeed9ab7f18410f048423c"
+          "sha256": "a2a76bcae26d5a98887427fcc0c15e1f2cd28eb2fdef4f6d388ba863aa91f550"
         }
       },
       "hosts": [
-        "gosuslugi.ru"
+        "goskey.ru",
+        "gosuslugi.gov.ru",
+        "gosuslugi.ru",
+        "gu-st.ru",
+        "mc.yandex.ru"
       ],
       "id": "service-gosuslugi",
       "name": "Госуслуги — gosuslugi.ru",
       "records": {
-        "bat": 31,
-        "domains": 1,
-        "ipv4": 31,
+        "bat": 47,
+        "domains": 5,
+        "ipv4": 47,
         "ipv6": 0
       },
       "region": "russian",
@@ -3067,11 +4771,6 @@
           "provider": "impdomain",
           "sha256": "16b00dee0e7de8eee8a774fd8142003fa5a210f832a50fa3699eedbf3d15219a",
           "url": "https://impdomain.com/api/v1/services/gosuslugi.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "aecaa14ba1395bc4521b01d048fe7c067f7d40ef7768245cfd259ca15c654a18",
-          "url": "https://impdomain.com/services/gosuslugi.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -3088,33 +4787,40 @@
       ],
       "files": {
         "bat": {
-          "bytes": 5296,
+          "bytes": 5449,
           "label": "BAT",
           "path": "russian/dzen/dzen.bat",
-          "sha256": "778caa934e2b587bae4d06fd5708a1454ee4db7917cfe3dd7343e2943e173549"
+          "sha256": "b4b15f84bf45e691cc5fe4db8542545617d393b0fd58f41dd1577cc202d18cf7"
         },
         "domains": {
-          "bytes": 8,
+          "bytes": 133,
           "label": "Домены TXT",
           "path": "russian/dzen/dzen_domen.txt",
-          "sha256": "ce775ae5d34f2d9baa68186382b53a4085abb7ff0c585167368d8d29f1ad5645"
+          "sha256": "4d8fc3aeb7bc5f2167aba845dbc04620b79b70b890905795df259ad465ecdc3a"
         },
         "ip": {
-          "bytes": 1654,
+          "bytes": 1702,
           "label": "IP-сети TXT",
           "path": "russian/dzen/dzen_ip.txt",
-          "sha256": "979c50291a8c27a8dd400d666305b165a1a334ba7d35e30d6e255a66ce030fae"
+          "sha256": "4b5fbf731ed060b9bb8ba1e06dc0a9f60eaa1d0217a0971f000e83809e7f28fa"
         }
       },
       "hosts": [
-        "dzen.ru"
+        "avatars.dzeninfra.ru",
+        "dzen.ru",
+        "s3.dzeninfra.ru",
+        "sdk-api.apptracer.ru",
+        "static.dzeninfra.ru",
+        "sun1-54.userapi.com",
+        "top-fwz1.mail.ru",
+        "yandex.ru"
       ],
       "id": "service-dzen",
       "name": "Дзен — dzen.ru",
       "records": {
-        "bat": 104,
-        "domains": 1,
-        "ipv4": 104,
+        "bat": 107,
+        "domains": 8,
+        "ipv4": 107,
         "ipv6": 0
       },
       "region": "russian",
@@ -3134,11 +4840,6 @@
           "provider": "impdomain",
           "sha256": "429db41d7c0e35255a630e6d2c482dfc40034aa7c1ff9345333c5de8be8a5edc",
           "url": "https://impdomain.com/api/v1/services/dzen.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "778caa934e2b587bae4d06fd5708a1454ee4db7917cfe3dd7343e2943e173549",
-          "url": "https://impdomain.com/services/dzen.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -3157,33 +4858,37 @@
       ],
       "files": {
         "bat": {
-          "bytes": 155,
+          "bytes": 255,
           "label": "BAT",
           "path": "russian/ivi/ivi.bat",
-          "sha256": "0e7701646b2fcf37576d4dee46fbec861f7b43b7a5fa6d1f63e9b16c14ae5eda"
+          "sha256": "f6672bc7641d4491c5ca58dc65dc7ffad1126dddef4e86d9e7a2d6dd8e515688"
         },
         "domains": {
-          "bytes": 7,
+          "bytes": 94,
           "label": "Домены TXT",
           "path": "russian/ivi/ivi_domen.txt",
-          "sha256": "7427e51256ea743906d7a38779a508fdc6063d6f4e3c4b1ecdaecb64d8ca0d25"
+          "sha256": "e8b5e6cec2728d411fb3413264378db5cc0563f323432633167b3f1983f19754"
         },
         "ip": {
-          "bytes": 48,
+          "bytes": 78,
           "label": "IP-сети TXT",
           "path": "russian/ivi/ivi_ip.txt",
-          "sha256": "8f25f4110978d0982584ee40911d0fc35382a1096ccf473efe83d6626770620e"
+          "sha256": "61dfe2d1d9e1c5165df8a89e77d9b72035bf4f398c6fdc8fab8b0e48f96a501c"
         }
       },
       "hosts": [
-        "ivi.ru"
+        "gambit-parent.dfs.ivi.ru",
+        "mc.yandex.ru",
+        "rocket.ivi.ru",
+        "solea-parent.dfs.ivi.ru",
+        "thumbs.dfs.ivi.ru"
       ],
       "id": "service-ivi",
       "name": "Иви — ivi.ru",
       "records": {
-        "bat": 3,
-        "domains": 1,
-        "ipv4": 3,
+        "bat": 5,
+        "domains": 5,
+        "ipv4": 5,
         "ipv6": 0
       },
       "region": "russian",
@@ -3203,16 +4908,6 @@
           "provider": "impdomain",
           "sha256": "e8b5e6cec2728d411fb3413264378db5cc0563f323432633167b3f1983f19754",
           "url": "https://impdomain.com/api/v1/services/ivi.ru/data/domains"
-        },
-        {
-          "provider": "rockblack",
-          "sha256": "db6f7bd385e1d754cd60601a6e8c6a5df1a1b38e6bf9c03a56faae921ff25f12",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/ivi.ru.bat"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "3aef1799ae92db653c8d5f8caa3aba6342a9d3602762e4ed5cf0b3a74c04ac17",
-          "url": "https://impdomain.com/services/ivi.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -3229,33 +4924,38 @@
       ],
       "files": {
         "bat": {
-          "bytes": 1108,
+          "bytes": 3584,
           "label": "BAT",
           "path": "russian/kinopoisk/kinopoisk.bat",
-          "sha256": "8b2330678a63406f65324ef7fc237acd4c66ed07eec4b9309703eb0f835a8542"
+          "sha256": "0d6226df7c1dc3b14a27c5bf9eea825129a4e9e4c563cc2fd007b5b198dde33a"
         },
         "domains": {
-          "bytes": 13,
+          "bytes": 105,
           "label": "Домены TXT",
           "path": "russian/kinopoisk/kinopoisk_domen.txt",
-          "sha256": "8081cc4e22cef3fcd100a5211ea8beaf99a7aa9cfef9ff529f6756e5b87cc460"
+          "sha256": "87ae1e6cc4adf273e3b25922fe6490e51ae5e98d18ea78d974ac134461970897"
         },
         "ip": {
-          "bytes": 338,
+          "bytes": 1099,
           "label": "IP-сети TXT",
           "path": "russian/kinopoisk/kinopoisk_ip.txt",
-          "sha256": "fb2d70968f259c0db0e7ae24841831a3cf37e8fa66efa2cdbd3f2225b82d982b"
+          "sha256": "1448c228acf0ca40810c30c8a58d81c8ca0bde51c715b3f2543c0b0d1a1a8f14"
         }
       },
       "hosts": [
-        "kinopoisk.ru"
+        "browser-updater.yandex.net",
+        "csp.yandex.net",
+        "kinopoisk-ru.clstorage.net",
+        "kinopoisk.ru",
+        "yandex.ru",
+        "yastatic.net"
       ],
       "id": "service-kinopoisk",
       "name": "Кинопоиск — kinopoisk.ru",
       "records": {
-        "bat": 22,
-        "domains": 1,
-        "ipv4": 22,
+        "bat": 71,
+        "domains": 6,
+        "ipv4": 71,
         "ipv6": 0
       },
       "region": "russian",
@@ -3275,11 +4975,6 @@
           "provider": "impdomain",
           "sha256": "f59bb4046e4b07fe31a2c9f7ad9e87437c52986d412550f95aad6c655e81dfc5",
           "url": "https://impdomain.com/api/v1/services/kinopoisk.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "8b2330678a63406f65324ef7fc237acd4c66ed07eec4b9309703eb0f835a8542",
-          "url": "https://impdomain.com/services/kinopoisk.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -3302,10 +4997,10 @@
           "sha256": "5c9f7fc094a14a4c98c5b86af3aebe19c8676ffbdd1b75eb1951623bf5d70486"
         },
         "domains": {
-          "bytes": 19,
+          "bytes": 85,
           "label": "Домены TXT",
           "path": "russian/mvd/mvd_domen.txt",
-          "sha256": "30dc44423fd6906a64db34fec2b4092d4c35af08a09927f3541be0d69afba9a9"
+          "sha256": "b5fb5b166976b844349570b060ce8896ac6ab3c44d6d57b6a86383a97cf7f3e0"
         },
         "ip": {
           "bytes": 61,
@@ -3315,13 +5010,19 @@
         }
       },
       "hosts": [
+        "gibdd.ru",
+        "mvd.ru",
+        "stat.sputnik.ru",
+        "vk.com",
+        "vk.ru",
+        "xn--90adear.xn--p1ai",
         "xn--b1aew.xn--p1ai"
       ],
       "id": "service-mvd",
       "name": "МВД России",
       "records": {
         "bat": 4,
-        "domains": 1,
+        "domains": 7,
         "ipv4": 4,
         "ipv6": 0
       },
@@ -3342,11 +5043,6 @@
           "provider": "impdomain",
           "sha256": "61cdcb6db70c0c1e1d4438f4900ca3e193665a9664b78eee34ebca24121a765a",
           "url": "https://impdomain.com/api/v1/services/%D0%BC%D0%B2%D0%B4.%D1%80%D1%84/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "75e1853404f5c50756c432ed28c50244b899b6f8e6242ddc79d65fa3a05845a6",
-          "url": "https://impdomain.com/services/%D0%BC%D0%B2%D0%B4.%D1%80%D1%84"
         }
       ],
       "updated": "2026-12-08"
@@ -3365,33 +5061,39 @@
       ],
       "files": {
         "bat": {
-          "bytes": 1498,
+          "bytes": 1753,
           "label": "BAT",
           "path": "russian/mos/mos.bat",
-          "sha256": "230edfcae5b2322ac2e9228b1ed2e22d278761873b58efdc0bb62c7a84569cc2"
+          "sha256": "d22a8b2270c8569af01450cfe269b1bab37b0bc1aff3a30781df4cabb3b8713f"
         },
         "domains": {
-          "bytes": 7,
+          "bytes": 110,
           "label": "Домены TXT",
           "path": "russian/mos/mos_domen.txt",
-          "sha256": "d9471d338947129a2ae34e5542c418ca10a3e25c2c42e7e58b89933177af2661"
+          "sha256": "950b156431a2c9cd0ef1da77358227b657061c61b5ac7d88555111e965cf43c3"
         },
         "ip": {
-          "bytes": 465,
+          "bytes": 545,
           "label": "IP-сети TXT",
           "path": "russian/mos/mos_ip.txt",
-          "sha256": "06571d5a5e0b42a24c4d3cbf4e2c423542de7885476890972f5588bc7cc634a8"
+          "sha256": "e5e2617394d274c140d18cdaaa396dacee585beb21b35e3e9699e6d038611a25"
         }
       },
       "hosts": [
-        "mos.ru"
+        "ag-vmeste.ru",
+        "cdn.uxfeedback.ru",
+        "mc.yandex.ru",
+        "mos.ru",
+        "mosgortelecom.ru",
+        "top-fwz1.mail.ru",
+        "widget-api.uxfeedback.ru"
       ],
       "id": "service-mos",
       "name": "Портал Москвы — mos.ru",
       "records": {
-        "bat": 29,
-        "domains": 1,
-        "ipv4": 29,
+        "bat": 34,
+        "domains": 7,
+        "ipv4": 34,
         "ipv6": 0
       },
       "region": "russian",
@@ -3411,11 +5113,6 @@
           "provider": "impdomain",
           "sha256": "07db53210d29bda4af22fb306448327982604942472b75db54b26fcf54f396b5",
           "url": "https://impdomain.com/api/v1/services/mos.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "81c7de02d16e726e19f1c128c548d47d8ce634c5a60c64c4d5e51c7a15556549",
-          "url": "https://impdomain.com/services/mos.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -3493,33 +5190,48 @@
       ],
       "files": {
         "bat": {
-          "bytes": 5297,
+          "bytes": 6463,
           "label": "BAT",
           "path": "russian/mail/mail.bat",
-          "sha256": "b87b61ed1743cbe082f991cef589aae6ea074be793f8ec43a6e0ef2da4e6ecb5"
+          "sha256": "fbaea1228057ca81fbed89fcdcee9009c3e7de7d35ecb0b8044a435b5491b94b"
         },
         "domains": {
-          "bytes": 8,
+          "bytes": 180,
           "label": "Домены TXT",
           "path": "russian/mail/mail_domen.txt",
-          "sha256": "400acaef9f47268aa483289d631ce15ecc88bf95c1c522b21715c93af44aef39"
+          "sha256": "7926f64abc23f94b8d6fe9b00b6bf405b1644dbc03697868ba3102110d70b077"
         },
         "ip": {
-          "bytes": 1655,
+          "bytes": 2016,
           "label": "IP-сети TXT",
           "path": "russian/mail/mail_ip.txt",
-          "sha256": "67f4675492e3a7c68f31ca9cbe340afc666d8e8d8b8af61edc9ae60b9fddc17c"
+          "sha256": "9ba69d336099f4d4350f1b06dc6557a07d10f90d74d6c350f2ff641a5f3b4aa3"
         }
       },
       "hosts": [
-        "mail.ru"
+        "bk.ru",
+        "counter.yadro.ru",
+        "datacloudmail.ru",
+        "dzen.ru",
+        "imgsmail.ru",
+        "inbox.ru",
+        "internet.ru",
+        "list.ru",
+        "mail.ru",
+        "ok.ru",
+        "r.mradx.net",
+        "r0.mradx.net",
+        "sun9-17.userapi.com",
+        "tns-counter.ru",
+        "vk.com",
+        "yandex.ru"
       ],
       "id": "service-mail",
       "name": "Почта Mail — mail.ru",
       "records": {
-        "bat": 104,
-        "domains": 1,
-        "ipv4": 104,
+        "bat": 127,
+        "domains": 16,
+        "ipv4": 127,
         "ipv6": 0
       },
       "region": "russian",
@@ -3539,11 +5251,6 @@
           "provider": "impdomain",
           "sha256": "042d73b56fd796e7b8de4d437fec3eb5513d61c6c22575e565a7d4af2e9cf3ae",
           "url": "https://impdomain.com/api/v1/services/mail.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "b87b61ed1743cbe082f991cef589aae6ea074be793f8ec43a6e0ef2da4e6ecb5",
-          "url": "https://impdomain.com/services/mail.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -3562,33 +5269,34 @@
       ],
       "files": {
         "bat": {
-          "bytes": 2207,
+          "bytes": 2519,
           "label": "BAT",
           "path": "russian/rzd/rzd.bat",
-          "sha256": "9c7948e7cf1d51d7d7b418241b4aa0095b0b7fbf5db6d4602cd99c5c5483baf3"
+          "sha256": "e2a86e00494cad2e72e0bc2f292db7762ea1643909424ab7045ef2a044d81c49"
         },
         "domains": {
-          "bytes": 7,
+          "bytes": 20,
           "label": "Домены TXT",
           "path": "russian/rzd/rzd_domen.txt",
-          "sha256": "50facb0955f4b4b9e5c00170433ed5c9fabee6b7bf2f6c96a2ef5a9af5466f16"
+          "sha256": "ecafeb80c560d77647c4454e1a03af2ba30bd526dfbcacd14660cb2a157dead5"
         },
         "ip": {
-          "bytes": 694,
+          "bytes": 796,
           "label": "IP-сети TXT",
           "path": "russian/rzd/rzd_ip.txt",
-          "sha256": "fe23b241d3b35fcc9eb749d2007a45070496c159e35622af546e99732a626e39"
+          "sha256": "39a0dd58bb4cbdf215cabf060f35d4b0cd2769759ffe2df20f7fc416692a8893"
         }
       },
       "hosts": [
+        "rzd-bonus.ru",
         "rzd.ru"
       ],
       "id": "service-rzd",
       "name": "РЖД — rzd.ru",
       "records": {
-        "bat": 41,
-        "domains": 1,
-        "ipv4": 41,
+        "bat": 47,
+        "domains": 2,
+        "ipv4": 47,
         "ipv6": 0
       },
       "region": "russian",
@@ -3608,11 +5316,6 @@
           "provider": "impdomain",
           "sha256": "a4f7391f4ac5d4e11ef131bfab0987d84fbe1da01d1543775e7d768e5072dddd",
           "url": "https://impdomain.com/api/v1/services/rzd.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "ab256403e9916b0c4c2f423343138fddb0e63543fd495efcbeb9af58bde7e21d",
-          "url": "https://impdomain.com/services/rzd.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -3701,33 +5404,38 @@
       ],
       "files": {
         "bat": {
-          "bytes": 2203,
+          "bytes": 3272,
           "label": "BAT",
           "path": "russian/smotrim/smotrim.bat",
-          "sha256": "f5f47d4b72bde72a2c328ac0a783da03e858bc281fcf2d3b0b604f55cb6cd9c9"
+          "sha256": "963ce57818825b944a361c29c39360be27003b216426155f274a906a68ff061a"
         },
         "domains": {
-          "bytes": 11,
+          "bytes": 90,
           "label": "Домены TXT",
           "path": "russian/smotrim/smotrim_domen.txt",
-          "sha256": "fdbbad4eb92de1286e263bfaedaa13b9b4a80d2205c4cf323540aaa141e4c33f"
+          "sha256": "34fbe21f1c022c2447014b4640cabe42fb68ab742f258651427667cf1f8812fc"
         },
         "ip": {
-          "bytes": 692,
+          "bytes": 1026,
           "label": "IP-сети TXT",
           "path": "russian/smotrim/smotrim_ip.txt",
-          "sha256": "f37ffbd8cabeb42c3b15456a06be24e4a9988ba4a02d7ddf44296194b2966880"
+          "sha256": "c32c6e92af7b25d46d98e75500797929a400a2590489cff1fca2329f778eed7e"
         }
       },
       "hosts": [
-        "smotrim.ru"
+        "creatives.al-adtech.com",
+        "smotrim.ru",
+        "st.hybrid.ai",
+        "tns-counter.ru",
+        "top-fwz1.mail.ru",
+        "yandex.ru"
       ],
       "id": "service-smotrim",
       "name": "Смотрим — smotrim.ru",
       "records": {
-        "bat": 43,
-        "domains": 1,
-        "ipv4": 43,
+        "bat": 64,
+        "domains": 6,
+        "ipv4": 64,
         "ipv6": 0
       },
       "region": "russian",
@@ -3747,11 +5455,6 @@
           "provider": "impdomain",
           "sha256": "f2facb5bdc11543aaad59ceaabea8c96aae3dc4d92bfd51b266d6ef1b3bba124",
           "url": "https://impdomain.com/api/v1/services/smotrim.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "0a17cf52852e7324d9b7da7f2681871a7fa820e02de6661835e365a6c5b0a717",
-          "url": "https://impdomain.com/services/smotrim.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -3768,33 +5471,41 @@
       ],
       "files": {
         "bat": {
-          "bytes": 157,
+          "bytes": 208,
           "label": "BAT",
           "path": "russian/sfr/sfr.bat",
-          "sha256": "9049c3e7699acb07cc1775277a081898ed00c10c401285a2a6426dccd22a37da"
+          "sha256": "93b97fd93cd87f0561a6d14d52b8599175c7baff9eee797918e684b8d1c89b6e"
         },
         "domains": {
-          "bytes": 11,
+          "bytes": 147,
           "label": "Домены TXT",
           "path": "russian/sfr/sfr_domen.txt",
-          "sha256": "8c006d566570f22388e8e054553fc94a941c8ccf6801e8c291bdb901b60259c7"
+          "sha256": "28e0884ddd208458ee48160b4179218b8828604f8ca2dcf343b7450624f263ee"
         },
         "ip": {
-          "bytes": 50,
+          "bytes": 66,
           "label": "IP-сети TXT",
           "path": "russian/sfr/sfr_ip.txt",
-          "sha256": "f4c56f2356012a7a781810cd37087f1bbcde336ac4ae93abe07defdbe04bb48b"
+          "sha256": "6f2e2f287d744118706f59fbf28af94c9c076ad2a00bd49c6ddbd8e26ff2a777"
         }
       },
       "hosts": [
-        "sfr.gov.ru"
+        "api-maps.yandex.ru",
+        "counter.yadro.ru",
+        "d5.ca.bb.a0.top.mail.ru",
+        "mc.yandex.ru",
+        "new-cw.cc.gov.ru",
+        "pos.gosuslugi.ru",
+        "sfr.gov.ru",
+        "stat.sputnik.ru",
+        "yastatic.net"
       ],
       "id": "service-sfr",
       "name": "Социальный фонд России — sfr.gov.ru",
       "records": {
-        "bat": 3,
-        "domains": 1,
-        "ipv4": 3,
+        "bat": 4,
+        "domains": 9,
+        "ipv4": 4,
         "ipv6": 0
       },
       "region": "russian",
@@ -3814,11 +5525,6 @@
           "provider": "impdomain",
           "sha256": "28e0884ddd208458ee48160b4179218b8828604f8ca2dcf343b7450624f263ee",
           "url": "https://impdomain.com/api/v1/services/sfr.gov.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "9049c3e7699acb07cc1775277a081898ed00c10c401285a2a6426dccd22a37da",
-          "url": "https://impdomain.com/services/sfr.gov.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -3843,10 +5549,10 @@
           "sha256": "f64cea2497009df9309f59185b8cd768c3fd0f4b1c9f24b7f15d72c0484d86cd"
         },
         "domains": {
-          "bytes": 9,
+          "bytes": 83,
           "label": "Домены TXT",
           "path": "russian/nalog/nalog_domen.txt",
-          "sha256": "635fd59a962533a9f88e5d6b457db71550ca5b8d2fabae044fff9d3e0b3e6e7f"
+          "sha256": "0947e73f367796ea0f1a15d567b1ab5a75c6fa81f5c0d8531f08885574c43d44"
         },
         "ip": {
           "bytes": 695,
@@ -3856,13 +5562,18 @@
         }
       },
       "hosts": [
-        "nalog.ru"
+        "mc.yandex.ru",
+        "nalog.gov.ru",
+        "nalog.ru",
+        "pos.gosuslugi.ru",
+        "stat.sputnik.ru",
+        "vashkontrol.ru"
       ],
       "id": "service-nalog",
       "name": "ФНС России — nalog.ru",
       "records": {
         "bat": 41,
-        "domains": 1,
+        "domains": 6,
         "ipv4": 41,
         "ipv6": 0
       },
@@ -3883,11 +5594,6 @@
           "provider": "impdomain",
           "sha256": "7e8c91edcc34de37d776a52393e5ac8047bf22dc3846c7dca493131a60e5b93c",
           "url": "https://impdomain.com/api/v1/services/nalog.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "d367d2f73ec12ff17c90e8d2bae03cb8c55b27181f2bf43157addd148259a3ec",
-          "url": "https://impdomain.com/services/nalog.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -3906,33 +5612,46 @@
       ],
       "files": {
         "bat": {
-          "bytes": 1465,
+          "bytes": 1567,
           "label": "BAT",
           "path": "russian/yandex/yandex.bat",
-          "sha256": "e7b9a1f515b1220275d22de1e841c7b990ef92a4ac6cbea06c85392d4e7bccdb"
+          "sha256": "647920f811b6d6be2df3fd22cef25aec025558a271219263566617f0b83d9daa"
         },
         "domains": {
-          "bytes": 10,
+          "bytes": 225,
           "label": "Домены TXT",
           "path": "russian/yandex/yandex_domen.txt",
-          "sha256": "5385cc8e10097fa30757e6c9ca5e3e394b2c5f7e103d586f6a251c5a56e5fc85"
+          "sha256": "ae02e90ff34582373a04820696331fe14b64c45009ec57af64b86aaba6e24258"
         },
         "ip": {
-          "bytes": 450,
+          "bytes": 482,
           "label": "IP-сети TXT",
           "path": "russian/yandex/yandex_ip.txt",
-          "sha256": "6780f98a4e1db92bf9b387b1fafdb1bb827195d5c1bfc68e8e1edcbfdf529f62"
+          "sha256": "dd820cdcec0586d45d07ba085850100e0c61bf2d50aad6f57d2eb0363b079217"
         }
       },
       "hosts": [
-        "yandex.ru"
+        "avatars.dzeninfra.ru",
+        "avatars.mds.yandex.net",
+        "dzen.ru",
+        "r.mradx.net",
+        "rs.mail.ru",
+        "s3.dzeninfra.ru",
+        "sdk-api.apptracer.ru",
+        "static-mon.yandex.net",
+        "static.dzeninfra.ru",
+        "sun1-54.userapi.com",
+        "top-fwz1.mail.ru",
+        "yandex.com",
+        "yandex.ru",
+        "yastatic.net"
       ],
       "id": "service-yandex",
       "name": "Яндекс — yandex.ru",
       "records": {
-        "bat": 29,
-        "domains": 1,
-        "ipv4": 29,
+        "bat": 31,
+        "domains": 14,
+        "ipv4": 31,
         "ipv6": 0
       },
       "region": "russian",
@@ -3945,6 +5664,11 @@
         },
         {
           "provider": "impdomain",
+          "sha256": "39b104acd31909ea66f8b0ae64127f11e6e43caefb634008bdb00a76bdbfc1f8",
+          "url": "https://impdomain.com/api/v1/services/yandex.com/data/domains"
+        },
+        {
+          "provider": "impdomain",
           "sha256": "fb2d70968f259c0db0e7ae24841831a3cf37e8fa66efa2cdbd3f2225b82d982b",
           "url": "https://impdomain.com/api/v1/services/yandex.ru/data/cidr4"
         },
@@ -3952,16 +5676,6 @@
           "provider": "impdomain",
           "sha256": "911b28eaa1e5da13591f88e38c783bdeb0ea81815282b80baca1580f60eeaba6",
           "url": "https://impdomain.com/api/v1/services/yandex.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "39b104acd31909ea66f8b0ae64127f11e6e43caefb634008bdb00a76bdbfc1f8",
-          "url": "https://impdomain.com/api/v1/services/yandex.com/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "8b2330678a63406f65324ef7fc237acd4c66ed07eec4b9309703eb0f835a8542",
-          "url": "https://impdomain.com/services/yandex.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -3984,10 +5698,10 @@
           "sha256": "67c738477f770f2e49602d7c09b529e939daa8470f7ee971c407ff41c85b022e"
         },
         "domains": {
-          "bytes": 12,
+          "bytes": 25,
           "label": "Домены TXT",
           "path": "russian/keenetic/keenetic_domen.txt",
-          "sha256": "d813db216e6001cf9bf086e8aa192bfc2f4620c16d1eabf733b2002af7e872b9"
+          "sha256": "10e74788ee58d5e9c7173107359bd11a0a9ee2cb67fbd77f8c1eb194e27d15f4"
         },
         "ip": {
           "bytes": 216,
@@ -3997,13 +5711,14 @@
         }
       },
       "hosts": [
-        "keenetic.ru"
+        "keenetic.ru",
+        "mc.yandex.ru"
       ],
       "id": "service-keenetic",
       "name": "Keenetic — keenetic.ru",
       "records": {
         "bat": 14,
-        "domains": 1,
+        "domains": 2,
         "ipv4": 14,
         "ipv6": 0
       },
@@ -4024,11 +5739,6 @@
           "provider": "impdomain",
           "sha256": "10e74788ee58d5e9c7173107359bd11a0a9ee2cb67fbd77f8c1eb194e27d15f4",
           "url": "https://impdomain.com/api/v1/services/keenetic.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "57278a04b37e6fb7a2af9813f65f3f001c6771f6372576a6fffa8f88a80e6524",
-          "url": "https://impdomain.com/services/keenetic.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -4051,10 +5761,10 @@
           "sha256": "810704a260c49b0528c8bbf268cbb931f56502534083c2215b16cfa4d1012c24"
         },
         "domains": {
-          "bytes": 8,
+          "bytes": 51,
           "label": "Домены TXT",
           "path": "russian/kion/kion_domen.txt",
-          "sha256": "c3522441df766853254586a192dfadfad15fd7faeebb5a1cee7b73891a3078ca"
+          "sha256": "4527ffa6bce102481fdaefb43f1391307b43b259ab19d91e22a1073523ff77a9"
         },
         "ip": {
           "bytes": 901,
@@ -4064,13 +5774,16 @@
         }
       },
       "hosts": [
-        "kion.ru"
+        "impressions.onelink.me",
+        "kion.ru",
+        "mc.yandex.ru",
+        "mts.ru"
       ],
       "id": "service-kion",
       "name": "KION",
       "records": {
         "bat": 55,
-        "domains": 1,
+        "domains": 4,
         "ipv4": 55,
         "ipv6": 0
       },
@@ -4091,11 +5804,6 @@
           "provider": "impdomain",
           "sha256": "2b055bebee1cad88eb56187b0db2ca76a58821e0ca23b6b7423a307a15bc3890",
           "url": "https://impdomain.com/api/v1/services/kion.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "e00a636f5cc6abf2448bc1593c1eb90116ea4fd79c5ee251454a47035c4138ad",
-          "url": "https://impdomain.com/services/kion.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -4112,33 +5820,40 @@
       ],
       "files": {
         "bat": {
-          "bytes": 3416,
+          "bytes": 4441,
           "label": "BAT",
           "path": "russian/okko/okko.bat",
-          "sha256": "4c2c57e2ff9e9bb474223ca055dddd8e6edcb38d6aa0cb66025bcdc2220c0006"
+          "sha256": "9ab4444988db23aac638b578bed923e475977d5c2612b2ba5e580c2c5c963792"
         },
         "domains": {
-          "bytes": 8,
+          "bytes": 116,
           "label": "Домены TXT",
           "path": "russian/okko/okko_domen.txt",
-          "sha256": "7e4efeb161da15f443aee0b360f4a714bc0eef7a05834c32b10774e463f9dec0"
+          "sha256": "4d569932033442d1106c94668a57586068aa23a38b2f375bb3f9d77bc6237498"
         },
         "ip": {
-          "bytes": 1067,
+          "bytes": 1392,
           "label": "IP-сети TXT",
           "path": "russian/okko/okko_ip.txt",
-          "sha256": "1f862c21521accdc0e47cae686eedc434250aff6ad96de462aef5032923d5f4e"
+          "sha256": "2eb2dc2c250d6525e9ce952e4954a84b3d1f92da4b145a205be21455a15c5845"
         }
       },
       "hosts": [
-        "okko.ru"
+        "ctx.playfamily.ru",
+        "matomo.datago.ru",
+        "mc.yandex.ru",
+        "okko.tv",
+        "stat.playfamily.ru",
+        "stream.datago.ru",
+        "top-fwz1.mail.ru",
+        "vk.com"
       ],
       "id": "service-okko",
       "name": "Okko",
       "records": {
-        "bat": 67,
-        "domains": 1,
-        "ipv4": 67,
+        "bat": 87,
+        "domains": 8,
+        "ipv4": 87,
         "ipv6": 0
       },
       "region": "russian",
@@ -4158,11 +5873,6 @@
           "provider": "impdomain",
           "sha256": "64ffc40850523674b0d7d297233c68c90e3de70b2ca5b4e572448d36ae2c61cf",
           "url": "https://impdomain.com/api/v1/services/okko.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "16c7efa75f378e3bde6acdf3da73792677711a88017a7609d7c2d70d240435fd",
-          "url": "https://impdomain.com/services/okko.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -4185,10 +5895,10 @@
           "sha256": "c46eb624d27d2523a505ff437fb6f107fe357e4d17ec4792383d992b75093c3b"
         },
         "domains": {
-          "bytes": 12,
+          "bytes": 65,
           "label": "Домены TXT",
           "path": "russian/premier/premier_domen.txt",
-          "sha256": "cb2b27862f2b506d54cebe03ca976789f09b4a751016c5d8e7f58b7f32ddbc1b"
+          "sha256": "d14047aa0d339052149b50737d223f4e9ec81e54a31a5925623e3f2b28899db7"
         },
         "ip": {
           "bytes": 929,
@@ -4198,13 +5908,14 @@
         }
       },
       "hosts": [
-        "premier.one"
+        "forsale.spaceship-cdn.com",
+        "marketplacestats.service.spaceship.com"
       ],
       "id": "service-premier",
       "name": "PREMIER",
       "records": {
         "bat": 58,
-        "domains": 1,
+        "domains": 2,
         "ipv4": 58,
         "ipv6": 0
       },
@@ -4225,11 +5936,6 @@
           "provider": "impdomain",
           "sha256": "d14047aa0d339052149b50737d223f4e9ec81e54a31a5925623e3f2b28899db7",
           "url": "https://impdomain.com/api/v1/services/premiere.one/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "cb792ff515b424a071fd0681955e1dfa7ddc550b2f27b4b242f1ca97712c4bb7",
-          "url": "https://impdomain.com/services/premiere.one"
         }
       ],
       "updated": "2026-12-08"
@@ -4316,10 +6022,10 @@
           "sha256": "4e1fb6465e2271266f944bb23ec167f74a7358bf1d672464d425d510ef5dcc52"
         },
         "domains": {
-          "bytes": 10,
+          "bytes": 496,
           "label": "Домены TXT",
           "path": "russian/rutube/RUTUBE_domen.txt",
-          "sha256": "8c9884c57fa4cebd2c498bc9e137b4604eec808d8b71d6783eb90b126d4b25bf"
+          "sha256": "a142490e6573b0e2b9cb2389f6e6d9c23f23c12d13e77e4945ae5c46685a2ba2"
         },
         "ip": {
           "bytes": 1009,
@@ -4329,13 +6035,45 @@
         }
       },
       "hosts": [
-        "rutube.ru"
+        "accounts.rutube.ru",
+        "ads.rutube.ru",
+        "api.rutube.ru",
+        "api.vigo.one",
+        "cdn.rutube.ru",
+        "cdn.uxfeedback.ru",
+        "dev.rutube.ru",
+        "fb-cdn.premier.one",
+        "gid.ru",
+        "goya.rutube.ru",
+        "help.rutube.ru",
+        "live.rutube.ru",
+        "log.rutube.ru",
+        "m.rutube.ru",
+        "pic.rtbcdn.ru",
+        "pic.rutubelist.ru",
+        "pladform.ru",
+        "player.rutube.ru",
+        "river-3-354.rtbcdn.ru",
+        "rutube.com",
+        "rutube.net",
+        "rutube.ru",
+        "rutube.sport",
+        "rutubelist.ru",
+        "sso.rutube.ru",
+        "static.rtbcdn.ru",
+        "static.rutube.ru",
+        "support.rutube.ru",
+        "sync.rutube.ru",
+        "test.rutube.ru",
+        "video.rutube.ru",
+        "widget-api.uxfeedback.ru",
+        "www.rutube.ru"
       ],
       "id": "service-rutube",
       "name": "RUTUBE — rutube.ru",
       "records": {
         "bat": 63,
-        "domains": 1,
+        "domains": 33,
         "ipv4": 63,
         "ipv6": 0
       },
@@ -4361,11 +6099,6 @@
           "provider": "impdomain",
           "sha256": "79d57a1e0f25cb3e82b5eeacc12bce1522c2cf3b92b66751d37f32a0df91c0dd",
           "url": "https://impdomain.com/api/v1/services/rutube.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "e43aedb0e9471864986d8a3eea0d075489e0b9e9804225b8d4ac3bdcaf7b45f1",
-          "url": "https://impdomain.com/services/rutube.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -4388,10 +6121,10 @@
           "sha256": "84451e75abdf637ce1dbf4a41d02abd37051271a2ff24fce563a0df0ec9dca63"
         },
         "domains": {
-          "bytes": 8,
+          "bytes": 233,
           "label": "Домены TXT",
           "path": "russian/viju/viju_domen.txt",
-          "sha256": "2b08d47da1f689fd9825e1c7e48bee828cf00b3b5d17325302e93059283d2142"
+          "sha256": "4dc7dd9ae1a176d39b73398c4531b37c49977b466b015c6d329ccbf32f2d2fad"
         },
         "ip": {
           "bytes": 733,
@@ -4401,13 +6134,26 @@
         }
       },
       "hosts": [
-        "viju.ru"
+        "ad.adriver.ru",
+        "api.expf.ru",
+        "api.flocktory.com",
+        "get4click.ru",
+        "mc.yandex.ru",
+        "news.gnezdo.ru",
+        "p.cityadstrack.com",
+        "rnnxdki1nv.a.trbcdn.net",
+        "top-fwz1.mail.ru",
+        "viasat-small.cdnvideo.ru",
+        "viasat-vod-hls.cdnvideo.ru",
+        "viju.ru",
+        "vk.com",
+        "wcm.weborama-tech.ru"
       ],
       "id": "service-viju",
       "name": "Viju",
       "records": {
         "bat": 45,
-        "domains": 1,
+        "domains": 14,
         "ipv4": 45,
         "ipv6": 0
       },
@@ -4428,11 +6174,6 @@
           "provider": "impdomain",
           "sha256": "1de2b13a987e52248470651d1b84e011816a70e213bc6d515128917173ca6566",
           "url": "https://impdomain.com/api/v1/services/viju.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "05be6112489d1664350c792c3b49b2659e1f599d64c9d6585fc318087ffc24ac",
-          "url": "https://impdomain.com/services/viju.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -4449,34 +6190,49 @@
       ],
       "files": {
         "bat": {
-          "bytes": 2692,
+          "bytes": 3357,
           "label": "BAT",
           "path": "russian/wink/wink.bat",
-          "sha256": "8fdec5b7e3783ad0b8d91f66f00fe7e214184671b5e8e8cca9c03ee79077cb45"
+          "sha256": "72724a22ba8aefe62f8542dfce4ec6be4f200c9d0194c3f9d8fa90d4a08f4e90"
         },
         "domains": {
-          "bytes": 19,
+          "bytes": 364,
           "label": "Домены TXT",
           "path": "russian/wink/wink_domen.txt",
-          "sha256": "6e5b7b9890825a7eb8b0fd4ae708cae0f09095e02731da13a02195a018e0f7fd"
+          "sha256": "79d1ea21ced628b1d6005569117aed8b514168d11f81df117dfc391fa7d52178"
         },
         "ip": {
-          "bytes": 848,
+          "bytes": 1058,
           "label": "IP-сети TXT",
           "path": "russian/wink/wink_ip.txt",
-          "sha256": "2b5436938bcefe0de45f0c32dacf188a6efb270fc5b6644ae7cd029835ee820c"
+          "sha256": "8e1ce6cf42a7d97b4d77277387468cef4bcb25d5a1428f786934a540578b904c"
         }
       },
       "hosts": [
-        "wink.rt.ru",
+        "a3285275271-s73767.cdn.ngenix.net",
+        "abt.s3.yandex.net",
+        "bs.serving-sys.ru",
+        "cdn.targetads.io",
+        "cnt-lbrc-itv04.restream-media.net",
+        "cnt-m7-itv01.svc.iptv.rt.ru",
+        "d2805e33-b6ea-41a6-aaee-feecf4b1490a.rum-reflector.ngenix.net",
+        "images.iptv.rt.ru",
+        "mc.yandex.ru",
+        "rum-jobs.ngenix.net",
+        "rum-static.ngenix.net",
+        "rum.ngenix.net",
+        "static.iptv.rt.ru",
+        "tns-counter.ru",
+        "top-fwz1.mail.ru",
+        "vk.com",
         "wink.ru"
       ],
       "id": "service-wink",
       "name": "Wink",
       "records": {
-        "bat": 52,
-        "domains": 2,
-        "ipv4": 52,
+        "bat": 65,
+        "domains": 17,
+        "ipv4": 65,
         "ipv6": 0
       },
       "region": "russian",
@@ -4496,11 +6252,6 @@
           "provider": "impdomain",
           "sha256": "79d1ea21ced628b1d6005569117aed8b514168d11f81df117dfc391fa7d52178",
           "url": "https://impdomain.com/api/v1/services/wink.ru/data/domains"
-        },
-        {
-          "provider": "impdomain",
-          "sha256": "eb71efc0cd1b7c8b870182f500b627ac0fdcbcdb4b12ab50eb66f55a43376af4",
-          "url": "https://impdomain.com/services/wink.ru"
         }
       ],
       "updated": "2026-12-08"
@@ -27679,7 +29430,7 @@
       "updated": "2026-12-08"
     }
   ],
-  "version": "f4b1885591aeb9f9",
+  "version": "101a0fa7742be26f",
   "visible_counts": {
     "foreign": 287,
     "russian": 133

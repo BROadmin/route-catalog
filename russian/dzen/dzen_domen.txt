@@ -1,1 +1,8 @@
+avatars.dzeninfra.ru
 dzen.ru
+s3.dzeninfra.ru
+sdk-api.apptracer.ru
+static.dzeninfra.ru
+sun1-54.userapi.com
+top-fwz1.mail.ru
+yandex.ru

@@ -1,1 +1,6 @@
+mc.yandex.ru
+nalog.gov.ru
 nalog.ru
+pos.gosuslugi.ru
+stat.sputnik.ru
+vashkontrol.ru
