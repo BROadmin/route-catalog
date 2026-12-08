@@ -302,10 +302,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 517,
+          "bytes": 4433,
           "label": "BAT",
           "path": "foreign/chatgpt/chatgpt.bat",
-          "sha256": "85a0abbdf46800c22a0717a8ee2681f9625c52b1b46ebe47ac233a4f0e90824e"
+          "sha256": "39fd55682bbad34d31908007cd5497b18340dbcb19bb77b3c162c03ed230c233"
         },
         "domains": {
           "bytes": 12,
@@ -314,10 +314,10 @@
           "sha256": "fcf0ced4cf30e52df70f34614e5ea7e710b79e4c1d13d2c64021e5cf72838bc7"
         },
         "ip": {
-          "bytes": 157,
+          "bytes": 1384,
           "label": "IP-сети TXT",
           "path": "foreign/chatgpt/chatgpt_ip.txt",
-          "sha256": "cad941fbb2555e09178c78084f87c8cdc9c30c9f5e505c762d44ae0e17aa4cae"
+          "sha256": "b7c7019c1d65ed571763b4964ee80872e3772d2644dd7861d6f924b4e3e861aa"
         }
       },
       "hosts": [
@@ -326,9 +326,9 @@
       "id": "chatgpt",
       "name": "ChatGPT (OpenAI)",
       "records": {
-        "bat": 10,
+        "bat": 85,
         "domains": 1,
-        "ipv4": 10,
+        "ipv4": 85,
         "ipv6": 0
       },
       "region": "foreign",
@@ -341,11 +341,11 @@
         },
         {
           "provider": "impdomain",
-          "sha256": "2e3e581cde67323f2fc374e654ccee033e10968958a7c08f4b9198f85d487364",
-          "url": "https://impdomain.com/services/chatgpt.com"
+          "sha256": "9f238e1cc3b7637f4069ce838890c25a74de0e800d9368c49b551bf91bc5b472",
+          "url": "https://impdomain.com/api/v1/services/chatgpt.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-07"
+      "updated": "2026-12-08"
     },
     {
       "aliases": [],
@@ -26676,7 +26676,7 @@
       "updated": "2026-12-08"
     }
   ],
-  "version": "ccf4b824ad84dbbc",
+  "version": "76f253f712a035e3",
   "visible_counts": {
     "foreign": 287,
     "russian": 132
