@@ -1,59 +1,7 @@
 {
-  "absent_services": [
-    {
-      "code": 404,
-      "family": "cidr4",
-      "id": "service-ok",
-      "reason": "HTTP Error 404: Not Found",
-      "service": "ok.ru"
-    },
-    {
-      "code": 404,
-      "family": "ip6",
-      "id": "service-ok",
-      "reason": "HTTP Error 404: Not Found",
-      "service": "ok.ru"
-    },
-    {
-      "code": 404,
-      "family": "domains",
-      "id": "service-ok",
-      "reason": "HTTP Error 404: Not Found",
-      "service": "ok.ru"
-    },
-    {
-      "code": 404,
-      "family": "cidr4",
-      "id": "service-tor",
-      "reason": "HTTP Error 404: Not Found",
-      "service": "torproject.org"
-    },
-    {
-      "code": 404,
-      "family": "ip6",
-      "id": "service-tor",
-      "reason": "HTTP Error 404: Not Found",
-      "service": "torproject.org"
-    },
-    {
-      "code": 404,
-      "family": "domains",
-      "id": "service-tor",
-      "reason": "HTTP Error 404: Not Found",
-      "service": "torproject.org"
-    }
-  ],
-  "changes": [
-    {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "service-manus",
-      "prefixes_after": 252,
-      "prefixes_before": 252,
-      "unlisted": false
-    }
-  ],
-  "deferred": 318,
+  "absent_services": [],
+  "changes": [],
+  "deferred": 321,
   "errors": [],
   "impdomain_services": 80,
   "rockblack_commit": "ea48594f9a3a9ab2df62d454f897b5f69c373ba2"
