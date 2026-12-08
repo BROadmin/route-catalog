@@ -95,7 +95,7 @@ def build(data_path, output, web, repo="", profile_path=PROFILE):
         expanded_data = temp / "expanded.json"
         expanded_data.write_bytes(catalog.json_bytes(data))
         staged = temp / "site"
-        current_only = data.get("source_policy") == "rockblack-impdomain"
+        current_only = data.get("source_policy") in catalog.TWO_SOURCE_POLICIES
         catalog.build(app_data, staged, web, repo,
                       alternate=None if current_only else ("Расширенный каталог", "expanded/"))
         current = catalog.build(expanded_data, staged / EXPANDED, web, repo,
