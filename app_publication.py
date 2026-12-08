@@ -1,0 +1,120 @@
+"""Build the compatible BROray catalog together with expanded manual downloads."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import tempfile
+
+import catalog
+
+
+PROFILE = catalog.ROOT / "data/broray-app-profile.json"
+EXPANDED = "expanded"
+
+
+def approved_profile(path):
+    profile = json.loads(path.read_bytes())
+    if profile["schema"] != 1:
+        raise ValueError("Неподдерживаемая версия каталога для BROray")
+    rows = {row["id"]: row for row in profile["services"]}
+    required = frozenset().union(*catalog.REQUIRED_INITIAL.values())
+    if len(profile["services"]) != len(required) or set(rows) != required:
+        raise ValueError("Состав встроенных карточек BROray неполон")
+    for row in rows.values():
+        if row["id"] not in catalog.REQUIRED_INITIAL[row["region"]]:
+            raise ValueError(f'Неверный раздел карточки BROray {row["id"]}')
+        contents = catalog.file_bytes(row["prefixes"], row["domains"])
+        if set(contents) != set(row["files"]) or set(contents) != set(catalog.FORMATS):
+            raise ValueError(f'Неполная карточка BROray {row["id"]}')
+        if len({ref["provider"] for ref in row["sources"]}) < 2:
+            raise ValueError(f'Недостаточно источников для {row["id"]}')
+        for kind, body in contents.items():
+            ref = row["files"][kind]
+            if ref["sha256"] != catalog.sha256(body) or ref["bytes"] != len(body):
+                raise ValueError(f'Содержимое карточки BROray изменилось {row["id"]}')
+    return rows
+
+
+def project(data, profile):
+    result = []
+    for row in data["services"]:
+        curated = profile.get(row["id"])
+        if curated is None:
+            result.append(row)
+            continue
+        if row["region"] != curated["region"] or row["slug"] != curated["slug"]:
+            raise ValueError(f'Путь карточки BROray изменился {row["id"]}')
+        for kind, ref in curated["files"].items():
+            if catalog.relative_path(row, catalog.FORMATS[kind][1]) != ref["path"]:
+                raise ValueError(f'Имя выгрузки BROray изменилось {row["id"]}')
+        scoped = {**row, **{key: curated[key] for key in ("prefixes", "domains", "sources", "updated")}}
+        for field in ("dns_prefixes", "dns_hosts", "split_bat", "bat_priority"):
+            scoped.pop(field, None)
+        result.append(scoped)
+    return {**data, "services": result}
+
+
+def verify_app_manifest(manifest, profile):
+    rows = [row for row in manifest["services"] if row["id"] in profile]
+    scoped = {row["id"]: row for row in rows}
+    if set(scoped) != set(profile) or len(scoped) != len(rows):
+        raise ValueError("Публикация не содержит ровно 70 утверждённых карточек BROray")
+    for card_id, expected in profile.items():
+        row = scoped[card_id]
+        if any(row[key] != expected[key] for key in ("slug", "region", "updated", "sources")):
+            raise ValueError(f"Манифест изменяет описание карточки BROray {card_id}")
+        files = {kind: {key: ref[key] for key in ("path", "bytes", "sha256")}
+                 for kind, ref in row["files"].items()}
+        if files != expected["files"] or row.get("bat_parts"):
+            raise ValueError(f"Манифест изменяет выгрузку BROray {card_id}")
+
+
+def verify(output, profile_path=PROFILE):
+    profile = approved_profile(profile_path)
+    expanded = output / EXPANDED
+    if not expanded.is_dir() or expanded.is_symlink():
+        raise ValueError("Публикация не содержит расширенный каталог")
+    manual = catalog.verify(expanded)
+    app = catalog.verify(output, verified_subdirectory=EXPANDED)
+    verify_app_manifest(app, profile)
+    return {"app": app, "expanded": manual}
+
+
+def build(data_path, output, web, repo="", profile_path=PROFILE):
+    if output.exists():
+        raise FileExistsError(f"Каталог вывода уже существует: {output}")
+    data = catalog.load_catalog(data_path)
+    profile = approved_profile(profile_path)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".public-", dir=output.parent) as temp:
+        temp = Path(temp)
+        app_data = temp / "app.json"
+        app_data.write_bytes(catalog.json_bytes(project(data, profile)))
+        expanded_data = temp / "expanded.json"
+        expanded_data.write_bytes(catalog.json_bytes(data))
+        staged = temp / "site"
+        catalog.build(app_data, staged, web, repo, alternate=("Расширенный каталог", "expanded/"))
+        catalog.build(expanded_data, staged / EXPANDED, web, repo, alternate=("Проверенные маршруты BROray", "../"))
+        manifests = verify(staged, profile_path)
+        os.rename(staged, output)
+    return manifests
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    builder = commands.add_parser("build")
+    builder.add_argument("--data", type=Path, default=catalog.ROOT / "data/catalog.json")
+    builder.add_argument("--output", type=Path, required=True)
+    builder.add_argument("--repo", default="")
+    verifier = commands.add_parser("verify")
+    verifier.add_argument("output", type=Path)
+    args = parser.parse_args()
+    result = (build(args.data, args.output, catalog.ROOT / "web", args.repo)
+              if args.command == "build" else verify(args.output))
+    print(json.dumps({key: manifest["version"] for key, manifest in result.items()}))
+
+
+if __name__ == "__main__":
+    main()
