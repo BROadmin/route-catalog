@@ -173,6 +173,7 @@ def validate(raw):
         raise ValueError("Карточки отличаются от утверждённого списка")
     paths = set()
     ids = set()
+    two_sources = raw.get("source_policy") == "rockblack-impdomain"
     for service in raw["services"]:
         card_id, region, stem, slug = (service[field] for field in ("id", "region", "stem", "slug"))
         if (card_id in ids or not SLUG.fullmatch(card_id) or region not in REGIONS
@@ -186,6 +187,10 @@ def validate(raw):
             raise ValueError(f"Карточка без обязательного описания: {card_id}")
         if not isinstance(service["aliases"], list) or not all(isinstance(value, str) for value in service["aliases"]):
             raise ValueError(f"Некорректные поисковые имена: {card_id}")
+        if service.get("unlisted"):
+            if service["prefixes"] or service["domains"] or service["sources"]:
+                raise ValueError(f"У скрытой карточки есть данные: {card_id}")
+            continue
         if "dns_hosts" in service:
             hosts = service["dns_hosts"]
             allowed = {name for domain in service["domains"] for name in (domain, "www." + domain)}
@@ -211,8 +216,9 @@ def validate(raw):
         formats = set(files)
         if service.get("split_bat") and record_counts(files)["ipv4"] > BAT_LIMIT:
             formats.add("bat")
-        if not providers or (card_id in REQUIRED_INITIAL[region] and
-                             (len(providers) < 2 or formats != FORMATS.keys())):
+        if (not providers or (two_sources and not providers <= {"rockblack", "impdomain"}) or
+                (not two_sources and card_id in REQUIRED_INITIAL[region] and
+                 (len(providers) < 2 or formats != FORMATS.keys()))):
             raise ValueError(f"Неполный комплект исходной карточки: {card_id}")
         if "dns_hosts" in service and not {"google-dns", "cloudflare-dns"} <= providers:
             raise ValueError(f"У DNS-снимка нет двух резолверов: {card_id}")
@@ -266,6 +272,9 @@ def combined_cards(data):
         if (len(member_ids) < 2 or len(set(member_ids)) != len(member_ids)
                 or not set(member_ids) <= cards.keys() or claimed.intersection(member_ids)):
             raise ValueError(f'Некорректный состав общей карточки: {group["slug"]}')
+        member_ids = [card_id for card_id in member_ids if not cards[card_id].get("unlisted")]
+        if len(member_ids) < 2:
+            continue
         members = [cards[card_id] for card_id in member_ids]
         first = members[0]
         slug = group["slug"]
@@ -310,6 +319,8 @@ def write_export(destination, path, body, label):
 def make_manifest(data, destination):
     entries = []
     for service in (*data["services"], *combined_cards(data)):
+        if service.get("unlisted"):
+            continue
         contents = file_bytes(service["prefixes"], service["domains"])
         records = record_counts(contents)
         families = [family for family in (4, 6) if records[f"ipv{family}"]]
@@ -340,7 +351,7 @@ def make_manifest(data, destination):
     counts = dict(Counter(entry["region"] for entry in entries))
     visible = dict(Counter(entry["region"] for entry in visible_cards(entries)))
     return {"schema": 1, "version": sha256(json_bytes(entries))[:16], "counts": counts, "visible_counts": visible,
-            "services": entries}
+            "services": entries, **({"source_policy": data["source_policy"]} if "source_policy" in data else {})}
 
 
 def visible_cards(entries):
@@ -409,7 +420,7 @@ def row(entry, base):
     )
 
 
-def render_page(template, manifest, region, base, repo, alternate=None):
+def render_page(template, manifest, region, base, repo, alternate=None, download_prefix=""):
     h = html.escape
     entries = [item for item in visible_cards(manifest["services"]) if item["region"] == region]
     entries.sort(key=lambda item: (item["name"].casefold(), item["slug"]))
@@ -417,7 +428,7 @@ def render_page(template, manifest, region, base, repo, alternate=None):
     for key, label in REGIONS.items():
         current = ' aria-current="page"' if key == region else ""
         tabs.append(f'<a class="tab" data-region="{key}" href="{base}{key}/"{current}>'
-                    f'{label} <span>{manifest.get("visible_counts", manifest["counts"])[key]}</span></a>')
+                    f'{label} <span>{manifest.get("visible_counts", manifest["counts"]).get(key, 0)}</span></a>')
     categories = "".join(f"<option>{h(name)}</option>" for name in sorted(
         {item["category"] for item in manifest["services"]}))
     providers = "".join(f'<option value="{h(kind, quote=True)}">{h(PROVIDERS.get(kind, kind))}</option>' for kind in sorted(
@@ -433,7 +444,7 @@ def render_page(template, manifest, region, base, repo, alternate=None):
         text, relative = alternate
         alternate_link = f'<a class="text-button" href="{h(base + relative, quote=True)}">{h(text)}</a>'
     return template.substitute(base=base, region=region, tabs="".join(tabs), categories=categories, providers=providers, github=github, alternate=alternate_link,
-                               count=len(entries), moved=moved, rows="\n".join(row(item, base) for item in entries))
+                               count=len(entries), moved=moved, rows="\n".join(row(item, base + download_prefix) for item in entries))
 
 
 def verify(output, *, verified_subdirectory=None):
@@ -441,10 +452,11 @@ def verify(output, *, verified_subdirectory=None):
     if manifest["version"] != sha256(json_bytes(manifest["services"]))[:16]:
         raise ValueError("Общий манифест не соответствует версии")
     counts = dict(Counter(entry["region"] for entry in manifest["services"]))
-    if counts != manifest["counts"] or any(
+    two_sources = manifest.get("source_policy") == "rockblack-impdomain"
+    if counts != manifest["counts"] or (not two_sources and any(
         not required.issubset(entry["id"] for entry in manifest["services"] if entry["region"] == region)
         for region, required in REQUIRED_INITIAL.items()
-    ):
+    )):
         raise ValueError("Состав карточек в выпуске неполный")
     visible = dict(Counter(entry["region"] for entry in visible_cards(manifest["services"])))
     if manifest.get("visible_counts", visible) != visible:
@@ -462,8 +474,12 @@ def verify(output, *, verified_subdirectory=None):
     expected = {"manifest.json", "index.html", "style.css", "app.js", *LICENSES, ".nojekyll",
                 "foreign/index.html", "russian/index.html"}
     for entry in manifest["services"]:
+        if two_sources and (not entry["sources"] or
+                            any(ref["provider"] not in {"rockblack", "impdomain"} for ref in entry["sources"])):
+            raise ValueError(f'Карточка использует сторонний источник: {entry["id"]}')
         if (not entry["files"] or not set(entry["files"]) <= FORMATS.keys() or
-                (entry["id"] in REQUIRED_INITIAL[entry["region"]] and entry["files"].keys() != FORMATS.keys())):
+                (not two_sources and entry["id"] in REQUIRED_INITIAL[entry["region"]] and
+                 entry["files"].keys() != FORMATS.keys())):
             raise ValueError(f'Карточка без полного набора файлов: {entry["id"]}')
         loaded = {}
         for key, file in entry["files"].items():

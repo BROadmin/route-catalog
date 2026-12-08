@@ -21,7 +21,9 @@ class CatalogTests(unittest.TestCase):
         data = catalog.load_catalog(ROOT / "data/catalog.json")
         originals = [item for item in data["services"] if item["id"] in catalog.REQUIRED_INITIAL[item["region"]]]
         self.assertEqual(len(originals), 70)
-        self.assertTrue(all(len(item["sources"]) >= 2 for item in originals))
+        published = [item for item in data["services"] if not item.get("unlisted")]
+        self.assertTrue(all({s["provider"] for s in item["sources"]} <= {"rockblack", "impdomain"}
+                            for item in published))
         self.assertIn("feed-steam", {item["id"] for item in data["services"]})
         self.assertIn("feed-2gis", {item["id"] for item in data["services"]})
         self.assertNotIn("service-facetime", {item["id"] for item in data["services"]})
@@ -45,7 +47,8 @@ class CatalogTests(unittest.TestCase):
             target = Path(temp) / "site"
             catalog.build(ROOT / "data/catalog.json", target, ROOT / "web")
             manifest = json.loads((target / "manifest.json").read_text(encoding="utf-8"))
-            self.assertEqual(len(manifest["services"]), len(data["services"]) + len(catalog.SERVICE_GROUPS))
+            active = [row for row in data["services"] if not row.get("unlisted")]
+            self.assertEqual(len(manifest["services"]), len(active) + len(list(catalog.combined_cards(data))))
             self.assertEqual(sum(manifest["counts"].values()), len(manifest["services"]))
             for entry in manifest["services"]:
                 for file in entry["files"].values():
@@ -61,22 +64,25 @@ class CatalogTests(unittest.TestCase):
             self.assertIn(f'{telegram["records"]["ipv4"]} IPv4 · {telegram["records"]["ipv6"]} IPv6', foreign)
             russian = (target / "russian/index.html").read_text(encoding="utf-8")
             self.assertIn("Госуслуги", russian)
-            self.assertIn("Яндекс.Каптча — Yandex@smartcaptcha", russian)
+            self.assertEqual(catalog.service_title({"slug": "yandex-smartcaptcha", "name": "Yandex@smartcaptcha"}),
+                             "Яндекс.Каптча — Yandex@smartcaptcha")
             self.assertIn("Яндекс — yandex.ru", russian)
             self.assertIn("Детский мир — detmir.ru", russian)
-            adobe = next(entry for entry in manifest["services"] if entry["id"] == "bundle-adobe-combined")
-            self.assertEqual(adobe["anchor"], "adobe")
-            self.assertIn("service-adobe", adobe["members"])
-            self.assertEqual(len(adobe["bat_parts"]), 1)
-            self.assertTrue(all(len((target / part["path"]).read_bytes().splitlines()) <= catalog.BAT_LIMIT
-                                for part in [adobe["files"]["bat"], *adobe["bat_parts"]]))
-            adobe_row = re.search(r'<li class="route" id="adobe".+?</li>', foreign).group()
-            bat_size = sum(part["bytes"] for part in [adobe["files"]["bat"], *adobe["bat_parts"]])
-            self.assertIn(f'data-bat-size="{bat_size}"', adobe_row)
-            self.assertEqual(re.findall(r'download aria-label="[^"]+">([^<]+)</a>', adobe_row),
-                             ["BAT 1/2", "BAT 2/2", "Домены TXT", "IP-сети TXT"])
-            self.assertNotIn('class="route" id="adobe-activation"', foreign)
-            self.assertIn('class="route-alias" id="adobe-activation"', foreign)
+            self.assertIn('class="route" id="adobe"', foreign)
+            for entry in catalog.visible_cards(manifest["services"]):
+                page = foreign if entry["region"] == "foreign" else russian
+                for anchor in entry.get("anchors", ()):
+                    self.assertIn(f'class="route-alias" id="{anchor}"', page)
+                if not entry.get("bat_parts"):
+                    continue
+                parts = [entry["files"]["bat"], *entry["bat_parts"]]
+                self.assertTrue(all(len((target / part["path"]).read_bytes().splitlines()) <= catalog.BAT_LIMIT
+                                    for part in parts))
+                row = catalog.row(entry, "../")
+                bat_size = sum(part["bytes"] for part in parts)
+                self.assertIn(f'data-bat-size="{bat_size}"', row)
+                downloads = re.findall(r'download aria-label="[^"]+">([^<]+)</a>', row)
+                self.assertEqual(downloads[:len(parts)], [part["label"] for part in parts])
 
     def test_domain_only_and_oversized_ip_export(self):
         self.assertEqual(catalog.file_bytes([], ["example.org"]), {"domains": b"example.org\n"})

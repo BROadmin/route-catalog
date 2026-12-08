@@ -1,0 +1,228 @@
+"""Reconcile the public catalog with RockBlack and impDomain."""
+
+import argparse
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+from urllib.parse import quote, unquote, urlsplit
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+import catalog
+import route_union
+from tools.expand_catalog import IMP, ROCK, compact_domains, hosts, key, rock_routes, source
+
+
+POLICY = "rockblack-impdomain"
+KINDS = ("cidr4", "ip6", "domains")
+
+
+def index_labels(body):
+    result = set()
+    for node in ElementTree.fromstring(body).iterfind(".//{*}loc"):
+        url = urlsplit(node.text or "")
+        if url.scheme == "https" and url.netloc == "impdomain.com" and url.path.startswith("/services/"):
+            result.update(hosts((unquote(url.path.removeprefix("/services/")).strip("/"),)))
+    if len(result) < 100:
+        raise ValueError("Неполный индекс impDomain")
+    return result
+
+
+def targets(cards, sitemap):
+    # Keep provider service identities available even if a later response contains no domains.
+    known = [{**card, "domains": list(set(card["domains"]) | set(card.get("imp_labels", ())))} for card in cards]
+    return sorted(route_union.imp_targets(known, sitemap), key=lambda row: row[:2])
+
+
+def fetch_imp(target):
+    card_id, label, _ = target
+    result = {"id": card_id, "label": label, "inputs": {}, "errors": []}
+    for kind in KINDS:
+        try:
+            result["inputs"][kind] = json.loads(route_union.download(f"{route_union.IMP_API}{quote(label)}/data/{kind}"))
+        except route_union.FETCH_ERRORS as error:
+            result["errors"].append({"family": kind, "code": getattr(error, "code", None), "reason": str(error)[:200]})
+    return result
+
+
+def read_imp(entry, label, kind, domains):
+    if (entry["kind"] != kind or entry["source"] != f"service:{label}" or
+            catalog.canonical_domain(entry["name"]) not in ({catalog.canonical_domain(label)} | domains)):
+        raise ValueError("Ответ impDomain относится к другой карточке или семейству")
+    content = entry["content"]
+    if entry["count"] != len(content.splitlines()) or entry["count"] > 12000:
+        raise ValueError("Неполный список impDomain")
+    body = content.encode(encoding="utf-8")
+    if kind == "domains":
+        networks, domain_names = set(), hosts(content.splitlines())
+    else:
+        networks = route_union.read_imp(catalog.json_bytes(entry), label, kind, domains)
+        domain_names = set()
+    url = f"{route_union.IMP_API}{quote(label)}/data/{kind}"
+    return networks, domain_names, source("impdomain", url, body)
+
+
+def rock_read(cards, commit, body):
+    if not re.fullmatch(r"[a-f0-9]{40}", commit):
+        raise ValueError("Некорректная версия RockBlack")
+    files = {}
+    with ZipFile(BytesIO(body)) as archive:
+        for item in archive.infolist():
+            root, _, file = item.filename.partition("/")
+            if (root == f"ip-address-{commit}" and file.startswith(("Global/", "RU-RU/"))
+                    and file.lower().endswith((".bat", "_domain", "_domains")) and item.file_size <= 2 * 1024 * 1024):
+                files[file] = archive.read(item)
+    if sum(name.lower().endswith(".bat") for name in files) < 100 or not any(p.startswith("RU-RU/") for p in files):
+        raise ValueError("Неполный архив RockBlack")
+    groups = defaultdict(list)
+    scopes = {}
+    for (_, label), (bat, domains) in rock_routes(files).items():
+        current = [max(bat, key=lambda pair: route_union.rock_version(pair[0]))] if bat else []
+        groups[key(label)].append((current, domains))
+        for file, _ in bat:
+            scopes[file] = domains
+    result = defaultdict(list)
+    for card in cards:
+        candidates = groups[card["slug"]]
+        watch = card["watch"]
+        requested = unquote(urlsplit(watch[0]).path.split("/", 4)[4]) if watch and watch[0].startswith(ROCK + "main/") else None
+        if requested in scopes:
+            candidates = [([(requested, files[requested])], scopes[requested])]
+        for bat, domains in candidates:
+            for file, raw in bat + domains:
+                if file.lower().endswith(".bat"):
+                    networks = catalog.public_only(catalog.parse_bat(raw))
+                    names = set()
+                else:
+                    networks = set()
+                    names = hosts(raw.decode("utf-8-sig", errors="replace").splitlines())
+                result[card["id"]].append((networks, names, source("rockblack", ROCK + commit + "/" + quote(file), raw)))
+    return result
+
+
+def reconcile_card(card, offers, labels, today):
+    networks, domains, refs = set(), set(), {}
+    for offered, names, ref in offers:
+        if offered or names:
+            networks.update(offered)
+            domains.update(names)
+            refs[ref["url"]] = ref
+    prefixes = sorted(catalog.compact_networks(networks), key=lambda net: (net.version, net))
+    row = {**card, "prefixes": [str(net) for net in prefixes], "domains": compact_domains(domains),
+           "sources": list(refs.values()), "imp_labels": sorted(labels)}
+    for field in ("unlisted", "dns_hosts", "dns_prefixes", "split_bat", "bat_priority"):
+        row.pop(field, None)
+    if not prefixes and not domains:
+        row["unlisted"] = True
+    if sum(net.version == 4 for net in prefixes) > catalog.BAT_LIMIT:
+        row["split_bat"] = True
+    if all(row[k] == card[k] for k in ("prefixes", "domains")):
+        return row
+    return {**row, "updated": today}
+
+
+def snapshot(cards, directory=None, batch=0):
+    dynamic = [card for card in cards if card["watch"] and card["watch"][0].startswith("https://rockbl.info/resolve/")]
+    if directory:
+        sitemap = (directory / "sitemap.xml").read_bytes()
+        commit = (directory / "rock-commit.txt").read_text(encoding="ascii").strip()
+        rock = (directory / "rockblack.zip").read_bytes()
+        rows = [json.loads(line) for line in (directory / "imp-results.jsonl").read_text(encoding="utf-8").splitlines()]
+        live = json.loads((directory / "rock-live.json").read_bytes())
+        live = [(row["id"], [(set(catalog.canonical_networks(entry["networks"])), entry["ref"])
+                             for entry in row["inputs"]], row["errors"]) for row in live]
+        if {c["id"] for c in dynamic} != {row[0] for row in live}:
+            raise ValueError("Неполный снимок RockBlack Resolver")
+        return sitemap, commit, rock, rows, live
+    sitemap = route_union.download(IMP)
+    index_labels(sitemap)
+    commit = json.loads(route_union.download(route_union.ROCK_COMMIT))["sha"]
+    if not re.fullmatch(r"[a-f0-9]{40}", commit):
+        raise ValueError("Некорректная версия RockBlack")
+    rock = route_union.download(route_union.ROCK_ARCHIVE + commit, 12 * 1024 * 1024)
+    visits = targets(cards, sitemap)
+    if batch and visits:
+        period = int(datetime.now(timezone.utc).timestamp()) // (6 * 3600)
+        start = period * batch % len(visits)
+        visits = (visits[start:] + visits[:start])[:batch]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        live = list(pool.map(route_union.rock_live, dynamic))
+        rows = list(pool.map(fetch_imp, visits))
+    return sitemap, commit, rock, rows, live
+
+
+def reconcile(data, today, directory=None, batch=0):
+    cards = data["services"]
+    sitemap, commit, rock, rows, live = snapshot(cards, directory, batch)
+    advertised = index_labels(sitemap)
+    visits = {(cid, label): domains for cid, label, domains in targets(cards, sitemap)}
+    checked = {(row["id"], row["label"]) for row in rows}
+    if (len(checked) != len(rows) or not checked <= visits.keys() or (not batch and checked != visits.keys())):
+        raise ValueError("Неполный или некорректный снимок карточек impDomain")
+    offers = rock_read(cards, commit, rock)
+    errors = []
+    missing = []
+    blocked = {cid for cid, label in visits.keys() - checked}
+    labels = defaultdict(set)
+    for cid, label in visits:
+        labels[cid].add(label)
+    for cid, records, failures in live:
+        offers[cid].extend((nets, set(), ref) for nets, ref in records)
+        if failures:
+            blocked.add(cid)
+            errors.extend(failures)
+    for row in rows:
+        cid, label = row["id"], row["label"]
+        outputs = row["inputs"]
+        failures = {error["family"]: error for error in row["errors"]}
+        if set(outputs).intersection(failures) or set(outputs) | set(failures) != set(KINDS):
+            raise ValueError("Неполный снимок форматов impDomain")
+        for kind, error in failures.items():
+            item = {**error, "id": cid, "service": label}
+            if error["code"] == 404 and catalog.canonical_domain(label) not in advertised:
+                missing.append(item)
+            else:
+                blocked.add(cid)
+                errors.append(item)
+        for kind, entry in outputs.items():
+            try:
+                offers[cid].append(read_imp(entry, label, kind, visits[cid, label]))
+            except route_union.FETCH_ERRORS as error:
+                blocked.add(cid)
+                errors.append({"id": cid, "service": label, "family": kind, "reason": str(error)[:200]})
+    result = [card if card["id"] in blocked else reconcile_card(card, offers[card["id"]], labels[card["id"]], today)
+              for card in cards]
+    changes = [{"id": old["id"], "prefixes_before": len(old["prefixes"]), "prefixes_after": len(new["prefixes"]),
+                "domains_before": len(old["domains"]), "domains_after": len(new["domains"]),
+                "unlisted": bool(new.get("unlisted"))}
+               for old, new in zip(cards, result) if old != new]
+    report = {"rockblack_commit": commit, "impdomain_services": len(checked), "changes": changes,
+              "errors": errors, "absent_services": missing, "deferred": len(blocked)}
+    if blocked and data.get("source_policy") != POLICY:
+        return None, report
+    return catalog.validate({**data, "source_policy": POLICY, "services": result}), report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=catalog.ROOT / "data/catalog.json")
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--snapshot", type=Path)
+    parser.add_argument("--batch", type=int, choices=range(1, 101), default=0, metavar="1-100")
+    args = parser.parse_args()
+    today = datetime.now(timezone.utc).date().isoformat()
+    result, report = reconcile(catalog.load_catalog(args.data), today, args.snapshot, args.batch)
+    args.report.write_bytes(catalog.json_bytes(report))
+    print({"changes": len(report["changes"]), "errors": len(report["errors"]), "deferred": report["deferred"]})
+    if result is None:
+        raise SystemExit("Для первого выпуска нужен полный снимок доступных списков")
+    args.output.write_bytes(catalog.json_bytes(result))
+
+
+if __name__ == "__main__":
+    main()

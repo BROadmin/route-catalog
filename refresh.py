@@ -1,17 +1,13 @@
 """Recheck two live BAT sources for every card and prepare a moderation report."""
 
-import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timezone
 import json
 import re
-from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 import catalog
-import dns_routes
 import official_feeds
 
 
@@ -159,26 +155,9 @@ def inspect_inventory(target):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=catalog.ROOT / "data" / "catalog.json")
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--union-batch", type=int, choices=range(1, 101), metavar="1-100")
-    args = parser.parse_args()
-    today = date.today().isoformat()
-    result, report = refresh(catalog.load_catalog(args.data), today, apply_withdrawals=args.union_batch is None)
-    if args.union_batch:
-        import route_union
+    import route_sources
 
-        period = int(datetime.now(timezone.utc).timestamp()) // (6 * 3600)
-        result, report["route_union"] = route_union.collect(result, today, args.union_batch, period)
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        report["inventory"] = list(pool.map(inspect_inventory, sorted(inventory_targets(result["services"]).items())))
-    report["official_sources"] = official_feeds.collect(today, {card["id"]: card for card in result["services"]})
-    report["dns_snapshots"] = dns_routes.scheduled(result, datetime.now(timezone.utc))
-    args.output.write_bytes(catalog.json_bytes(result))
-    args.report.write_bytes(catalog.json_bytes(report))
-    print(report["counts"])
+    route_sources.main()
 
 
 if __name__ == "__main__":

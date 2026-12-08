@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+from string import Template
 import tempfile
 
 import catalog
@@ -49,10 +50,10 @@ def project(data, profile):
             if catalog.relative_path(row, catalog.FORMATS[kind][1]) != ref["path"]:
                 raise ValueError(f'Имя выгрузки BROray изменилось {row["id"]}')
         scoped = {**row, **{key: curated[key] for key in ("prefixes", "domains", "sources", "updated")}}
-        for field in ("dns_prefixes", "dns_hosts", "split_bat", "bat_priority"):
+        for field in ("dns_prefixes", "dns_hosts", "split_bat", "bat_priority", "unlisted"):
             scoped.pop(field, None)
         result.append(scoped)
-    return {**data, "services": result}
+    return {key: value for key, value in {**data, "services": result}.items() if key != "source_policy"}
 
 
 def verify_app_manifest(manifest, profile):
@@ -94,8 +95,18 @@ def build(data_path, output, web, repo="", profile_path=PROFILE):
         expanded_data = temp / "expanded.json"
         expanded_data.write_bytes(catalog.json_bytes(data))
         staged = temp / "site"
-        catalog.build(app_data, staged, web, repo, alternate=("Расширенный каталог", "expanded/"))
-        catalog.build(expanded_data, staged / EXPANDED, web, repo, alternate=("Проверенные маршруты BROray", "../"))
+        current_only = data.get("source_policy") == "rockblack-impdomain"
+        catalog.build(app_data, staged, web, repo,
+                      alternate=None if current_only else ("Расширенный каталог", "expanded/"))
+        current = catalog.build(expanded_data, staged / EXPANDED, web, repo,
+                                alternate=None if current_only else ("Проверенные маршруты BROray", "../"))
+        if current_only:
+            template = Template((web / "page.html").read_text(encoding="utf-8"))
+            for path, region, base in (("index.html", "foreign", "./"),
+                                       ("foreign/index.html", "foreign", "../"),
+                                       ("russian/index.html", "russian", "../")):
+                page = catalog.render_page(template, current, region, base, repo, download_prefix=f"{EXPANDED}/")
+                (staged / path).write_text(page, encoding="utf-8")
         manifests = verify(staged, profile_path)
         os.rename(staged, output)
     return manifests

@@ -1,12 +1,9 @@
 """Extend published IP lists with the union of service-specific source records."""
 
-import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date
 from io import BytesIO
 import json
-from pathlib import Path
 import re
 from urllib.parse import quote, unquote, urlsplit
 from urllib.request import Request, build_opener
@@ -234,16 +231,9 @@ def collect(data, today, limit=None, start=0):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=catalog.ROOT / "data/catalog.json")
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--report", type=Path, required=True)
-    parser.add_argument("--date", type=date.fromisoformat, default=date.today())
-    args = parser.parse_args()
-    updated, report = collect(catalog.load_catalog(args.data), args.date.isoformat())
-    args.output.write_bytes(catalog.json_bytes(updated))
-    args.report.write_bytes(catalog.json_bytes(report))
-    print({"checked": report["checked"], "updated": len(report["changes"]), "errors": len(report["errors"])})
+    import route_sources
+
+    route_sources.main()
 
 
 if __name__ == "__main__":

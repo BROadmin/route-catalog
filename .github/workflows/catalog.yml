@@ -69,7 +69,7 @@ jobs:
       - name: Collect source records and apply bounded changes
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources)
         run: |
-          python refresh.py --union-batch 80 --output "$RUNNER_TEMP/catalog.json" --report "$RUNNER_TEMP/catalog-review.json"
+          python route_sources.py --batch 80 --output "$RUNNER_TEMP/catalog.json" --report "$RUNNER_TEMP/catalog-review.json"
           if ! cmp -s data/catalog.json "$RUNNER_TEMP/catalog.json"; then
             cp "$RUNNER_TEMP/catalog.json" data/catalog.json
             python app_publication.py build --output "$RUNNER_TEMP/auto-check"
@@ -160,23 +160,21 @@ jobs:
       - name: Publish the moderation report
         if: (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources)) && success()
         run: |
-          if python -c 'import json,sys; r=json.load(open(sys.argv[1])); c=r["counts"]; u=r["route_union"]; sys.exit(not (c.get("review") or c.get("unavailable") or u["changes"] or u["errors"] or any(e["status"] != "unchanged" for e in r["inventory"] + r["official_sources"]) or any(e["status"] in {"review", "unavailable"} for e in r["dns_snapshots"])))' "$RUNNER_TEMP/catalog-review.json"; then
-            if git ls-remote --exit-code origin refs/heads/catalog-review; then
-              git fetch --no-tags origin refs/heads/catalog-review
-              git worktree add --detach "$RUNNER_TEMP/catalog-review" FETCH_HEAD
-            else
-              git worktree add --detach "$RUNNER_TEMP/catalog-review" HEAD
-            fi
-            mkdir -p "$RUNNER_TEMP/catalog-review/moderation"
-            cp "$RUNNER_TEMP/catalog-review.json" "$RUNNER_TEMP/catalog-review/moderation/report.json"
-            git -C "$RUNNER_TEMP/catalog-review" add -- moderation/report.json
-            if ! git -C "$RUNNER_TEMP/catalog-review" diff --cached --quiet; then
-              git -C "$RUNNER_TEMP/catalog-review" commit -m "Record upstream changes for moderation"
-              git -C "$RUNNER_TEMP/catalog-review" push origin HEAD:refs/heads/catalog-review
-            fi
-            printf '[Отчёт о расхождениях источников](%s/%s/blob/catalog-review/moderation/report.json)\n' \
-              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
+          if git ls-remote --exit-code origin refs/heads/catalog-review; then
+            git fetch --no-tags origin refs/heads/catalog-review
+            git worktree add --detach "$RUNNER_TEMP/catalog-review" FETCH_HEAD
+          else
+            git worktree add --detach "$RUNNER_TEMP/catalog-review" HEAD
           fi
+          mkdir -p "$RUNNER_TEMP/catalog-review/moderation"
+          cp "$RUNNER_TEMP/catalog-review.json" "$RUNNER_TEMP/catalog-review/moderation/report.json"
+          git -C "$RUNNER_TEMP/catalog-review" add -- moderation/report.json
+          if ! git -C "$RUNNER_TEMP/catalog-review" diff --cached --quiet; then
+            git -C "$RUNNER_TEMP/catalog-review" commit -m "Record provider refresh for moderation"
+            git -C "$RUNNER_TEMP/catalog-review" push origin HEAD:refs/heads/catalog-review
+          fi
+          printf '[Отчёт проверки источников](%s/%s/blob/catalog-review/moderation/report.json)\n' \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources))
         with:
