@@ -1,7 +1,7 @@
 {
   "counts": {
-    "foreign": 289,
-    "russian": 132
+    "foreign": 290,
+    "russian": 133
   },
   "schema": 1,
   "services": [
@@ -28876,12 +28876,173 @@
         }
       ],
       "updated": "2026-12-08"
+    },
+    {
+      "aliases": [
+        "Codeium — codeium.com",
+        "Windsurf",
+        "codeium.com"
+      ],
+      "anchor": "windsurf",
+      "anchors": [
+        "codeium"
+      ],
+      "bat_families": [
+        4
+      ],
+      "category": "ИИ",
+      "description": "Редактор Windsurf и расширение, ранее известное как Codeium.",
+      "families": [
+        4
+      ],
+      "files": {
+        "bat": {
+          "bytes": 14125,
+          "label": "BAT",
+          "path": "foreign/windsurf-combined/windsurf-combined.bat",
+          "sha256": "a3cb5e1968a5001b7932768681bb93dada50364691834fcb257f107258ef0294"
+        },
+        "domains": {
+          "bytes": 156,
+          "label": "Домены TXT",
+          "path": "foreign/windsurf-combined/windsurf-combined_domen.txt",
+          "sha256": "e6c294da29c68574b323c902817b9218be1a1a71724c2ba3fa573ee6e5cd8203"
+        },
+        "ip": {
+          "bytes": 4349,
+          "label": "IP-сети TXT",
+          "path": "foreign/windsurf-combined/windsurf-combined_ip.txt",
+          "sha256": "4c1f21f5eca9eb1052d2c7da26231fcb6e86f8202e7720ca69855f4d75704658"
+        }
+      },
+      "hosts": [
+        "analytics.tiktok.com",
+        "cdn.logr-ingest.com",
+        "codeium.com",
+        "js.hs-scripts.com",
+        "sibautomation.com",
+        "snap.licdn.com",
+        "vitals.vercel-insights.com",
+        "www.googletagmanager.com"
+      ],
+      "id": "bundle-windsurf-combined",
+      "members": [
+        "service-windsurf",
+        "feed-codeium"
+      ],
+      "name": "Windsurf (Codeium)",
+      "records": {
+        "bat": 276,
+        "domains": 8,
+        "ipv4": 276,
+        "ipv6": 0
+      },
+      "region": "foreign",
+      "slug": "windsurf-combined",
+      "sources": [
+        {
+          "provider": "rockblack",
+          "sha256": "0018c7dd5c5109adf8c1a7df1b06625ce40da223aff4ee2442de70c1f189c777",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/windsurf/windsurf.bat"
+        },
+        {
+          "provider": "rockblack",
+          "sha256": "b380bf8236249b5a4903a415322a1ba2af3f751acd993b4c858d1d3c943e3a1c",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/windsurf/windsurf_domain"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "7cd516e616645fcfc7ac06a1f8b866920b4bd3c3985147f9cfe150c86ad0984d",
+          "url": "https://impdomain.com/api/v1/services/windsurf.dev/data/cidr4"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "e6c294da29c68574b323c902817b9218be1a1a71724c2ba3fa573ee6e5cd8203",
+          "url": "https://impdomain.com/api/v1/services/codeium.com/data/domains"
+        }
+      ],
+      "updated": "2026-12-08"
+    },
+    {
+      "aliases": [
+        "Kontur",
+        "kontur",
+        "kontur.ru",
+        "skbkontur",
+        "СКБ Контур"
+      ],
+      "anchor": "skbkontur",
+      "anchors": [],
+      "bat_families": [
+        4
+      ],
+      "category": "Сетевые сервисы",
+      "description": "Домены и сети сервисов группы компаний «Контур».",
+      "families": [
+        4
+      ],
+      "files": {
+        "bat": {
+          "bytes": 152,
+          "label": "BAT",
+          "path": "russian/kontur-combined/kontur-combined.bat",
+          "sha256": "3dd188d189f38bd05874b9fbb1c2680c9d75c5595ce1f2c6686f962295905736"
+        },
+        "domains": {
+          "bytes": 23,
+          "label": "Домены TXT",
+          "path": "russian/kontur-combined/kontur-combined_domen.txt",
+          "sha256": "93b824c96cc7b43df15a91fc026f0fd412b0428140795993218f885a0e67b026"
+        },
+        "ip": {
+          "bytes": 47,
+          "label": "IP-сети TXT",
+          "path": "russian/kontur-combined/kontur-combined_ip.txt",
+          "sha256": "191c449a8e592d43b068a27cba361fcd0236e0c6edcb801f431c9f04ed7aa3aa"
+        }
+      },
+      "hosts": [
+        "kontur.ru",
+        "skbkontur.ru"
+      ],
+      "id": "bundle-kontur-combined",
+      "members": [
+        "feed-skbkontur",
+        "feed-kontur"
+      ],
+      "name": "Контур (СКБ Контур)",
+      "records": {
+        "bat": 3,
+        "domains": 2,
+        "ipv4": 3,
+        "ipv6": 0
+      },
+      "region": "russian",
+      "slug": "kontur-combined",
+      "sources": [
+        {
+          "provider": "rockblack",
+          "sha256": "bfc9989d9bd05232c64b9d09c16e93ae1773af99e676799711b3c2fa597c7d1f",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/skbkontur.bat"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "191c449a8e592d43b068a27cba361fcd0236e0c6edcb801f431c9f04ed7aa3aa",
+          "url": "https://impdomain.com/api/v1/services/kontur.ru/data/cidr4"
+        },
+        {
+          "provider": "impdomain",
+          "sha256": "c464ae88b816f3674aa046f4247a8863bc0496ae5e573a8350878b32c9a1c45f",
+          "url": "https://impdomain.com/api/v1/services/kontur.ru/data/domains"
+        }
+      ],
+      "updated": "2026-12-08"
     }
   ],
   "source_policy": "rockblack-impdomain",
-  "version": "9486b50ae3dd1289",
+  "version": "ddfbdb831acdab5d",
   "visible_counts": {
-    "foreign": 289,
+    "foreign": 287,
     "russian": 132
   }
 }
