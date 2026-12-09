@@ -1318,6 +1318,29 @@
         "github.com"
       ],
       "id": "service-github",
+      "multipart": {
+        "contentSha256": "2a9cb1d06986beec54036aec753a05c7595db8721e68f9a5830cef14ec2c6f07",
+        "ip": {
+          "bytes": 1845,
+          "path": "multipart/foreign/github/GitHub_ip.txt",
+          "sha256": "54ecd2eee5203042876c833225f681199d6a9cbbf72489538ad058fa3d048998"
+        },
+        "parts": [
+          {
+            "bytes": 3190,
+            "path": "multipart/foreign/github/GitHub_part1.bat",
+            "routes": 64,
+            "sha256": "f4e5e822460f64e92385e2b752f5c05eea97242e3b1eb25a37afaeb5934f91a4"
+          },
+          {
+            "bytes": 2878,
+            "path": "multipart/foreign/github/GitHub_part2.bat",
+            "routes": 57,
+            "sha256": "1b31c9930e29fa952d22452004c3d4240303147d20c2f20565249a51a2a3ad0d"
+          }
+        ],
+        "routes": 121
+      },
       "name": "GitHub",
       "records": {
         "bat": 1,
@@ -29430,7 +29453,7 @@
       "updated": "2026-12-08"
     }
   ],
-  "version": "101a0fa7742be26f",
+  "version": "162af0a193d41ea2",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
