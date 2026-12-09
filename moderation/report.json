@@ -1,7 +1,38 @@
 {
-  "absent_services": [],
-  "changes": [],
-  "deferred": 321,
+  "absent_services": [
+    {
+      "code": 404,
+      "family": "cidr4",
+      "id": "service-ok",
+      "reason": "HTTP Error 404: Not Found",
+      "service": "ok.ru"
+    },
+    {
+      "code": 404,
+      "family": "ip6",
+      "id": "service-ok",
+      "reason": "HTTP Error 404: Not Found",
+      "service": "ok.ru"
+    },
+    {
+      "code": 404,
+      "family": "domains",
+      "id": "service-ok",
+      "reason": "HTTP Error 404: Not Found",
+      "service": "ok.ru"
+    }
+  ],
+  "changes": [
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "service-manus",
+      "prefixes_after": 306,
+      "prefixes_before": 287,
+      "unlisted": false
+    }
+  ],
+  "deferred": 320,
   "errors": [],
   "impdomain_services": 80,
   "rockblack_commit": "ea48594f9a3a9ab2df62d454f897b5f69c373ba2"
