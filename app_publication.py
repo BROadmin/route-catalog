@@ -12,6 +12,43 @@ import catalog
 
 PROFILE = catalog.ROOT / "data/broray-app-profile.json"
 EXPANDED = "expanded"
+PARTS_ROOT = "multipart"
+MAX_APP_PARTS = 32
+MAX_APP_MULTIPART_ROUTES = 10000
+
+
+def multipart_files(row):
+    """Return compatible, full-set descriptors and their exact payloads."""
+    spec = row.get("multipart")
+    if spec is None:
+        return None, {}
+    limit = spec["part_limit"]
+    if type(limit) is not int or not 1 <= limit <= catalog.BAT_LIMIT:
+        raise ValueError(f'Некорректный лимит части BAT: {row["id"]}')
+    networks = catalog.canonical_networks(spec["prefixes"])
+    ipv4 = [net for net in networks if net.version == 4]
+    lines = catalog.bat_lines(ipv4)
+    if not limit < len(lines) <= MAX_APP_MULTIPART_ROUTES:
+        raise ValueError(f'Некорректный размер комплекта BAT: {row["id"]}')
+    parts = []
+    payloads = {}
+    stem = row["files"]["bat"]["path"].removesuffix(".bat")
+    for start in range(0, len(lines), limit):
+        segment = lines[start:start + limit]
+        path = f"{PARTS_ROOT}/{stem}_part{len(parts) + 1}.bat"
+        body = "".join(segment).encode("ascii")
+        parts.append({"path": path, "bytes": len(body), "sha256": catalog.sha256(body), "routes": len(segment)})
+        payloads[path] = body
+    if len(parts) > MAX_APP_PARTS:
+        raise ValueError(f'Слишком много частей BAT: {row["id"]}')
+    ip = f'{PARTS_ROOT}/{row["files"]["ip"]["path"]}'
+    ip_body = "".join(f"{net}\n" for net in networks).encode("ascii")
+    if len(ip_body) > 64 * 1024:
+        raise ValueError(f'Слишком большой IP TXT комплекта: {row["id"]}')
+    payloads[ip] = ip_body
+    normalized = "".join(f"{net}\n" for net in sorted(map(str, ipv4))).encode("ascii")
+    return {"parts": parts, "routes": len(ipv4), "contentSha256": catalog.sha256(normalized),
+            "ip": {"path": ip, "bytes": len(ip_body), "sha256": catalog.sha256(ip_body)}}, payloads
 
 
 def approved_profile(path):
@@ -28,6 +65,7 @@ def approved_profile(path):
         contents = catalog.file_bytes(row["prefixes"], row["domains"])
         if set(contents) != set(row["files"]) or set(contents) != set(catalog.FORMATS):
             raise ValueError(f'Неполная карточка BROray {row["id"]}')
+        multipart_files(row)
         if len({ref["provider"] for ref in row["sources"]}) < 2:
             raise ValueError(f'Недостаточно источников для {row["id"]}')
         for kind, body in contents.items():
@@ -67,7 +105,7 @@ def verify_app_manifest(manifest, profile):
             raise ValueError(f"Манифест изменяет описание карточки BROray {card_id}")
         files = {kind: {key: ref[key] for key in ("path", "bytes", "sha256")}
                  for kind, ref in row["files"].items()}
-        if files != expected["files"] or row.get("bat_parts"):
+        if files != expected["files"] or row.get("bat_parts") or row.get("multipart") != multipart_files(expected)[0]:
             raise ValueError(f"Манифест изменяет выгрузку BROray {card_id}")
 
 
@@ -77,7 +115,13 @@ def verify(output, profile_path=PROFILE):
     if not expanded.is_dir() or expanded.is_symlink():
         raise ValueError("Публикация не содержит расширенный каталог")
     manual = catalog.verify(expanded)
-    app = catalog.verify(output, verified_subdirectory=EXPANDED)
+    additional_files = set()
+    for row in profile.values():
+        for path, body in multipart_files(row)[1].items():
+            if (output / path).read_bytes() != body:
+                raise ValueError(f'Содержимое комплекта BAT изменилось: {path}')
+            additional_files.add(path)
+    app = catalog.verify(output, verified_subdirectory=EXPANDED, additional_files=additional_files)
     verify_app_manifest(app, profile)
     return {"app": app, "expanded": manual}
 
@@ -96,8 +140,22 @@ def build(data_path, output, web, repo="", profile_path=PROFILE):
         expanded_data.write_bytes(catalog.json_bytes(data))
         staged = temp / "site"
         current_only = data.get("source_policy") in catalog.TWO_SOURCE_POLICIES
-        catalog.build(app_data, staged, web, repo,
-                      alternate=None if current_only else ("Расширенный каталог", "expanded/"))
+        app_manifest = catalog.build(app_data, staged, web, repo,
+                                     alternate=None if current_only else ("Расширенный каталог", "expanded/"))
+        if any(row.get("multipart") for row in profile.values()):
+            for row in app_manifest["services"]:
+                if row["id"] not in profile:
+                    continue
+                descriptor, payloads = multipart_files(profile[row["id"]])
+                if descriptor is None:
+                    continue
+                row["multipart"] = descriptor
+                for path, body in payloads.items():
+                    destination = staged / path
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    destination.write_bytes(body)
+            app_manifest["version"] = catalog.sha256(catalog.json_bytes(app_manifest["services"]))[:16]
+            (staged / "manifest.json").write_bytes(catalog.json_bytes(app_manifest))
         current = catalog.build(expanded_data, staged / EXPANDED, web, repo,
                                 alternate=None if current_only else ("Проверенные маршруты BROray", "../"))
         if current_only:

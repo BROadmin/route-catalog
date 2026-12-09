@@ -499,7 +499,7 @@ def render_page(template, manifest, region, base, repo, alternate=None, download
                                count=len(entries), moved=moved, rows="\n".join(row(item, base + download_prefix) for item in entries))
 
 
-def verify(output, *, verified_subdirectory=None):
+def verify(output, *, verified_subdirectory=None, additional_files=()):
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     if manifest["version"] != sha256(json_bytes(manifest["services"]))[:16]:
         raise ValueError("Общий манифест не соответствует версии")
@@ -524,7 +524,7 @@ def verify(output, *, verified_subdirectory=None):
             raise ValueError("Неверные участники общей карточки")
         claimed.update(members)
     expected = {"manifest.json", "index.html", "style.css", "app.js", *LICENSES, ".nojekyll",
-                "foreign/index.html", "russian/index.html"}
+                "foreign/index.html", "russian/index.html", *additional_files}
     for entry in manifest["services"]:
         if two_sources and (not entry["sources"] or
                             any(ref["provider"] not in {"rockblack", "impdomain"} for ref in entry["sources"])):

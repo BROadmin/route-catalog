@@ -57,8 +57,22 @@ class AppPublicationTests(unittest.TestCase):
 
     def test_verified_root_refuses_expanded_descriptor_with_same_path(self):
         manifest = {"services": copy.deepcopy(list(self.profile.values()))}
+        for row in manifest["services"]:
+            descriptor, _ = app_publication.multipart_files(row)
+            if descriptor is not None:
+                row["multipart"] = descriptor
         app_publication.verify_app_manifest(manifest, self.profile)
         row = next(row for row in manifest["services"] if row["id"] == "service-github")
         row["files"]["bat"]["sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "Манифест изменяет выгрузку"):
             app_publication.verify_app_manifest(manifest, self.profile)
+
+    def test_github_keeps_legacy_file_and_publishes_both_parts(self):
+        github = self.profile["service-github"]
+        descriptor, payloads = app_publication.multipart_files(github)
+        self.assertEqual(len(github["prefixes"]), 1)
+        self.assertEqual(descriptor["routes"], 121)
+        self.assertEqual([part["routes"] for part in descriptor["parts"]], [64, 57])
+        bat = b"".join(payloads[part["path"]] for part in descriptor["parts"])
+        expanded = next(row for row in self.source["services"] if row["id"] == "service-github")
+        self.assertEqual(bat, catalog.file_bytes(expanded["prefixes"], expanded["domains"])["bat"])
