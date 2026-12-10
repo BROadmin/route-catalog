@@ -15,6 +15,9 @@ EXPANDED = "expanded"
 PARTS_ROOT = "multipart"
 MAX_APP_PARTS = 32
 MAX_APP_MULTIPART_ROUTES = 10000
+# BROray parses this collection before creating native routes. Manual Keenetic
+# downloads in /expanded/ continue to use separate files with at most 1024 rows.
+APP_BAT_LIMITS = {"netflix": 10000}
 
 
 def multipart_files(row):
@@ -62,7 +65,8 @@ def approved_profile(path):
     for row in rows.values():
         if row["id"] not in catalog.REQUIRED_INITIAL[row["region"]]:
             raise ValueError(f'Неверный раздел карточки BROray {row["id"]}')
-        contents = catalog.file_bytes(row["prefixes"], row["domains"])
+        contents = catalog.file_bytes(row["prefixes"], row["domains"],
+                                      bat_limit=APP_BAT_LIMITS.get(row["id"], catalog.BAT_LIMIT))
         if set(contents) != set(row["files"]) or set(contents) != set(catalog.FORMATS):
             raise ValueError(f'Неполная карточка BROray {row["id"]}')
         multipart_files(row)
@@ -121,7 +125,8 @@ def verify(output, profile_path=PROFILE):
             if (output / path).read_bytes() != body:
                 raise ValueError(f'Содержимое комплекта BAT изменилось: {path}')
             additional_files.add(path)
-    app = catalog.verify(output, verified_subdirectory=EXPANDED, additional_files=additional_files)
+    app = catalog.verify(output, verified_subdirectory=EXPANDED, additional_files=additional_files,
+                         bat_limits=APP_BAT_LIMITS)
     verify_app_manifest(app, profile)
     return {"app": app, "expanded": manual}
 
@@ -141,7 +146,8 @@ def build(data_path, output, web, repo="", profile_path=PROFILE):
         staged = temp / "site"
         current_only = data.get("source_policy") in catalog.TWO_SOURCE_POLICIES
         app_manifest = catalog.build(app_data, staged, web, repo,
-                                     alternate=None if current_only else ("Расширенный каталог", "expanded/"))
+                                     alternate=None if current_only else ("Расширенный каталог", "expanded/"),
+                                     bat_limits=APP_BAT_LIMITS)
         if any(row.get("multipart") for row in profile.values()):
             for row in app_manifest["services"]:
                 if row["id"] not in profile:

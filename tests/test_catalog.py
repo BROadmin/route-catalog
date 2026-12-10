@@ -29,11 +29,25 @@ class CatalogTests(unittest.TestCase):
         self.assertNotIn("service-facetime", {item["id"] for item in data["services"]})
         self.assertNotIn("service-hornet", {item["id"] for item in data["services"]})
 
-    def test_prefix_rejects_defaults_special_and_broad(self):
+    def test_prefix_rejects_defaults_and_special_networks(self):
         for value in ("0.0.0.0/0", "10.0.0.0/8", "192.168.3.4/32", "::/0", "fc00::/7",
-                      "fe80::/64", "2001:db8::/32", "12.0.0.0/8", "::ffff:8.8.8.8/128"):
+                      "fe80::/64", "2001:db8::/32", "::ffff:8.8.8.8/128"):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 catalog.public_prefix(value)
+
+    def test_unrestricted_width_for_public_donor_prefixes(self):
+        broad = catalog.public_prefix("57.144.0.0/14")
+        ipv6 = catalog.public_prefix("2600::/20")
+        self.assertEqual(str(broad), "57.144.0.0/14")
+        self.assertEqual(str(ipv6), "2600::/20")
+        child = catalog.public_prefix("57.145.3.0/24")
+        self.assertEqual(catalog.containing_network(child, {broad}), broad)
+        self.assertEqual(catalog.additional_networks(set(), {broad, ipv6}), [broad, ipv6])
+        self.assertEqual(catalog.additional_networks({broad}, {child}), [])
+        exported = catalog.file_bytes([str(broad), str(ipv6)], [])
+        self.assertIn(b"57.144.0.0/14\n", exported["ip"])
+        self.assertIn(b"2600::/20\n", exported["ip"])
+        self.assertIn(b"route add 57.144.0.0 mask 255.252.0.0", exported["bat"])
 
     def test_exports_separate_native_bat_and_dual_stack_cidr(self):
         result = catalog.file_bytes(["149.154.160.0/20", "2001:b28:f23d::/48"], ["Telegram.org", "telegram.org"])

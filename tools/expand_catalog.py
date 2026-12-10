@@ -3,7 +3,6 @@
 import argparse
 from collections import Counter, defaultdict
 from datetime import date
-import ipaddress
 import json
 from pathlib import Path
 import re
@@ -284,10 +283,7 @@ def combine(baseline, root, today):
             record["id"] = "feed-" + catalog.sha256(record["slug"].encode())[:24]
         record["aliases"] = sorted(record["aliases"] - {record["name"]})
         record["domains"] = compact_domains(record["domains"])
-        buckets = defaultdict(list)
-        for network in record["prefixes"]:
-            buckets[network.supernet(new_prefix=16 if network.version == 4 else 32)].append(network)
-        collapsed = [net for bucket in buckets.values() for net in ipaddress.collapse_addresses(bucket)]
+        collapsed = catalog.compact_networks(record["prefixes"])
         record["prefixes"] = [str(net) for net in catalog.canonical_networks(collapsed)]
         if not record["domains"] and not record["prefixes"]:
             continue

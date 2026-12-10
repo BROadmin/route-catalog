@@ -18,9 +18,9 @@ class OfficialFeedTests(unittest.TestCase):
         [(card, _)] = official_feeds.parse("aws", json.dumps(aws).encode(), "2026-12-07")
         self.assertEqual(card["prefixes"], ["54.230.0.0/16", "2600:9000::/36"])
 
-    def test_splits_official_aggregates_without_broadening(self):
-        self.assertEqual(official_feeds.networks(["104.16.0.0/15", "104.16.0.0/17"]),
-                         ["104.16.0.0/16", "104.17.0.0/16"])
+    def test_keeps_public_aggregates_at_their_original_width(self):
+        self.assertEqual(official_feeds.networks(["57.144.0.0/14", "2600::/20"]),
+                         ["57.144.0.0/14", "2600::/20"])
         for prefix in ("0.0.0.0/0", "10.0.0.0/13", "::/0", "fc00::/32", "104.16.0.1/16"):
             with self.subTest(prefix=prefix), self.assertRaises(ValueError):
                 official_feeds.networks([prefix])

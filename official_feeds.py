@@ -3,7 +3,6 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
-import ipaddress
 import json
 from pathlib import Path
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -67,21 +66,12 @@ def array(value):
 def networks(values):
     if len(values) > 4096:
         raise ValueError("Слишком много исходных сетей")
-    buckets = {}
+    prefixes = set()
     for value in values:
         if not isinstance(value, str):
             raise ValueError("Некорректный CIDR")
-        net = ipaddress.ip_network(value, strict=True)
-        floor = 16 if net.version == 4 else 32
-        if net.prefixlen < floor - 4:
-            raise ValueError(f"Слишком широкий префикс: {net}")
-        # Partition published aggregates without expanding their address space.
-        parts = net.subnets(new_prefix=floor) if net.prefixlen < floor else (net,)
-        for part in parts:
-            checked = catalog.public_prefix(str(part))
-            buckets.setdefault(checked.supernet(new_prefix=floor), set()).add(checked)
-    ordered = sorted((net for group in buckets.values() for net in ipaddress.collapse_addresses(group)),
-                     key=lambda net: (net.version, int(net.network_address), net.prefixlen))
+        prefixes.add(catalog.public_prefix(value))
+    ordered = sorted(catalog.compact_networks(prefixes), key=lambda net: (net.version, net))
     if len(ordered) > 4096:
         raise ValueError("Слишком много нормализованных сетей")
     return [str(net) for net in ordered]

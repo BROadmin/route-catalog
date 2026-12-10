@@ -74,8 +74,6 @@ def sha256(data):
 
 def public_prefix(value):
     network = ipaddress.ip_network(value, strict=True)
-    if network.prefixlen < (16 if network.version == 4 else 32):
-        raise ValueError(f"Слишком широкий префикс: {value}")
     if (not network.network_address.is_global or not network.broadcast_address.is_global
             or any(net.version == network.version and net.overlaps(network) for net in EXCLUDED)):
         raise ValueError(f"Служебная или непубличная сеть: {value}")
@@ -90,7 +88,9 @@ def canonical_networks(prefixes):
 def compact_networks(networks):
     buckets = {}
     for net in networks:
-        buckets.setdefault(net.supernet(new_prefix=16 if net.version == 4 else 32), set()).add(net)
+        # Keep the existing compaction boundaries without rejecting wider inputs.
+        boundary = min(net.prefixlen, 16 if net.version == 4 else 32)
+        buckets.setdefault(net.supernet(new_prefix=boundary), set()).add(net)
     return [net for bucket in buckets.values() for net in ipaddress.collapse_addresses(bucket)]
 
 
@@ -125,8 +125,7 @@ def additional_domains(primary, fallback):
 
 
 def containing_network(network, known):
-    floor = 16 if network.version == 4 else 32
-    for length in range(network.prefixlen, floor - 1, -1):
+    for length in range(network.prefixlen, -1, -1):
         candidate = network.supernet(new_prefix=length)
         if candidate in known:
             return candidate
@@ -170,12 +169,12 @@ def bat_lines(networks):
             for net in networks if net.version == 4]
 
 
-def file_bytes(prefixes, domains):
+def file_bytes(prefixes, domains, *, bat_limit=BAT_LIMIT):
     networks = canonical_networks(prefixes)
     hostnames = sorted({canonical_domain(domain) for domain in domains})
     bat = bat_lines(networks)
     files = {}
-    if 0 < len(bat) <= BAT_LIMIT:
+    if 0 < len(bat) <= bat_limit:
         files["bat"] = "".join(bat).encode("ascii")
     if hostnames:
         files["domains"] = "".join(domain + "\n" for domain in hostnames).encode("ascii")
@@ -193,7 +192,7 @@ def record_counts(files):
             "ipv4": len(ip_records) - ipv6, "ipv6": ipv6}
 
 
-def validate(raw):
+def validate(raw, *, bat_limits=None):
     if raw.get("schema") != 1 or not isinstance(raw.get("services"), list):
         raise ValueError("Неподдерживаемая схема каталога")
     expected = raw["approved_roster"]
@@ -250,7 +249,8 @@ def validate(raw):
             if not re.fullmatch(r"[a-f0-9]{64}", source["sha256"]):
                 raise ValueError(f"Некорректная контрольная сумма источника: {card_id}")
             providers.add(source["provider"])
-        files = file_bytes(service["prefixes"], service["domains"])
+        files = file_bytes(service["prefixes"], service["domains"],
+                           bat_limit=(bat_limits or {}).get(card_id, BAT_LIMIT))
         formats = set(files)
         if service.get("split_bat") and record_counts(files)["ipv4"] > BAT_LIMIT:
             formats.add("bat")
@@ -263,8 +263,8 @@ def validate(raw):
     return raw
 
 
-def load_catalog(path):
-    return validate(json.loads(path.read_text(encoding="utf-8")))
+def load_catalog(path, *, bat_limits=None):
+    return validate(json.loads(path.read_text(encoding="utf-8")), bat_limits=bat_limits)
 
 
 def relative_path(entry, suffix):
@@ -368,12 +368,13 @@ def write_export(destination, path, body, label):
     return {"path": path, "bytes": len(body), "sha256": sha256(body), "label": label}
 
 
-def make_manifest(data, destination):
+def make_manifest(data, destination, *, bat_limits=None):
     entries = []
     for service in (*data["services"], *combined_cards(data)):
         if service.get("unlisted"):
             continue
-        contents = file_bytes(service["prefixes"], service["domains"])
+        contents = file_bytes(service["prefixes"], service["domains"],
+                              bat_limit=(bat_limits or {}).get(service["id"], BAT_LIMIT))
         records = record_counts(contents)
         families = [family for family in (4, 6) if records[f"ipv{family}"]]
         can_split = "members" in service or service.get("split_bat")
@@ -499,7 +500,7 @@ def render_page(template, manifest, region, base, repo, alternate=None, download
                                count=len(entries), moved=moved, rows="\n".join(row(item, base + download_prefix) for item in entries))
 
 
-def verify(output, *, verified_subdirectory=None, additional_files=()):
+def verify(output, *, verified_subdirectory=None, additional_files=(), bat_limits=None):
     manifest = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
     if manifest["version"] != sha256(json_bytes(manifest["services"]))[:16]:
         raise ValueError("Общий манифест не соответствует версии")
@@ -546,7 +547,8 @@ def verify(output, *, verified_subdirectory=None, additional_files=()):
             loaded[key] = content
             expected.add(path)
         prefixes = loaded.get("ip", b"").decode("ascii").splitlines()
-        rebuilt = file_bytes(prefixes, loaded.get("domains", b"").decode("ascii").splitlines())
+        rebuilt = file_bytes(prefixes, loaded.get("domains", b"").decode("ascii").splitlines(),
+                             bat_limit=(bat_limits or {}).get(entry["id"], BAT_LIMIT))
         counts = record_counts(loaded)
         extras = entry.get("bat_parts", [])
         if entry.get("members") and counts["ipv4"] > BAT_LIMIT and not extras:
@@ -578,8 +580,8 @@ def verify(output, *, verified_subdirectory=None, additional_files=()):
     return manifest
 
 
-def build(data_path, output, web, repo="", *, alternate=None):
-    data = load_catalog(data_path)
+def build(data_path, output, web, repo="", *, alternate=None, bat_limits=None):
+    data = load_catalog(data_path, bat_limits=bat_limits)
     if repo and not REPOSITORY.fullmatch(repo):
         raise ValueError("Имя GitHub-репозитория должно иметь вид owner/repo")
     if output.exists():
@@ -588,7 +590,7 @@ def build(data_path, output, web, repo="", *, alternate=None):
     with tempfile.TemporaryDirectory(prefix=".catalog-", dir=output.parent) as temp:
         staged = Path(temp) / "site"
         staged.mkdir()
-        manifest = make_manifest(data, staged)
+        manifest = make_manifest(data, staged, bat_limits=bat_limits)
         (staged / "manifest.json").write_bytes(json_bytes(manifest))
         (staged / ".nojekyll").touch()
         for asset in ("style.css", "app.js", *LICENSES):
@@ -599,7 +601,7 @@ def build(data_path, output, web, repo="", *, alternate=None):
                 render_page(template, manifest, region, "../", repo, alternate), encoding="utf-8")
         (staged / "index.html").write_text(
             render_page(template, manifest, "foreign", "./", repo, alternate), encoding="utf-8")
-        verify(staged)
+        verify(staged, bat_limits=bat_limits)
         os.rename(staged, output)
     return manifest
 
