@@ -2290,7 +2290,8 @@
       "category": "Общение",
       "description": "Сервисы и общая инфраструктура Meta",
       "families": [
-        4
+        4,
+        6
       ],
       "files": {
         "bat": {
@@ -2306,10 +2307,10 @@
           "sha256": "ddef8a3054a6a4174e130d2e3a765b6db02dd7e3b7627a57bd2b2eba91fc1728"
         },
         "ip": {
-          "bytes": 1162,
+          "bytes": 1194,
           "label": "IP-сети TXT",
           "path": "foreign/meta/meta_ip.txt",
-          "sha256": "955466510e10e2f8d3849219a3c779550f2d739f79a927fa71aae0a66c9d0cbe"
+          "sha256": "445e7447e52095574f1465bf1ff35fd1e11170c62888942dd57cfcbed0903a37"
         }
       },
       "hosts": [
@@ -2865,9 +2866,16 @@
         "bat": 71,
         "domains": 545,
         "ipv4": 71,
-        "ipv6": 0
+        "ipv6": 2
       },
       "region": "foreign",
+      "ripestat_ipv6": {
+        "prefixes": [
+          "2620:0:1c00::/40",
+          "2a03:2880::/32"
+        ],
+        "updated": "2026-12-11"
+      },
       "slug": "meta",
       "sources": [
         {
@@ -2884,9 +2892,14 @@
           "provider": "impdomain",
           "sha256": "2c420317448c1eea50be64e40f4abe39de009359b4fac583b69ae5af2490bdd5",
           "url": "https://impdomain.com/api/v1/services/meta.com/data/domains"
+        },
+        {
+          "provider": "ripestat",
+          "sha256": "dcf40c7f1c596d7130b72d29179bdbdfd5b788981b036f2c961bc2f9c5887e1c",
+          "url": "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-11"
     },
     {
       "aliases": [
@@ -30005,7 +30018,7 @@
     }
   ],
   "source_policy": "rockblack-primary-impdomain-gaps",
-  "version": "5c74403da2198d12",
+  "version": "a459b04232d8048f",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
