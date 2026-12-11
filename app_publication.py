@@ -98,13 +98,21 @@ def project(data, profile):
     return {key: value for key, value in {**data, "services": result}.items() if key != "source_policy"}
 
 
-def verify_app_manifest(manifest, profile):
+def verify_app_manifest(manifest, profile, meta_ipv6=None):
     rows = [row for row in manifest["services"] if row["id"] in profile]
     scoped = {row["id"]: row for row in rows}
     if set(scoped) != set(profile) or len(scoped) != len(rows):
         raise ValueError("Публикация не содержит ровно 70 утверждённых карточек BROray")
     for card_id, expected in profile.items():
         row = scoped[card_id]
+        if card_id == "meta":
+            if row.get("ripestat_ipv6") != meta_ipv6:
+                raise ValueError("Снимки IPv6 Meta в двух каталогах отличаются")
+            if meta_ipv6 is not None:
+                expected = catalog.with_meta_ipv6(expected, meta_ipv6)
+                ip = catalog.file_bytes(expected["prefixes"], expected["domains"])["ip"]
+                expected["files"] = {**expected["files"],
+                                     "ip": {**expected["files"]["ip"], "bytes": len(ip), "sha256": catalog.sha256(ip)}}
         if any(row[key] != expected[key] for key in ("slug", "region", "updated", "sources")):
             raise ValueError(f"Манифест изменяет описание карточки BROray {card_id}")
         files = {kind: {key: ref[key] for key in ("path", "bytes", "sha256")}
@@ -127,7 +135,8 @@ def verify(output, profile_path=PROFILE):
             additional_files.add(path)
     app = catalog.verify(output, verified_subdirectory=EXPANDED, additional_files=additional_files,
                          bat_limits=APP_BAT_LIMITS)
-    verify_app_manifest(app, profile)
+    meta = next((row for row in manual["services"] if row["id"] == "meta"), {})
+    verify_app_manifest(app, profile, meta.get("ripestat_ipv6"))
     return {"app": app, "expanded": manual}
 
 

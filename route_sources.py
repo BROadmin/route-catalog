@@ -1,9 +1,9 @@
-"""Reconcile the public catalog with RockBlack and impDomain."""
+"""Reconcile the public catalog with RockBlack, impDomain and Meta IPv6 from RIPEstat."""
 
 import argparse
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from io import BytesIO
 import json
 from pathlib import Path
@@ -74,6 +74,63 @@ def read_imp(entry, label, kind, domains):
         domain_names = set()
     url = f"{route_union.IMP_API}{quote(label)}/data/{kind}"
     return networks, domain_names, source("impdomain", url, body)
+
+
+def read_meta_ipv6(body, today):
+    payload = json.loads(body)
+    if (payload["status"] != "ok" or payload["status_code"] != 200
+            or payload["data_call_name"] != "announced-prefixes"):
+        raise ValueError("RIPEstat вернул ошибку")
+    data = payload["data"]
+    if data["resource"] != "32934":
+        raise ValueError("Ожидался ответ RIPEstat для AS32934")
+    observed = min(datetime.fromisoformat(data["latest_time"]), datetime.fromisoformat(data["query_endtime"]))
+    build_date = date.fromisoformat(today)
+    if not build_date - timedelta(days=2) <= observed.date() <= build_date:
+        raise ValueError("Устаревший или будущий снимок RIPEstat")
+    rows = data["prefixes"]
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 4096:
+        raise ValueError("Некорректный список анонсов RIPEstat")
+    networks = set()
+    for row in rows:
+        prefix = row["prefix"]
+        if not isinstance(prefix, str):
+            raise ValueError("Некорректный CIDR RIPEstat")
+        if ":" not in prefix:
+            continue
+        network = catalog.public_prefix(prefix)
+        timelines = row["timelines"]
+        if not isinstance(timelines, list) or not timelines:
+            raise ValueError("RIPEstat не указал период анонса IPv6")
+        for period in timelines:
+            start = datetime.fromisoformat(period["starttime"])
+            end = datetime.fromisoformat(period["endtime"])
+            if start > end:
+                raise ValueError("Некорректный период анонса IPv6 RIPEstat")
+            if start <= observed <= end:
+                networks.add(network)
+    if not networks:
+        raise ValueError("RIPEstat не вернул активных сетей IPv6 Meta")
+    return [str(net) for net in sorted(catalog.compact_networks(networks))]
+
+
+def refresh_meta_ipv6(card, today, directory=None):
+    previous = card.get("ripestat_ipv6", {}).get("prefixes", [])
+    replay = directory / "ripestat-meta.json" if directory is not None else None
+    report = {"id": card["id"], "service": "AS32934", "family": "ip6", "provider": "ripestat",
+              "prefixes_before": len(previous), "prefixes_after": len(previous)}
+    if replay is not None and not replay.is_file():
+        return card, {**report, "status": "not-recorded"}
+    try:
+        body = replay.read_bytes() if replay is not None else route_union.download(catalog.META_RIPESTAT_URL)
+        prefixes = read_meta_ipv6(body, today)
+        if prefixes == previous:
+            return card, {**report, "status": "unchanged"}
+        snapshot = {"prefixes": prefixes, "updated": today}
+        catalog.meta_ipv6_source(card["id"], snapshot)
+        return {**card, "ripestat_ipv6": snapshot}, {**report, "status": "updated", "prefixes_after": len(prefixes)}
+    except route_union.FETCH_ERRORS as error:
+        return card, {**report, "status": "unavailable", "reason": str(error)[:200]}
 
 
 def rock_read(cards, commit, body):
@@ -223,12 +280,21 @@ def reconcile(data, today, directory=None, batch=0):
                 errors.append({"id": cid, "service": label, "family": kind, "reason": str(error)[:200]})
     result = [card if card["id"] in blocked else reconcile_card(card, offers[card["id"]], labels[card["id"]], today)
               for card in cards]
+    meta_report = None
+    for index, card in enumerate(result):
+        if card["id"] == "meta":
+            result[index], meta_report = refresh_meta_ipv6(card, today, directory)
+            if meta_report["status"] == "unavailable":
+                errors.append(meta_report)
+            break
     changes = [{"id": old["id"], "prefixes_before": len(old["prefixes"]), "prefixes_after": len(new["prefixes"]),
                 "domains_before": len(old["domains"]), "domains_after": len(new["domains"]),
                 "unlisted": bool(new.get("unlisted"))}
                for old, new in zip(cards, result) if old != new]
     report = {"rockblack_commit": commit, "impdomain_services": len(checked), "changes": changes,
               "errors": errors, "absent_services": missing, "deferred": len(blocked)}
+    if meta_report is not None:
+        report["meta_ipv6"] = meta_report
     if blocked and data.get("source_policy") != POLICY:
         return None, report
     return catalog.validate({**data, "source_policy": POLICY, "services": result}), report

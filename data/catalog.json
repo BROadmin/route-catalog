@@ -12667,6 +12667,13 @@
         "199.201.64.0/22"
       ],
       "region": "foreign",
+      "ripestat_ipv6": {
+        "prefixes": [
+          "2620:0:1c00::/40",
+          "2a03:2880::/32"
+        ],
+        "updated": "2026-12-11"
+      },
       "rockblack_domain_count": 0,
       "rockblack_prefix_count": 26,
       "slug": "meta",

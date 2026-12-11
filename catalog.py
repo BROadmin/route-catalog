@@ -43,11 +43,12 @@ PROVIDERS = {"rockblack": "RockBlack", "impdomain": "impDomain", "iplist": "ipli
              "cloudflare": "Cloudflare", "fastly": "Fastly", "aws": "AWS", "microsoft365": "Microsoft 365",
              "google-dns": "Google Public DNS", "cloudflare-dns": "Cloudflare DNS",
              "robocyyp": "IP Routes RU", "hxehex": "Mobile Internet Whitelist", "github": "GitHub",
-             "telegram": "Telegram", "zoom": "Zoom"}
+             "telegram": "Telegram", "zoom": "Zoom", "ripestat": "RIPEstat"}
 LICENSES = ("rockblack-license.txt", "iplist-license.txt", "v2fly-license.txt", "robocyyp-license.txt", "hxehex-license.txt")
 BAT_LIMIT = 1024
 ROCKBLACK_PRIMARY_POLICY = "rockblack-primary-impdomain-gaps"
 TWO_SOURCE_POLICIES = {"rockblack-impdomain", ROCKBLACK_PRIMARY_POLICY}
+META_RIPESTAT_URL = "https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934"
 SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,62}\Z")
 STEM = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,62}\Z")
 DOMAIN = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\Z")
@@ -192,6 +193,27 @@ def record_counts(files):
             "ipv4": len(ip_records) - ipv6, "ipv6": ipv6}
 
 
+def meta_ipv6_source(card_id, snapshot):
+    if card_id != "meta" or not isinstance(snapshot, dict):
+        raise ValueError("Снимок RIPEstat разрешён только для Meta")
+    values = snapshot["prefixes"]
+    if not isinstance(values, list) or not 1 <= len(values) <= 4096:
+        raise ValueError("Некорректный список IPv6 RIPEstat")
+    networks = canonical_networks(values)
+    if any(net.version != 6 for net in networks) or values != list(map(str, networks)):
+        raise ValueError("Ожидался канонический список IPv6 RIPEstat")
+    date.fromisoformat(snapshot["updated"])
+    body = "".join(f"{net}\n" for net in networks).encode("ascii")
+    return {"provider": "ripestat", "url": META_RIPESTAT_URL, "sha256": sha256(body)}
+
+
+def with_meta_ipv6(service, snapshot):
+    ref = meta_ipv6_source(service["id"], snapshot)
+    return {**service, "prefixes": [*service["prefixes"], *snapshot["prefixes"]],
+            "sources": [*service["sources"], ref], "updated": max(service["updated"], snapshot["updated"]),
+            "unlisted": False}
+
+
 def validate(raw, *, bat_limits=None):
     if raw.get("schema") != 1 or not isinstance(raw.get("services"), list):
         raise ValueError("Неподдерживаемая схема каталога")
@@ -214,6 +236,8 @@ def validate(raw, *, bat_limits=None):
         ids.add(card_id)
         paths.add((region, slug))
         date.fromisoformat(service["updated"])
+        if "ripestat_ipv6" in service:
+            meta_ipv6_source(card_id, service["ripestat_ipv6"])
         if any(not isinstance(service[key], str) or not service[key].strip()
                for key in ("name", "description", "category")):
             raise ValueError(f"Карточка без обязательного описания: {card_id}")
@@ -371,6 +395,8 @@ def write_export(destination, path, body, label):
 def make_manifest(data, destination, *, bat_limits=None):
     entries = []
     for service in (*data["services"], *combined_cards(data)):
+        if "ripestat_ipv6" in service:
+            service = with_meta_ipv6(service, service["ripestat_ipv6"])
         if service.get("unlisted"):
             continue
         contents = file_bytes(service["prefixes"], service["domains"],
@@ -396,7 +422,7 @@ def make_manifest(data, destination, *, bat_limits=None):
             "name": service_title(service),
             "hosts": sorted({canonical_domain(domain) for domain in service["domains"]}),
             "families": families, "bat_families": [4] if "bat" in files else [], "files": files, "records": records,
-            **({key: service[key] for key in ("members", "anchor", "anchors") if key in service}),
+            **({key: service[key] for key in ("members", "anchor", "anchors", "ripestat_ipv6") if key in service}),
             **({"dns_hosts": service["dns_hosts"]} if service.get("dns_hosts") else {}),
             **({"bat_parts": extras} if extras else {}),
             **({"bat_priority": service["bat_priority"]} if extras and service.get("bat_priority") else {}),
@@ -527,8 +553,16 @@ def verify(output, *, verified_subdirectory=None, additional_files=(), bat_limit
     expected = {"manifest.json", "index.html", "style.css", "app.js", *LICENSES, ".nojekyll",
                 "foreign/index.html", "russian/index.html", *additional_files}
     for entry in manifest["services"]:
-        if two_sources and (not entry["sources"] or
-                            any(ref["provider"] not in {"rockblack", "impdomain"} for ref in entry["sources"])):
+        ripe_refs = [ref for ref in entry["sources"] if ref["provider"] == "ripestat"]
+        allowed = {"rockblack", "impdomain"}
+        if "ripestat_ipv6" in entry:
+            ref = meta_ipv6_source(entry["id"], entry["ripestat_ipv6"])
+            if ripe_refs != [ref] or entry["updated"] < entry["ripestat_ipv6"]["updated"]:
+                raise ValueError("Метаданные RIPEstat не соответствуют снимку")
+            allowed.add("ripestat")
+        elif ripe_refs:
+            raise ValueError("Для RIPEstat отсутствует снимок IPv6")
+        if two_sources and (not entry["sources"] or any(ref["provider"] not in allowed for ref in entry["sources"])):
             raise ValueError(f'Карточка использует сторонний источник: {entry["id"]}')
         if (not entry["files"] or not set(entry["files"]) <= FORMATS.keys() or
                 (not two_sources and entry["id"] in REQUIRED_INITIAL[entry["region"]] and
@@ -547,6 +581,8 @@ def verify(output, *, verified_subdirectory=None, additional_files=(), bat_limit
             loaded[key] = content
             expected.add(path)
         prefixes = loaded.get("ip", b"").decode("ascii").splitlines()
+        if "ripestat_ipv6" in entry and not set(entry["ripestat_ipv6"]["prefixes"]).issubset(prefixes):
+            raise ValueError("Снимок IPv6 RIPEstat отсутствует в выгрузке")
         rebuilt = file_bytes(prefixes, loaded.get("domains", b"").decode("ascii").splitlines(),
                              bat_limit=(bat_limits or {}).get(entry["id"], BAT_LIMIT))
         counts = record_counts(loaded)

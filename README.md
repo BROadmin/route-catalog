@@ -17,7 +17,9 @@ python -m http.server 8765 --bind 127.0.0.1 --directory public
 
 ## Данные и модерация
 
-Сайт собирает маршруты только с [RockBlack](https://github.com/RockBlack-VPN/ip-address) и [impDomain](https://impdomain.com/). RockBlack задаёт исходные маршруты и домены. impDomain дополняет их адресными диапазонами, которых нет в покрытии RockBlack, и недостающими доменами. Если у RockBlack нет данных по формату, публикуется соответствующий список impDomain. Генератор отсекает служебные сети и сохраняет исходные CIDR RockBlack. Если источники перестали публиковать маршрут, он исчезает из текущей выгрузки. При временной ошибке обновление затронутой карточки откладывается.
+RockBlack задаёт исходные маршруты и домены. impDomain дополняет их адресными диапазонами, которых нет в покрытии RockBlack, и недостающими доменами. Если у RockBlack нет данных по формату, публикуется соответствующий список impDomain. Генератор отсекает служебные сети и сохраняет исходные CIDR RockBlack. Если источники перестали публиковать маршрут, он исчезает из текущей выгрузки. При временной ошибке обновление затронутой карточки откладывается. [RockBlack](https://github.com/RockBlack-VPN/ip-address) · [impDomain](https://impdomain.com/)
+
+Для карточки Meta плановый сбор также читает актуальные IPv6-анонсы AS32934. В обе копии `meta_ip.txt` попадает компактное представление того же покрытия. При ошибке источника сохраняется последний успешный снимок IPv6. [RIPEstat](https://stat.ripe.net/data/announced-prefixes/data.json?resource=AS32934)
 
 ```sh
 python route_sources.py --output catalog.next.json --report catalog.review.json

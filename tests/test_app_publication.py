@@ -76,3 +76,22 @@ class AppPublicationTests(unittest.TestCase):
         bat = b"".join(payloads[part["path"]] for part in descriptor["parts"])
         expanded = next(row for row in self.source["services"] if row["id"] == "service-github")
         self.assertEqual(bat, catalog.file_bytes(expanded["prefixes"], expanded["domains"])["bat"])
+
+    def test_meta_ipv6_is_the_only_allowed_override_of_approved_ip_file(self):
+        manifest = {"services": copy.deepcopy(list(self.profile.values()))}
+        for row in manifest["services"]:
+            descriptor, _ = app_publication.multipart_files(row)
+            if descriptor is not None:
+                row["multipart"] = descriptor
+        meta = next(row for row in manifest["services"] if row["id"] == "meta")
+        snapshot = {"prefixes": ["2a03:2880::/32"], "updated": "2026-12-11"}
+        effective = catalog.with_meta_ipv6(meta, snapshot)
+        ip = catalog.file_bytes(effective["prefixes"], effective["domains"])["ip"]
+        meta.update(ripestat_ipv6=snapshot, sources=effective["sources"], updated=effective["updated"])
+        meta["files"]["ip"].update(bytes=len(ip), sha256=catalog.sha256(ip))
+        app_publication.verify_app_manifest(manifest, self.profile, snapshot)
+        with self.assertRaisesRegex(ValueError, "Снимки IPv6"):
+            app_publication.verify_app_manifest(manifest, self.profile)
+        meta["files"]["ip"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "Манифест изменяет выгрузку"):
+            app_publication.verify_app_manifest(manifest, self.profile, snapshot)

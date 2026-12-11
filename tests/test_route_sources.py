@@ -7,6 +7,48 @@ from tools.expand_catalog import key
 
 
 class RouteSourcesTests(unittest.TestCase):
+    def test_scheduled_meta_ipv6_keeps_current_announcements_only(self):
+        body = catalog.json_bytes({"status": "ok", "status_code": 200, "data_call_name": "announced-prefixes",
+                                   "data": {"resource": "32934", "latest_time": "2026-12-11T08:00:00",
+                                            "query_endtime": "2026-12-11T08:00:00", "prefixes": [
+            {"prefix": prefix, "timelines": [{"starttime": "2026-12-10T00:00:00", "endtime": end}]}
+            for prefix, end in (("2a03:2880::/32", "2026-12-11T08:00:00"),
+                                ("2a03:2880:f013::/48", "2026-12-11T08:00:00"),
+                                ("2620:0:1c00::/40", "2026-12-11T00:00:00"),
+                                ("31.13.64.0/18", "2026-12-11T08:00:00"))
+        ]}})
+        cards = [{"id": name, "prefixes": ["31.13.64.0/18"], "domains": []} for name in ("meta", "instagram")]
+        data = {"source_policy": route_sources.POLICY, "services": cards}
+        with patch.object(route_sources, "snapshot", return_value=(b"", "a" * 40, b"", [], [])), \
+                patch.object(route_sources, "targets", return_value=[]), \
+                patch.object(route_sources, "rock_read", return_value={"meta": [], "instagram": []}), \
+                patch.object(route_sources, "index_labels", return_value=set()), \
+                patch.object(route_sources, "reconcile_card", side_effect=lambda card, *_: card), \
+                patch.object(catalog, "validate", side_effect=lambda value: value), \
+                patch.object(route_sources.route_union, "download", return_value=body) as download:
+            result, report = route_sources.reconcile(data, "2026-12-11")
+        download.assert_called_once_with(catalog.META_RIPESTAT_URL)
+        meta, instagram = result["services"]
+        self.assertEqual(meta["ripestat_ipv6"], {"prefixes": ["2a03:2880::/32"], "updated": "2026-12-11"})
+        self.assertEqual(meta["prefixes"], cards[0]["prefixes"])
+        self.assertEqual(instagram, cards[1])
+        self.assertEqual(report["meta_ipv6"]["status"], "updated")
+        with patch.object(route_sources.route_union, "download", return_value=body):
+            cached, unchanged = route_sources.refresh_meta_ipv6(meta, "2026-12-12")
+        self.assertIs(cached, meta)
+        self.assertEqual(unchanged["status"], "unchanged")
+        invalid = [body.replace(b'"32934"', b'"12345"'), b"{}", b"[]",
+                   body.replace(b'2a03:2880', b'2001:db8')]
+        for bad in invalid:
+            with self.subTest(bad=bad[:20]), patch.object(route_sources.route_union, "download", return_value=bad):
+                cached, failure = route_sources.refresh_meta_ipv6(meta, "2026-12-11")
+                self.assertIs(cached, meta)
+                self.assertEqual(failure["status"], "unavailable")
+        with patch.object(route_sources.route_union, "download", side_effect=TimeoutError):
+            cached, failure = route_sources.refresh_meta_ipv6(meta, "2026-12-12")
+        self.assertIs(cached, meta)
+        self.assertEqual(failure["status"], "unavailable")
+
     def test_published_aliases_match_the_same_service(self):
         cards = [
             {"id": "service-yandex", "slug": "yandex", "domains": ["yandex.ru"],
