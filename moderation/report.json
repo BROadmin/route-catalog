@@ -1,8 +1,17 @@
 {
   "absent_services": [],
   "changes": [],
-  "deferred": 321,
+  "deferred": 320,
   "errors": [],
   "impdomain_services": 80,
+  "meta_ipv6": {
+    "family": "ip6",
+    "id": "meta",
+    "prefixes_after": 2,
+    "prefixes_before": 2,
+    "provider": "ripestat",
+    "service": "AS32934",
+    "status": "unchanged"
+  },
   "rockblack_commit": "ea48594f9a3a9ab2df62d454f897b5f69c373ba2"
 }
