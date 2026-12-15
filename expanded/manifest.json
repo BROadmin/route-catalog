@@ -262,10 +262,10 @@
       ],
       "bat_parts": [
         {
-          "bytes": 18383,
+          "bytes": 18839,
           "label": "BAT 2/2",
           "path": "foreign/binance/binance_part2.bat",
-          "sha256": "ab07d6056416141fc7db9c533b5630a66af83922889eda76b4646cc51b85b16e"
+          "sha256": "0ab27624ce726459b56eaf9c557c5eb807cff9cdf891787b51c4989d017133e4"
         }
       ],
       "category": "Финансы",
@@ -275,25 +275,25 @@
       ],
       "files": {
         "bat": {
-          "bytes": 51418,
+          "bytes": 51379,
           "label": "BAT 1/2",
           "path": "foreign/binance/binance.bat",
-          "sha256": "8dfd558549f7b7e08730c4f13ee59240af4c6e1baaadb8115ad05ccfed1b8227"
+          "sha256": "5ede417e2bf6383cf1ed772b9320df6abc7f39e2de1f79365af7f6cd9cb8d95d"
         },
         "ip": {
-          "bytes": 21161,
+          "bytes": 21296,
           "label": "IP-сети TXT",
           "path": "foreign/binance/binance_ip.txt",
-          "sha256": "03b0888c6b3b3bd6e2d1313dbfdfd9a429240bd6659b94bc2953afb9e9f1338b"
+          "sha256": "181a31ef8ac2a1b141ad56d0e97715440ee557bbd60f3e8b662ec0dfd28f8dac"
         }
       },
       "hosts": [],
       "id": "service-binance",
       "name": "Binance",
       "records": {
-        "bat": 1388,
+        "bat": 1396,
         "domains": 0,
-        "ipv4": 1388,
+        "ipv4": 1396,
         "ipv6": 0
       },
       "region": "foreign",
@@ -306,7 +306,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "8a6b80ffc84b722c51b54dc7480c1eb2d479741c80f4d492ee9b3f62a0fdb3e8",
+          "sha256": "4547cc82fc6eb5454ebf34408a6712ae68e4ef756792b240b4c1fdd112f44c6b",
           "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
         },
         {
@@ -315,7 +315,7 @@
           "url": "https://impdomain.com/api/v1/services/binance.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-15"
     },
     {
       "aliases": [],
@@ -2240,25 +2240,25 @@
       ],
       "files": {
         "bat": {
-          "bytes": 26599,
+          "bytes": 26391,
           "label": "BAT",
           "path": "foreign/manus/manus.bat",
-          "sha256": "e739fd039cdf96361d5efe5bffd01469f0d00d982136cfbe217a665a1a422b15"
+          "sha256": "b803ba06b8ea7de59e434a18286ce07d1afe606eb22efee48b007c484a1f3730"
         },
         "ip": {
-          "bytes": 8132,
+          "bytes": 8072,
           "label": "IP-сети TXT",
           "path": "foreign/manus/manus_ip.txt",
-          "sha256": "2ef65bf2d66c71563bc21b20814eb1a1163f06c6874dff8deaee00c22138e9d4"
+          "sha256": "4137a4285d67d833d976afc1b3d5f6c4503f3613335e1446c4d58261e60a016c"
         }
       },
       "hosts": [],
       "id": "service-manus",
       "name": "Manus",
       "records": {
-        "bat": 525,
+        "bat": 521,
         "domains": 0,
-        "ipv4": 525,
+        "ipv4": 521,
         "ipv6": 0
       },
       "region": "foreign",
@@ -2271,7 +2271,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "c8db2cad9b4a680a219b1bf5492b8054e3011c316c94f71fcbc8a5421ab5e5d1",
+          "sha256": "02d42c8fc732c2319557ef1df88818aedec6761f537ae0ea30c9917927e4fcc9",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
@@ -2280,7 +2280,7 @@
           "url": "https://impdomain.com/api/v1/services/manus.im/data/cidr4"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-15"
     },
     {
       "aliases": [],
@@ -30018,7 +30018,7 @@
     }
   ],
   "source_policy": "rockblack-primary-impdomain-gaps",
-  "version": "a459b04232d8048f",
+  "version": "11567be69b34c04d",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
