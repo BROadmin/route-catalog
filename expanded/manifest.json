@@ -262,10 +262,10 @@
       ],
       "bat_parts": [
         {
-          "bytes": 18839,
+          "bytes": 18740,
           "label": "BAT 2/2",
           "path": "foreign/binance/binance_part2.bat",
-          "sha256": "0ab27624ce726459b56eaf9c557c5eb807cff9cdf891787b51c4989d017133e4"
+          "sha256": "bea05013833b288c63f3c19ec51406e7d660bd6e58c116a47d4cbea3c2e6b880"
         }
       ],
       "category": "Финансы",
@@ -275,25 +275,25 @@
       ],
       "files": {
         "bat": {
-          "bytes": 51379,
+          "bytes": 51376,
           "label": "BAT 1/2",
           "path": "foreign/binance/binance.bat",
-          "sha256": "5ede417e2bf6383cf1ed772b9320df6abc7f39e2de1f79365af7f6cd9cb8d95d"
+          "sha256": "c18c61d9a83a8559baa84d3a030cf718ab92a379a1314a7277b1ecb25436288b"
         },
         "ip": {
-          "bytes": 21296,
+          "bytes": 21264,
           "label": "IP-сети TXT",
           "path": "foreign/binance/binance_ip.txt",
-          "sha256": "181a31ef8ac2a1b141ad56d0e97715440ee557bbd60f3e8b662ec0dfd28f8dac"
+          "sha256": "475a447220117917a8e19e0aebf24983775b1b3f4c84fb98612bee3e1928cffb"
         }
       },
       "hosts": [],
       "id": "service-binance",
       "name": "Binance",
       "records": {
-        "bat": 1396,
+        "bat": 1394,
         "domains": 0,
-        "ipv4": 1396,
+        "ipv4": 1394,
         "ipv6": 0
       },
       "region": "foreign",
@@ -306,7 +306,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "4547cc82fc6eb5454ebf34408a6712ae68e4ef756792b240b4c1fdd112f44c6b",
+          "sha256": "82bd0d9d52249b0eaa9f91019673d8d83a1ba72b4b8dce3b7143b8d5e31ea4e7",
           "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
         },
         {
@@ -315,7 +315,7 @@
           "url": "https://impdomain.com/api/v1/services/binance.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-15"
+      "updated": "2026-12-16"
     },
     {
       "aliases": [],
@@ -30018,7 +30018,7 @@
     }
   ],
   "source_policy": "rockblack-primary-impdomain-gaps",
-  "version": "11567be69b34c04d",
+  "version": "5a5685c6f460fc21",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
