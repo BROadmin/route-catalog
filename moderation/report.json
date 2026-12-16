@@ -1,7 +1,38 @@
 {
-  "absent_services": [],
-  "changes": [],
-  "deferred": 322,
+  "absent_services": [
+    {
+      "code": 404,
+      "family": "cidr4",
+      "id": "service-ok",
+      "reason": "HTTP Error 404: Not Found",
+      "service": "ok.ru"
+    },
+    {
+      "code": 404,
+      "family": "ip6",
+      "id": "service-ok",
+      "reason": "HTTP Error 404: Not Found",
+      "service": "ok.ru"
+    },
+    {
+      "code": 404,
+      "family": "domains",
+      "id": "service-ok",
+      "reason": "HTTP Error 404: Not Found",
+      "service": "ok.ru"
+    }
+  ],
+  "changes": [
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "service-binance",
+      "prefixes_after": 1394,
+      "prefixes_before": 1396,
+      "unlisted": false
+    }
+  ],
+  "deferred": 319,
   "errors": [],
   "impdomain_services": 80,
   "meta_ipv6": {
