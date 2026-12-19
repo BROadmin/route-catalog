@@ -8639,10 +8639,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 2822,
+          "bytes": 2973,
           "label": "BAT",
           "path": "russian/ozon/ozon.bat",
-          "sha256": "c07c5fb878dbde9e835162275f95bd8d187d9581f36361e09d9121f091bdaccf"
+          "sha256": "a76c5888cb3b0b5a1e64f27da46b8f413b9f1a54e46184bfa86bfc368d3cf30b"
         },
         "domains": {
           "bytes": 6013,
@@ -8651,10 +8651,10 @@
           "sha256": "fd0d0abd24b615f87b748b7b65b767446484f32b47409122d1d1c16eb59088b9"
         },
         "ip": {
-          "bytes": 862,
+          "bytes": 908,
           "label": "IP-сети TXT",
           "path": "russian/ozon/ozon_ip.txt",
-          "sha256": "81a20b97d593aabcb29c634185a9d1f69f17b7006c1152683a4999231174a1b1"
+          "sha256": "dc6d532a8d5dadfea0507f9bf54c35237b0b1a78a49c6fd818d76711ff81d083"
         }
       },
       "hosts": [
@@ -8979,9 +8979,9 @@
       "id": "feed-ozon",
       "name": "Ozon — ozon.ru",
       "records": {
-        "bat": 56,
+        "bat": 59,
         "domains": 317,
-        "ipv4": 56,
+        "ipv4": 59,
         "ipv6": 0
       },
       "region": "russian",
@@ -8989,13 +8989,13 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "f8b922f738320f17311d1743181f1c8f384cc7383763bca133768a352ee6915a",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/ozon/ozon.bat"
+          "sha256": "d0f2f189ad2b7ac287b92dfd52faeb75806d0a06063b460fa26e2319916bbb32",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/RU-RU/ozon/ozon.bat"
         },
         {
           "provider": "rockblack",
           "sha256": "12facdfad9aecbfacdab66ca0cabedf3795c0d3a993e2fa8a012fa757ec21889",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/ozon/ozon_domain"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/RU-RU/ozon/ozon_domain"
         },
         {
           "provider": "impdomain",
@@ -9008,7 +9008,7 @@
           "url": "https://impdomain.com/api/v1/services/ozon.ru/data/domains"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [
@@ -9429,7 +9429,7 @@
         {
           "provider": "rockblack",
           "sha256": "549d27388f841f99d3d9292986e77930e1bf3cc29058df2335161df2ec88d093",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/sberbank.ru.bat"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/RU-RU/sberbank.ru.bat"
         },
         {
           "provider": "impdomain",
@@ -9689,10 +9689,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 1574,
+          "bytes": 1831,
           "label": "BAT",
           "path": "russian/tbank/tbank.bat",
-          "sha256": "3220b43c3cd1add2e4246a742b883587d7c4e8dde4e118f0c31acc436795db2b"
+          "sha256": "00f75f5a8c50ea8a6fd900b6aa14fbb03eb66f212e93b057b9748695a0087cd0"
         },
         "domains": {
           "bytes": 177,
@@ -9701,10 +9701,10 @@
           "sha256": "884296501068abaccd19148aec0f45f49e732329bc7bdc270ef7b38daa2669c1"
         },
         "ip": {
-          "bytes": 500,
+          "bytes": 582,
           "label": "IP-сети TXT",
           "path": "russian/tbank/tbank_ip.txt",
-          "sha256": "f84b508a7e8e1fba09eb3854136e69d960021442855f8732265871d4abd4855f"
+          "sha256": "827859bf016fa68ffd40ee49ade4ae56eafc6edc5112cc66f733311986d478b5"
         }
       },
       "hosts": [
@@ -9725,9 +9725,9 @@
       "id": "feed-tbank",
       "name": "Т-Банк — tbank.ru",
       "records": {
-        "bat": 30,
+        "bat": 35,
         "domains": 13,
-        "ipv4": 30,
+        "ipv4": 35,
         "ipv6": 0
       },
       "region": "russian",
@@ -9735,8 +9735,8 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "7c4bafb2fd441b9f76b18dfd5b1af26135bd91a3b43dee38f3bdbe19175f5086",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/tinkoff.ru.bat"
+          "sha256": "e79820df9fd578f6b604c751a39ed5b37afc808c3cb6437c6a400d5c083196ec",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/RU-RU/tinkoff.ru.bat"
         },
         {
           "provider": "impdomain",
@@ -9749,7 +9749,7 @@
           "url": "https://impdomain.com/api/v1/services/tinkoff.ru/data/domains"
         }
       ],
-      "updated": "2026-12-08"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [],
@@ -18356,7 +18356,7 @@
         {
           "provider": "rockblack",
           "sha256": "8b45b3938c8623911452a3d140e014ff979d888df36b012812689eaf4aaf472c",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/pixiv.net/pixiv.net.bat"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/pixiv.net/pixiv.net.bat"
         },
         {
           "provider": "impdomain",
@@ -18499,10 +18499,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 7022,
+          "bytes": 7272,
           "label": "BAT",
           "path": "foreign/pornhub/pornhub.bat",
-          "sha256": "e8109f9628d0f907eec7d76d593149ab1e4c780355b6fe618d3d6e646aa8bbcb"
+          "sha256": "3e114c52b7b20dfd8773de4ddd0fec1f20851a3bc5695f522d9ef1c1b0cec685"
         },
         "domains": {
           "bytes": 282,
@@ -18511,10 +18511,10 @@
           "sha256": "15cf37879cf2f58ca2c9d8addd0ab099877290e6695907e1bfb44fed2fae7c26"
         },
         "ip": {
-          "bytes": 2179,
+          "bytes": 2254,
           "label": "IP-сети TXT",
           "path": "foreign/pornhub/pornhub_ip.txt",
-          "sha256": "5d0b814abe26471e4bf233ce1a71063391c3c4f74dddd7a2248dd99b9939c36b"
+          "sha256": "843e08075a2f0cf223518c6cd14948c7b0c78d409506352b1e70e62ba20b450b"
         }
       },
       "hosts": [
@@ -18539,9 +18539,9 @@
       "id": "feed-pornhub",
       "name": "Pornhub — pornhub.com",
       "records": {
-        "bat": 139,
+        "bat": 144,
         "domains": 17,
-        "ipv4": 139,
+        "ipv4": 144,
         "ipv6": 0
       },
       "region": "foreign",
@@ -18549,8 +18549,8 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "6aaad1758bdf0864b0858539f02a642e4ef797d3b8acf00397417b747bd54740",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/pornhub/pornhub.bat"
+          "sha256": "5260d57d96d48da82a2cfa13157dab442b6cd1331d211615a0be60fb8fb571b1",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/pornhub/pornhub.bat"
         },
         {
           "provider": "impdomain",
@@ -18563,7 +18563,7 @@
           "url": "https://impdomain.com/api/v1/services/pornhub.com/data/domains"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [],
@@ -19538,12 +19538,12 @@
         {
           "provider": "rockblack",
           "sha256": "f4027f3467eea6c9a45822c42aca603f81d8b383aca99c096301420b9967d366",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/rutor.info/rutor.info.bat"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/rutor.info/rutor.info.bat"
         },
         {
           "provider": "rockblack",
           "sha256": "28336cc941344d4e4f7025005bd48da71e0dd4a71e6a36c3c1a1723d0f97f558",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/rutor.info.bat"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/RU-RU/rutor.info.bat"
         },
         {
           "provider": "impdomain",
@@ -19621,12 +19621,12 @@
         {
           "provider": "rockblack",
           "sha256": "783e2760f76a31984995c353ac0169a701b1a8b01aafaf4dd304596b4dadbccd",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/Rutracker/rutracker.org.bat"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/Rutracker/rutracker.org.bat"
         },
         {
           "provider": "rockblack",
           "sha256": "35d8105971351afdd9c33ea24ed03db476e2fc78ca95f97311b740cb80f998ea",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/rutracker.org.bat"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/RU-RU/rutracker.org.bat"
         },
         {
           "provider": "impdomain",
@@ -19955,10 +19955,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 48889,
+          "bytes": 49845,
           "label": "BAT",
           "path": "foreign/strava/strava.bat",
-          "sha256": "28b6ce78c32b0e1becb4e77871db5969b8cbdc56ada798870c98c65f78a60bcc"
+          "sha256": "831b595ee7714e33524f794b4d25cc33cb67930d963435b50406948091173826"
         },
         "domains": {
           "bytes": 227,
@@ -19967,10 +19967,10 @@
           "sha256": "9c59db2529e66efd966922eafa371cb32bf75f90fd18a56832c7cbbeadc272cf"
         },
         "ip": {
-          "bytes": 14677,
+          "bytes": 14966,
           "label": "IP-сети TXT",
           "path": "foreign/strava/strava_ip.txt",
-          "sha256": "88cc7b48dc89f00fb15b26b66f8cc832a2427bb26d638299c876e514bb033c4b"
+          "sha256": "98d991f41ab914c4acc97acd86f6c763073daab4f2923ca4884d7ddd4f6ee300"
         }
       },
       "hosts": [
@@ -19987,9 +19987,9 @@
       "id": "feed-strava",
       "name": "Strava — strava.com",
       "records": {
-        "bat": 976,
+        "bat": 995,
         "domains": 9,
-        "ipv4": 976,
+        "ipv4": 995,
         "ipv6": 0
       },
       "region": "foreign",
@@ -19997,8 +19997,8 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "95acaf92851e89dc649e7f95ef0d9590bbf0f48acfa69bd1f39dfd1be1747263",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/strava.com/strava.com.bat"
+          "sha256": "5cf4e321cb02410b4bfc4f7caf06b52c737da3e33dc49a6cc898cfe97c7916e1",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/strava.com/strava.com.bat"
         },
         {
           "provider": "impdomain",
@@ -20011,7 +20011,7 @@
           "url": "https://impdomain.com/api/v1/services/strava.com/data/domains"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [],
@@ -20317,10 +20317,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 20650,
+          "bytes": 21061,
           "label": "BAT",
           "path": "foreign/themoviedb/themoviedb.bat",
-          "sha256": "f7a6d283f2dfc45f191c3ed196bf1f010e02ca378fbaabf7f86844c1a270f7bf"
+          "sha256": "a8f67739addc9f0534ec4c2418f875e8097631517c6ffcdf1df2faa8e84c4d79"
         },
         "domains": {
           "bytes": 56,
@@ -20329,10 +20329,10 @@
           "sha256": "e7152706cb2e9020837ca136251d0a54c8f425e081c82dca0454fbbce7f7dccc"
         },
         "ip": {
-          "bytes": 6310,
+          "bytes": 6439,
           "label": "IP-сети TXT",
           "path": "foreign/themoviedb/themoviedb_ip.txt",
-          "sha256": "3e1d7d0cd0f2e017afe8f4de6993583292e2a115350a73013c8d37a25bebf7f0"
+          "sha256": "5a1f033b8e00ffc5ea025867f36d929128ec732fbca73dffb7bda159016e7e22"
         }
       },
       "hosts": [
@@ -20344,9 +20344,9 @@
       "id": "feed-themoviedb",
       "name": "The Movie Database — themoviedb.org",
       "records": {
-        "bat": 404,
+        "bat": 412,
         "domains": 4,
-        "ipv4": 404,
+        "ipv4": 412,
         "ipv6": 0
       },
       "region": "foreign",
@@ -20354,13 +20354,13 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "466752ebe317c5977aa9c57f53b8965e56131b30a1886b798a4f06f2c756108b",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/themoviedb/themoviedb.bat"
+          "sha256": "99d165dde4c4f52b719ffd0027a23dfd79245686347a77832fd2233b665ae212",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/themoviedb/themoviedb.bat"
         },
         {
           "provider": "rockblack",
           "sha256": "4b4acc0d9a9f61aca2d737fe65d5e04ad3e1a7639cd2bb8d3189bbad06231822",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/themoviedb/themoviedb_domain"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/themoviedb/themoviedb_domain"
         },
         {
           "provider": "impdomain",
@@ -20368,7 +20368,7 @@
           "url": "https://impdomain.com/api/v1/services/themoviedb.org-media-platformy/data/cidr4"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [],
@@ -20501,10 +20501,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 35861,
+          "bytes": 36863,
           "label": "BAT",
           "path": "foreign/tidal/tidal.bat",
-          "sha256": "2d42bcf0fddfe280b405a0ca921576a53e16e8bb72f0811fb5591e7a343f25ab"
+          "sha256": "a5f86bdce13514f2c5688161d31109f8573ac518f303e57c4863d29fc8228d4b"
         },
         "domains": {
           "bytes": 113,
@@ -20513,10 +20513,10 @@
           "sha256": "7740ea381d4a34b7a3426a0691d7fc0eb488b86e42662dacdf5ba40b42ffeaa3"
         },
         "ip": {
-          "bytes": 10971,
+          "bytes": 11271,
           "label": "IP-сети TXT",
           "path": "foreign/tidal/tidal_ip.txt",
-          "sha256": "3fd24cdf3f193f8359e91d1be422beb6bd3d868f4601c1758d8554f5da0e878f"
+          "sha256": "6ca9a6ed3b1fb969b9a3ca267409fedf4e25570f3ab381ef8bb925447dc19e5a"
         }
       },
       "hosts": [
@@ -20531,9 +20531,9 @@
       "id": "feed-tidal",
       "name": "Tidal — tidal.com",
       "records": {
-        "bat": 710,
+        "bat": 730,
         "domains": 7,
-        "ipv4": 710,
+        "ipv4": 730,
         "ipv6": 0
       },
       "region": "foreign",
@@ -20541,13 +20541,13 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "393fa16eebcb19a23c8f74af895ecf7190045e9ab1de69e72d5110187e797d7d",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/Tidal/Tidal_0.0.2.bat"
+          "sha256": "aa525b4591359b084a06d27158948ddf03e1caf849c5ed6b72eb6a33df17901c",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/Tidal/Tidal_0.0.2.bat"
         },
         {
           "provider": "rockblack",
           "sha256": "c934e7f530ebd68d117dcb0d4caf969ea0338ff7f8340abe8ae970e04edc23db",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/Tidal/Tidal_domain"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/Tidal/Tidal_domain"
         },
         {
           "provider": "impdomain",
@@ -20560,7 +20560,7 @@
           "url": "https://impdomain.com/api/v1/services/tidal.com/data/domains"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [],
@@ -22859,10 +22859,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 24326,
+          "bytes": 27585,
           "label": "BAT",
           "path": "foreign/steam/steam.bat",
-          "sha256": "3ce3066143c594815066cf009261e24488cbafe1721717f8ad5dc50c63f4c2b6"
+          "sha256": "e29c5a15e577ed5a4fd700a49155ca29afe40128428967c95192579e888c10e4"
         },
         "domains": {
           "bytes": 1108,
@@ -22871,10 +22871,10 @@
           "sha256": "0c5c74780e3569d89a395b465abba309ac031f1e2c39567d3c844a9cca64aa2c"
         },
         "ip": {
-          "bytes": 7459,
+          "bytes": 8414,
           "label": "IP-сети TXT",
           "path": "foreign/steam/steam_ip.txt",
-          "sha256": "38643a80535c647aa19c980f62287180a85a5fd4cf3169141bbb6a3b5f599817"
+          "sha256": "13a6939146c7d37a9ca48638af4d76e0dbb017b486828c5c9ce6c2c5be9657c5"
         }
       },
       "hosts": [
@@ -22934,9 +22934,9 @@
       "id": "feed-steam",
       "name": "Steam",
       "records": {
-        "bat": 485,
+        "bat": 551,
         "domains": 52,
-        "ipv4": 485,
+        "ipv4": 551,
         "ipv6": 0
       },
       "region": "foreign",
@@ -22944,8 +22944,8 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "610e267c29cc41fe18f3a6888782499cd69c3f779d9c464633036a37a10b92bb",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/Steam/steam_0.2.bat"
+          "sha256": "161c193a383d294a01fec2e926039ffc568d2265d91592dbdcba6b52fdbb881e",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/Steam/steam_0.2.bat"
         },
         {
           "provider": "impdomain",
@@ -22958,7 +22958,7 @@
           "url": "https://impdomain.com/api/v1/services/steam.com/data/domains"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [],
@@ -25172,10 +25172,10 @@
       ],
       "bat_parts": [
         {
-          "bytes": 23581,
+          "bytes": 26181,
           "label": "BAT 2/2",
           "path": "foreign/outlook/outlook_part2.bat",
-          "sha256": "70dafcb3d63cff447cf12ff61424b1fa2b4f12d0e7155a78bb5ff78590a98209"
+          "sha256": "6394649c79591a382749f7806ee98381bfdeea155f821de32bca5cfd15841f70"
         }
       ],
       "category": "Сетевые сервисы",
@@ -25185,25 +25185,25 @@
       ],
       "files": {
         "bat": {
-          "bytes": 50638,
+          "bytes": 50602,
           "label": "BAT 1/2",
           "path": "foreign/outlook/outlook.bat",
-          "sha256": "58ea3b8fd69d8b64c99130b1656822e562b9d03525fddb3ab6738f99f17ed8d6"
+          "sha256": "2f13f425422cc6f52dbb2e76bb5db71970d566c7df99740e9d6bdad8f137a040"
         },
         "ip": {
-          "bytes": 22168,
+          "bytes": 22918,
           "label": "IP-сети TXT",
           "path": "foreign/outlook/outlook_ip.txt",
-          "sha256": "12211e024877781d867211deffd2c53509d9717244d5cd78369cca46690dd5f1"
+          "sha256": "186a3267b7e17a26e1f02d18147b06008d781f382addd962257c9f61ad132fd4"
         }
       },
       "hosts": [],
       "id": "feed-outlook",
       "name": "Outlook",
       "records": {
-        "bat": 1491,
+        "bat": 1543,
         "domains": 0,
-        "ipv4": 1491,
+        "ipv4": 1543,
         "ipv6": 0
       },
       "region": "foreign",
@@ -25211,8 +25211,8 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "74422a8af18e39f04279b740850ee38f2ab82090770d8d76f860b074499e921c",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/Outlook/Outlook.bat"
+          "sha256": "ec5476dfc5afa1f0c4658d4913430781b6566dc155087b9c74ce34ea1380aa72",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/Outlook/Outlook.bat"
         },
         {
           "provider": "impdomain",
@@ -25220,7 +25220,7 @@
           "url": "https://impdomain.com/api/v1/services/outlook.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [
@@ -25236,10 +25236,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 1133,
+          "bytes": 2244,
           "label": "BAT",
           "path": "foreign/petlibro/petlibro.bat",
-          "sha256": "ec686bcdc5bc9081e44ba4cb232e110662d83b5b51e8f33546db63b4aae0bdaa"
+          "sha256": "b4ffee4e4a9ab4b3762aef9d73a848369846e3e77a6fc6f5da7b4068f46e03d9"
         },
         "domains": {
           "bytes": 113,
@@ -25248,10 +25248,10 @@
           "sha256": "b71b30f4ddeee8a060d6f0ff2c020e0d6abee3a12534a35952af56e9c9c7da20"
         },
         "ip": {
-          "bytes": 342,
+          "bytes": 689,
           "label": "IP-сети TXT",
           "path": "foreign/petlibro/petlibro_ip.txt",
-          "sha256": "d5534d12eb955d72e92035220f7866af96bdd48a78bbe05bdae5471a9302a588"
+          "sha256": "7b3ce690505a73134517654e660783fd1afa9b52fa0157b230221394d6997846"
         }
       },
       "hosts": [
@@ -25266,9 +25266,9 @@
       "id": "feed-petlibro",
       "name": "Petlibro",
       "records": {
-        "bat": 23,
+        "bat": 45,
         "domains": 7,
-        "ipv4": 23,
+        "ipv4": 45,
         "ipv6": 0
       },
       "region": "foreign",
@@ -25276,13 +25276,13 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "1206609e9c6ac3e3a4505e862f625acc871969e1634d85fdf4727907ad74ae51",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/Petlibro/petlibro.bat"
+          "sha256": "f737b94f471d632b7973af8bc9a0154abae4075d8cdf8fc7907984a370dd70f3",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/Petlibro/petlibro.bat"
         },
         {
           "provider": "rockblack",
           "sha256": "93d7dc160c920169c3513c57e9e1c7dde48b99b153048f45be3b1420031c0047",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/Petlibro/petlibro_domain"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/Petlibro/petlibro_domain"
         },
         {
           "provider": "impdomain",
@@ -25290,7 +25290,7 @@
           "url": "https://impdomain.com/api/v1/services/petlibro.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [
@@ -25307,10 +25307,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 29021,
+          "bytes": 34491,
           "label": "BAT",
           "path": "foreign/sonyplaystationnetwork/sonyplaystationnetwork.bat",
-          "sha256": "b6cea1670a3946cc8a96e57c2a2d48c185cc46dfff1e5ba61476405f1f7008da"
+          "sha256": "299e6ddf4b03f03116da5f05eb898bd2cea1ca37fc07f33b785e493747b89f4d"
         },
         "domains": {
           "bytes": 77,
@@ -25319,10 +25319,10 @@
           "sha256": "7ff7e49e11e8dfe64644fc9d2eacc7d93fea265847c080788247a15e8208b3e4"
         },
         "ip": {
-          "bytes": 8847,
+          "bytes": 10471,
           "label": "IP-сети TXT",
           "path": "foreign/sonyplaystationnetwork/sonyplaystationnetwork_ip.txt",
-          "sha256": "5821573873eec1d08fda0e51bd3f1bbb1696010b78858262ecdcac1a57869566"
+          "sha256": "01a8c36bdd9e5df8aac0c30fbf7f3bc44529520b4627c61c478f24c5b90dac0d"
         }
       },
       "hosts": [
@@ -25334,9 +25334,9 @@
       "id": "feed-sonyplaystationnetwork",
       "name": "SonyPlaystationNetwork",
       "records": {
-        "bat": 580,
+        "bat": 690,
         "domains": 4,
-        "ipv4": 580,
+        "ipv4": 690,
         "ipv6": 0
       },
       "region": "foreign",
@@ -25344,8 +25344,8 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "9f316a5b0de0eb89afe79f1b3135ed5823d2aaa188c61dae444794fb8cecd187",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/SonyPlaystationNetwork/sonypsn.bat"
+          "sha256": "f76c0f7f7263e49c3faf2dfd9f5cd1d56af4f77de55395ab50ecde05d79e0309",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/SonyPlaystationNetwork/sonypsn.bat"
         },
         {
           "provider": "impdomain",
@@ -25358,7 +25358,7 @@
           "url": "https://impdomain.com/api/v1/services/playstation.com/data/domains"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [],
@@ -27026,25 +27026,25 @@
       ],
       "files": {
         "bat": {
-          "bytes": 37259,
+          "bytes": 38742,
           "label": "BAT",
           "path": "foreign/pubg/pubg.bat",
-          "sha256": "6230ee1746359c030b07db0cd99c913de0361c8e4dc06e7aa95e0d4779716e33"
+          "sha256": "e91f4064cd772b7ab2c0eda4e41a24e4c57946e9509a1b8d41b2c68046dc882c"
         },
         "ip": {
-          "bytes": 11375,
+          "bytes": 11814,
           "label": "IP-сети TXT",
           "path": "foreign/pubg/pubg_ip.txt",
-          "sha256": "faf922d5b9fdd8f8d2a53e5ff788e8518b08f2f3bb487d9dc3681c4b9d9c720b"
+          "sha256": "a0f641e957c971f2934186fb9a173f74b03b2fa0a10dda150f89477838272cf3"
         }
       },
       "hosts": [],
       "id": "feed-pubg",
       "name": "Pubg",
       "records": {
-        "bat": 740,
+        "bat": 770,
         "domains": 0,
-        "ipv4": 740,
+        "ipv4": 770,
         "ipv6": 0
       },
       "region": "foreign",
@@ -27052,8 +27052,8 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "bb60a777469f89b6c065782254cd86dae2132d4b03fb692c44e5ed6bec667e4b",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/pubg/pubg.bat"
+          "sha256": "63a875021eb1624740d144ba320e4c1057b4a5b35e5ff2af0061136ef6f69736",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/pubg/pubg.bat"
         },
         {
           "provider": "impdomain",
@@ -27061,7 +27061,7 @@
           "url": "https://impdomain.com/api/v1/services/pubg.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [],
@@ -27116,10 +27116,16 @@
       ],
       "bat_parts": [
         {
-          "bytes": 30482,
-          "label": "BAT 2/2",
+          "bytes": 51313,
+          "label": "BAT 2/3",
           "path": "foreign/supercell/supercell_part2.bat",
-          "sha256": "6bdddf8457108f4a8f0881ce27fc54d52e365d60f2d461566dcce22066a7c91b"
+          "sha256": "f71dc7b89108236d80a467938d4efae3bedd1b9bfb0cd4d68f16e3f4fbe44da6"
+        },
+        {
+          "bytes": 1543,
+          "label": "BAT 3/3",
+          "path": "foreign/supercell/supercell_part3.bat",
+          "sha256": "371da87e24af0012ecc0a73e4d48d7ca8c9cf1578786f842ee8b78b64c9cd865"
         }
       ],
       "category": "Сетевые сервисы",
@@ -27129,25 +27135,25 @@
       ],
       "files": {
         "bat": {
-          "bytes": 50874,
-          "label": "BAT 1/2",
+          "bytes": 50799,
+          "label": "BAT 1/3",
           "path": "foreign/supercell/supercell.bat",
-          "sha256": "f4a7d25c7a0b0d4aa2d47af05a6b3e8e5c79cf0b5ca6da73a197c4b9524ab457"
+          "sha256": "6a903b568619e36b9af67a7a6fa82393a729b5dc27a1f4fde5a4998e865bd4a9"
         },
         "ip": {
-          "bytes": 24377,
+          "bytes": 31019,
           "label": "IP-сети TXT",
           "path": "foreign/supercell/supercell_ip.txt",
-          "sha256": "ef36910414e8849669d76b0f441018f226e7a6e3790150d350803ce244094068"
+          "sha256": "bff100261bdffe17c96c37d7e23b6afb2270ec18bcefc2e8a18d763927f5d4ba"
         }
       },
       "hosts": [],
       "id": "feed-supercell",
       "name": "Supercell",
       "records": {
-        "bat": 1631,
+        "bat": 2078,
         "domains": 0,
-        "ipv4": 1631,
+        "ipv4": 2078,
         "ipv6": 0
       },
       "region": "foreign",
@@ -27155,8 +27161,8 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "e99d2395fb7b0a03c1c93bf8522b60313234da39c69dfd023779c904d5ea79c5",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/supercell/supercell.bat"
+          "sha256": "95faa60c273c1975b69ef9692da7c54f7a96ee83824e2df979f12da5b29b140d",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/supercell/supercell.bat"
         },
         {
           "provider": "impdomain",
@@ -27164,7 +27170,7 @@
           "url": "https://impdomain.com/api/v1/services/supercell.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [],
@@ -27269,10 +27275,10 @@
       ],
       "files": {
         "bat": {
-          "bytes": 22065,
+          "bytes": 22366,
           "label": "BAT",
           "path": "foreign/thetvdb/thetvdb.bat",
-          "sha256": "6b01b457898f9456dcd83d787c3b7d94e0c990947af47ea3d51be2736490856b"
+          "sha256": "172d80290252abf3009b19ab875b90a48f7e67e2c9904a3bcbeb80c0ef6c46e7"
         },
         "domains": {
           "bytes": 1458,
@@ -27281,10 +27287,10 @@
           "sha256": "064695b5b901d21420dacce4157b02504a6d7f4bc7000241b9ace18216104326"
         },
         "ip": {
-          "bytes": 6727,
+          "bytes": 6818,
           "label": "IP-сети TXT",
           "path": "foreign/thetvdb/thetvdb_ip.txt",
-          "sha256": "e2bff5130231b214396eec8237fa0d55af6168786264da036e5eea6f2554ccd7"
+          "sha256": "c234e8d040503b27052653b7dc93a29ad9afcdc9ce8db23981f8b66613351898"
         }
       },
       "hosts": [
@@ -27360,9 +27366,9 @@
       "id": "feed-thetvdb",
       "name": "Thetvdb",
       "records": {
-        "bat": 436,
+        "bat": 442,
         "domains": 68,
-        "ipv4": 436,
+        "ipv4": 442,
         "ipv6": 0
       },
       "region": "foreign",
@@ -27370,13 +27376,13 @@
       "sources": [
         {
           "provider": "rockblack",
-          "sha256": "73c2c8f4e32910b2e66ee0aa35563f3890647a1feb6373f770ea3f63dd6bd588",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/thetvdb/thetvdb.bat"
+          "sha256": "003ae8c4eb9ee98e0af790049dc8413316921818e8f9570c998463112468dc3a",
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/thetvdb/thetvdb.bat"
         },
         {
           "provider": "rockblack",
           "sha256": "589986e3cef71326159b08ba9e0b2bb11c3d9df26171bd073e6386cc65b9dbe5",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/Global/thetvdb/thetvdb_domain"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/Global/thetvdb/thetvdb_domain"
         },
         {
           "provider": "impdomain",
@@ -27384,7 +27390,7 @@
           "url": "https://impdomain.com/api/v1/services/thetvdb.com-media-platformy/data/cidr4"
         }
       ],
-      "updated": "2026-12-10"
+      "updated": "2026-12-19"
     },
     {
       "aliases": [],
@@ -28506,7 +28512,7 @@
         {
           "provider": "rockblack",
           "sha256": "74576dc9330924ddcb757572a74d1b3e9dc5b9162c15835a3b05570b50eb4ca5",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/rosguard.gov.ru.bat"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/RU-RU/rosguard.gov.ru.bat"
         },
         {
           "provider": "impdomain",
@@ -28558,7 +28564,7 @@
         {
           "provider": "rockblack",
           "sha256": "1d90afead31a96f6f18c457f55814212a5ded715644021f38f04a49bd104afda",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/rt.ru.bat"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/RU-RU/rt.ru.bat"
         },
         {
           "provider": "impdomain",
@@ -28607,7 +28613,7 @@
         {
           "provider": "rockblack",
           "sha256": "e3668c3408fe64b09f6404ba266ae2383e67e7cdc2ffa2ab1d71e76150cf47eb",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/rts-tender.ru.bat"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/RU-RU/rts-tender.ru.bat"
         },
         {
           "provider": "impdomain",
@@ -28656,7 +28662,7 @@
         {
           "provider": "rockblack",
           "sha256": "007764f94020374e927aa30205570ae379ae763fa22ee03e54e37b2971d28f10",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/seven-sky.net.bat"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/RU-RU/seven-sky.net.bat"
         },
         {
           "provider": "impdomain",
@@ -28765,7 +28771,7 @@
         {
           "provider": "rockblack",
           "sha256": "01a8652ac1cd688ac1858d432353dc930cca3e6a1812fd6cb91b01bc559bf20f",
-          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/ea48594f9a3a9ab2df62d454f897b5f69c373ba2/RU-RU/smotreshka.tv.bat"
+          "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/2a02cb7e49c40f1b4f8f91a0a4a354744bfc0cfa/RU-RU/smotreshka.tv.bat"
         },
         {
           "provider": "impdomain",
@@ -30259,7 +30265,7 @@
       "updated": "2026-12-08"
     }
   ],
-  "version": "ad8f86827330bf3a",
+  "version": "305ad2e75998d1f6",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
