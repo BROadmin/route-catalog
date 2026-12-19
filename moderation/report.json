@@ -2,183 +2,399 @@
   "absent_services": [],
   "changes": [
     {
-      "domains_after": 317,
-      "domains_before": 317,
-      "id": "feed-ozon",
-      "prefixes_after": 59,
-      "prefixes_before": 56,
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "service-warehouse",
+      "prefixes_after": 447,
+      "prefixes_before": 421,
       "unlisted": false
     },
     {
-      "domains_after": 16,
-      "domains_before": 16,
-      "id": "feed-sberbank",
-      "prefixes_after": 81,
-      "prefixes_before": 81,
+      "domains_after": 27,
+      "domains_before": 27,
+      "id": "chatgpt",
+      "prefixes_after": 115,
+      "prefixes_before": 115,
       "unlisted": false
     },
     {
-      "domains_after": 13,
-      "domains_before": 13,
-      "id": "feed-tbank",
-      "prefixes_after": 35,
-      "prefixes_before": 30,
+      "domains_after": 27,
+      "domains_before": 27,
+      "id": "claude",
+      "prefixes_after": 154,
+      "prefixes_before": 148,
       "unlisted": false
     },
     {
-      "domains_after": 13,
-      "domains_before": 13,
-      "id": "feed-pixiv",
-      "prefixes_after": 170,
-      "prefixes_before": 170,
+      "domains_after": 437,
+      "domains_before": 437,
+      "id": "facebook",
+      "prefixes_after": 125,
+      "prefixes_before": 125,
       "unlisted": false
     },
     {
-      "domains_after": 17,
-      "domains_before": 17,
-      "id": "feed-pornhub",
-      "prefixes_after": 144,
-      "prefixes_before": 139,
-      "unlisted": false
-    },
-    {
-      "domains_after": 3,
-      "domains_before": 3,
-      "id": "feed-rutor",
-      "prefixes_after": 23,
-      "prefixes_before": 23,
-      "unlisted": false
-    },
-    {
-      "domains_after": 15,
-      "domains_before": 15,
-      "id": "feed-rutracker",
-      "prefixes_after": 77,
-      "prefixes_before": 77,
-      "unlisted": false
-    },
-    {
-      "domains_after": 9,
-      "domains_before": 9,
-      "id": "feed-strava",
-      "prefixes_after": 995,
-      "prefixes_before": 976,
-      "unlisted": false
-    },
-    {
-      "domains_after": 4,
-      "domains_before": 4,
-      "id": "feed-themoviedb",
-      "prefixes_after": 412,
-      "prefixes_before": 404,
-      "unlisted": false
-    },
-    {
-      "domains_after": 7,
-      "domains_before": 7,
-      "id": "feed-tidal",
-      "prefixes_after": 730,
-      "prefixes_before": 710,
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "service-qoder",
+      "prefixes_after": 57,
+      "prefixes_before": 51,
       "unlisted": false
     },
     {
       "domains_after": 52,
       "domains_before": 52,
-      "id": "feed-steam",
-      "prefixes_after": 551,
-      "prefixes_before": 485,
+      "id": "service-roblox",
+      "prefixes_after": 629,
+      "prefixes_before": 612,
       "unlisted": false
     },
     {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "feed-outlook",
-      "prefixes_after": 1543,
-      "prefixes_before": 1491,
+      "domains_after": 8,
+      "domains_before": 8,
+      "id": "service-signal",
+      "prefixes_after": 465,
+      "prefixes_before": 417,
       "unlisted": false
     },
     {
-      "domains_after": 7,
-      "domains_before": 7,
-      "id": "feed-petlibro",
-      "prefixes_after": 45,
-      "prefixes_before": 23,
+      "domains_after": 17,
+      "domains_before": 17,
+      "id": "service-snapchat",
+      "prefixes_after": 1146,
+      "prefixes_before": 1096,
       "unlisted": false
     },
     {
       "domains_after": 4,
       "domains_before": 4,
-      "id": "feed-sonyplaystationnetwork",
-      "prefixes_after": 690,
-      "prefixes_before": 580,
+      "id": "service-soundcloud",
+      "prefixes_after": 172,
+      "prefixes_before": 170,
       "unlisted": false
     },
     {
       "domains_after": 0,
       "domains_before": 0,
-      "id": "feed-pubg",
-      "prefixes_after": 770,
-      "prefixes_before": 740,
+      "id": "speedtest",
+      "prefixes_after": 410,
+      "prefixes_before": 393,
+      "unlisted": false
+    },
+    {
+      "domains_after": 24,
+      "domains_before": 24,
+      "id": "service-spotify",
+      "prefixes_after": 567,
+      "prefixes_before": 565,
+      "unlisted": false
+    },
+    {
+      "domains_after": 23,
+      "domains_before": 23,
+      "id": "telegram",
+      "prefixes_after": 48,
+      "prefixes_before": 46,
+      "unlisted": false
+    },
+    {
+      "domains_after": 42,
+      "domains_before": 42,
+      "id": "tiktok",
+      "prefixes_after": 489,
+      "prefixes_before": 478,
       "unlisted": false
     },
     {
       "domains_after": 0,
       "domains_before": 0,
-      "id": "feed-supercell",
-      "prefixes_after": 2078,
-      "prefixes_before": 1631,
-      "unlisted": false
-    },
-    {
-      "domains_after": 68,
-      "domains_before": 68,
-      "id": "feed-thetvdb",
-      "prefixes_after": 442,
-      "prefixes_before": 436,
-      "unlisted": false
-    },
-    {
-      "domains_after": 2,
-      "domains_before": 2,
-      "id": "feed-rosguard",
-      "prefixes_after": 1,
-      "prefixes_before": 1,
+      "id": "service-tor",
+      "prefixes_after": 15,
+      "prefixes_before": 15,
       "unlisted": false
     },
     {
       "domains_after": 0,
       "domains_before": 0,
-      "id": "feed-rt",
-      "prefixes_after": 21,
-      "prefixes_before": 21,
+      "id": "service-trae",
+      "prefixes_after": 569,
+      "prefixes_before": 521,
       "unlisted": false
     },
     {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "feed-rts-tender",
-      "prefixes_after": 3,
-      "prefixes_before": 3,
+      "domains_after": 7,
+      "domains_before": 7,
+      "id": "service-tuta",
+      "prefixes_after": 6,
+      "prefixes_before": 6,
       "unlisted": false
     },
     {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "feed-seven-sky",
-      "prefixes_after": 2,
-      "prefixes_before": 2,
+      "domains_after": 11,
+      "domains_before": 11,
+      "id": "service-twitch",
+      "prefixes_after": 1032,
+      "prefixes_before": 904,
+      "unlisted": false
+    },
+    {
+      "domains_after": 11,
+      "domains_before": 11,
+      "id": "service-viber",
+      "prefixes_after": 791,
+      "prefixes_before": 769,
+      "unlisted": false
+    },
+    {
+      "domains_after": 11,
+      "domains_before": 11,
+      "id": "whatsapp",
+      "prefixes_after": 46,
+      "prefixes_before": 46,
       "unlisted": false
     },
     {
       "domains_after": 9,
       "domains_before": 9,
-      "id": "feed-smotreshka",
+      "id": "wikipedia",
+      "prefixes_after": 12,
+      "prefixes_before": 12,
+      "unlisted": false
+    },
+    {
+      "domains_after": 8,
+      "domains_before": 8,
+      "id": "service-windsurf",
+      "prefixes_after": 440,
+      "prefixes_before": 402,
+      "unlisted": false
+    },
+    {
+      "domains_after": 24,
+      "domains_before": 24,
+      "id": "service-x",
+      "prefixes_after": 152,
+      "prefixes_before": 140,
+      "unlisted": false
+    },
+    {
+      "domains_after": 201,
+      "domains_before": 201,
+      "id": "youtube",
+      "prefixes_after": 259,
+      "prefixes_before": 252,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "service-zoom",
+      "prefixes_after": 257,
+      "prefixes_before": 256,
+      "unlisted": false
+    },
+    {
+      "domains_after": 214,
+      "domains_before": 214,
+      "id": "service-vk",
+      "prefixes_after": 137,
+      "prefixes_before": 134,
+      "unlisted": false
+    },
+    {
+      "domains_after": 2,
+      "domains_before": 2,
+      "id": "service-rzd",
+      "prefixes_after": 47,
+      "prefixes_before": 47,
+      "unlisted": false
+    },
+    {
+      "domains_after": 6,
+      "domains_before": 6,
+      "id": "service-smotrim",
+      "prefixes_after": 73,
+      "prefixes_before": 64,
+      "unlisted": false
+    },
+    {
+      "domains_after": 9,
+      "domains_before": 9,
+      "id": "service-sfr",
       "prefixes_after": 4,
       "prefixes_before": 4,
       "unlisted": false
+    },
+    {
+      "domains_after": 14,
+      "domains_before": 14,
+      "id": "service-yandex",
+      "prefixes_after": 32,
+      "prefixes_before": 32,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "service-rockblack",
+      "prefixes_after": 9,
+      "prefixes_before": 9,
+      "unlisted": false
+    },
+    {
+      "domains_after": 33,
+      "domains_before": 33,
+      "id": "service-rutube",
+      "prefixes_after": 84,
+      "prefixes_before": 63,
+      "unlisted": false
+    },
+    {
+      "domains_after": 14,
+      "domains_before": 14,
+      "id": "service-viju",
+      "prefixes_after": 45,
+      "prefixes_before": 45,
+      "unlisted": false
+    },
+    {
+      "domains_after": 17,
+      "domains_before": 17,
+      "id": "service-wink",
+      "prefixes_after": 65,
+      "prefixes_before": 65,
+      "unlisted": false
+    },
+    {
+      "domains_after": 3,
+      "domains_before": 3,
+      "id": "feed-4pda",
+      "prefixes_after": 67,
+      "prefixes_before": 67,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-anilibria",
+      "prefixes_after": 53,
+      "prefixes_before": 53,
+      "unlisted": false
+    },
+    {
+      "domains_after": 6,
+      "domains_before": 6,
+      "id": "feed-animego",
+      "prefixes_after": 47,
+      "prefixes_before": 47,
+      "unlisted": false
+    },
+    {
+      "domains_after": 5,
+      "domains_before": 5,
+      "id": "feed-bestchange",
+      "prefixes_after": 59,
+      "prefixes_before": 59,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-apple",
+      "prefixes_after": 590,
+      "prefixes_before": 526,
+      "unlisted": false
+    },
+    {
+      "domains_after": 5,
+      "domains_before": 5,
+      "id": "feed-2407",
+      "prefixes_after": 32,
+      "prefixes_before": 32,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-akamai",
+      "prefixes_after": 302,
+      "prefixes_before": 302,
+      "unlisted": false
+    },
+    {
+      "domains_after": 6,
+      "domains_before": 6,
+      "id": "feed-aliexpress",
+      "prefixes_after": 616,
+      "prefixes_before": 571,
+      "unlisted": false
+    },
+    {
+      "domains_after": 4,
+      "domains_before": 4,
+      "id": "feed-allegro",
+      "prefixes_after": 26,
+      "prefixes_before": 26,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-airbnb",
+      "prefixes_after": 439,
+      "prefixes_before": 410,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-bethesda",
+      "prefixes_after": 784,
+      "prefixes_before": 734,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-bigfangroup",
+      "prefixes_after": 56,
+      "prefixes_before": 56,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-bing",
+      "prefixes_after": 537,
+      "prefixes_before": 484,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-2ip",
+      "prefixes_after": 2,
+      "prefixes_before": 2,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-arb",
+      "prefixes_after": 2,
+      "prefixes_before": 2,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-belparking",
+      "prefixes_after": 1,
+      "prefixes_before": 1,
+      "unlisted": false
     }
   ],
-  "deferred": 322,
+  "deferred": 320,
   "errors": [],
   "impdomain_services": 80,
   "meta_ipv6": {
