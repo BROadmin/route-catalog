@@ -2,215 +2,183 @@
   "absent_services": [],
   "changes": [
     {
-      "domains_after": 2,
-      "domains_before": 2,
-      "id": "feed-mosenergosbyt",
-      "prefixes_after": 5,
-      "prefixes_before": 5,
+      "domains_after": 317,
+      "domains_before": 317,
+      "id": "feed-ozon",
+      "prefixes_after": 59,
+      "prefixes_before": 56,
       "unlisted": false
     },
     {
-      "domains_after": 7,
-      "domains_before": 7,
-      "id": "feed-mosobleirc",
-      "prefixes_after": 2,
-      "prefixes_before": 2,
-      "unlisted": false
-    },
-    {
-      "domains_after": 7,
-      "domains_before": 7,
-      "id": "feed-mosreg",
-      "prefixes_after": 11,
-      "prefixes_before": 11,
-      "unlisted": false
-    },
-    {
-      "domains_after": 27,
-      "domains_before": 27,
-      "id": "feed-kino",
-      "prefixes_after": 80,
-      "prefixes_before": 79,
-      "unlisted": false
-    },
-    {
-      "domains_after": 11,
-      "domains_before": 11,
-      "id": "feed-kinozal",
-      "prefixes_after": 71,
-      "prefixes_before": 66,
-      "unlisted": false
-    },
-    {
-      "domains_after": 15,
-      "domains_before": 15,
-      "id": "feed-lostfilm",
-      "prefixes_after": 23,
-      "prefixes_before": 23,
-      "unlisted": false
-    },
-    {
-      "domains_after": 2,
-      "domains_before": 2,
-      "id": "feed-medium",
-      "prefixes_after": 39,
-      "prefixes_before": 39,
-      "unlisted": false
-    },
-    {
-      "domains_after": 2,
-      "domains_before": 2,
-      "id": "feed-meduza",
-      "prefixes_after": 148,
-      "prefixes_before": 146,
-      "unlisted": false
-    },
-    {
-      "domains_after": 5,
-      "domains_before": 5,
-      "id": "feed-miro",
-      "prefixes_after": 152,
-      "prefixes_before": 152,
-      "unlisted": false
-    },
-    {
-      "domains_after": 2,
-      "domains_before": 2,
-      "id": "feed-myanimelist",
-      "prefixes_after": 615,
-      "prefixes_before": 586,
-      "unlisted": false
-    },
-    {
-      "domains_after": 9,
-      "domains_before": 9,
-      "id": "feed-nnmclub",
-      "prefixes_after": 27,
-      "prefixes_before": 26,
+      "domains_after": 16,
+      "domains_before": 16,
+      "id": "feed-sberbank",
+      "prefixes_after": 81,
+      "prefixes_before": 81,
       "unlisted": false
     },
     {
       "domains_after": 13,
       "domains_before": 13,
-      "id": "feed-notion",
-      "prefixes_after": 569,
-      "prefixes_before": 562,
+      "id": "feed-tbank",
+      "prefixes_after": 35,
+      "prefixes_before": 30,
       "unlisted": false
     },
     {
-      "domains_after": 589,
-      "domains_before": 589,
-      "id": "feed-microsoft",
-      "prefixes_after": 2800,
-      "prefixes_before": 2648,
+      "domains_after": 13,
+      "domains_before": 13,
+      "id": "feed-pixiv",
+      "prefixes_after": 170,
+      "prefixes_before": 170,
       "unlisted": false
     },
     {
-      "domains_after": 258,
-      "domains_before": 258,
-      "id": "feed-intel",
-      "prefixes_after": 807,
-      "prefixes_before": 714,
-      "unlisted": false
-    },
-    {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "feed-lenovo",
-      "prefixes_after": 788,
-      "prefixes_before": 707,
-      "unlisted": false
-    },
-    {
-      "domains_after": 5,
-      "domains_before": 5,
-      "id": "feed-logo",
-      "prefixes_after": 52,
-      "prefixes_before": 52,
-      "unlisted": false
-    },
-    {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "feed-lucid",
-      "prefixes_after": 393,
-      "prefixes_before": 368,
-      "unlisted": false
-    },
-    {
-      "domains_after": 61,
-      "domains_before": 61,
-      "id": "feed-nvidia",
-      "prefixes_after": 1186,
-      "prefixes_before": 991,
-      "unlisted": false
-    },
-    {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "feed-home-connect",
-      "prefixes_after": 572,
-      "prefixes_before": 542,
-      "unlisted": false
-    },
-    {
-      "domains_after": 4,
-      "domains_before": 4,
-      "id": "feed-imdb",
-      "prefixes_after": 826,
-      "prefixes_before": 719,
-      "unlisted": false
-    },
-    {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "feed-lampa",
-      "prefixes_after": 103,
-      "prefixes_before": 103,
-      "unlisted": false
-    },
-    {
-      "domains_after": 8,
-      "domains_before": 8,
-      "id": "feed-mouser",
-      "prefixes_after": 368,
-      "prefixes_before": 343,
-      "unlisted": false
-    },
-    {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "feed-nintendo",
-      "prefixes_after": 1362,
-      "prefixes_before": 1327,
-      "unlisted": false
-    },
-    {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "feed-hitmos",
-      "prefixes_after": 31,
-      "prefixes_before": 27,
+      "domains_after": 17,
+      "domains_before": 17,
+      "id": "feed-pornhub",
+      "prefixes_after": 144,
+      "prefixes_before": 139,
       "unlisted": false
     },
     {
       "domains_after": 3,
       "domains_before": 3,
-      "id": "feed-komus",
-      "prefixes_after": 14,
-      "prefixes_before": 13,
+      "id": "feed-rutor",
+      "prefixes_after": 23,
+      "prefixes_before": 23,
+      "unlisted": false
+    },
+    {
+      "domains_after": 15,
+      "domains_before": 15,
+      "id": "feed-rutracker",
+      "prefixes_after": 77,
+      "prefixes_before": 77,
+      "unlisted": false
+    },
+    {
+      "domains_after": 9,
+      "domains_before": 9,
+      "id": "feed-strava",
+      "prefixes_after": 995,
+      "prefixes_before": 976,
+      "unlisted": false
+    },
+    {
+      "domains_after": 4,
+      "domains_before": 4,
+      "id": "feed-themoviedb",
+      "prefixes_after": 412,
+      "prefixes_before": 404,
+      "unlisted": false
+    },
+    {
+      "domains_after": 7,
+      "domains_before": 7,
+      "id": "feed-tidal",
+      "prefixes_after": 730,
+      "prefixes_before": 710,
+      "unlisted": false
+    },
+    {
+      "domains_after": 52,
+      "domains_before": 52,
+      "id": "feed-steam",
+      "prefixes_after": 551,
+      "prefixes_before": 485,
       "unlisted": false
     },
     {
       "domains_after": 0,
       "domains_before": 0,
-      "id": "feed-mvideo",
-      "prefixes_after": 6,
-      "prefixes_before": 6,
+      "id": "feed-outlook",
+      "prefixes_after": 1543,
+      "prefixes_before": 1491,
+      "unlisted": false
+    },
+    {
+      "domains_after": 7,
+      "domains_before": 7,
+      "id": "feed-petlibro",
+      "prefixes_after": 45,
+      "prefixes_before": 23,
+      "unlisted": false
+    },
+    {
+      "domains_after": 4,
+      "domains_before": 4,
+      "id": "feed-sonyplaystationnetwork",
+      "prefixes_after": 690,
+      "prefixes_before": 580,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-pubg",
+      "prefixes_after": 770,
+      "prefixes_before": 740,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-supercell",
+      "prefixes_after": 2078,
+      "prefixes_before": 1631,
+      "unlisted": false
+    },
+    {
+      "domains_after": 68,
+      "domains_before": 68,
+      "id": "feed-thetvdb",
+      "prefixes_after": 442,
+      "prefixes_before": 436,
+      "unlisted": false
+    },
+    {
+      "domains_after": 2,
+      "domains_before": 2,
+      "id": "feed-rosguard",
+      "prefixes_after": 1,
+      "prefixes_before": 1,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-rt",
+      "prefixes_after": 21,
+      "prefixes_before": 21,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-rts-tender",
+      "prefixes_after": 3,
+      "prefixes_before": 3,
+      "unlisted": false
+    },
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "feed-seven-sky",
+      "prefixes_after": 2,
+      "prefixes_before": 2,
+      "unlisted": false
+    },
+    {
+      "domains_after": 9,
+      "domains_before": 9,
+      "id": "feed-smotreshka",
+      "prefixes_after": 4,
+      "prefixes_before": 4,
       "unlisted": false
     }
   ],
-  "deferred": 321,
+  "deferred": 322,
   "errors": [],
   "impdomain_services": 80,
   "meta_ipv6": {
