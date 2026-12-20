@@ -1,40 +1,7 @@
 {
   "absent_services": [],
-  "changes": [
-    {
-      "domains_after": 8,
-      "domains_before": 8,
-      "id": "feed-canva",
-      "prefixes_after": 296,
-      "prefixes_before": 296,
-      "unlisted": false
-    },
-    {
-      "domains_after": 9,
-      "domains_before": 9,
-      "id": "feed-bizagi",
-      "prefixes_after": 286,
-      "prefixes_before": 278,
-      "unlisted": false
-    },
-    {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "feed-blizzard",
-      "prefixes_after": 1715,
-      "prefixes_before": 1469,
-      "unlisted": false
-    },
-    {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "feed-boosty",
-      "prefixes_after": 21,
-      "prefixes_before": 20,
-      "unlisted": false
-    }
-  ],
-  "deferred": 321,
+  "changes": [],
+  "deferred": 320,
   "errors": [],
   "impdomain_services": 80,
   "meta_ipv6": {
