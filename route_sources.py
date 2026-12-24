@@ -284,6 +284,10 @@ def preserve_routes(card, offers, labels, today, deferred):
     row["sources"].extend(ref for ref in card["sources"] if ref["provider"] not in present)
     if previous == set(row["prefixes"]) and set(card["domains"]) == set(row["domains"]):
         row["updated"] = card["updated"]
+        # A skipped batch must not reorder the stored fallback or primary boundary.
+        for key, size in (("prefixes", "rockblack_prefix_count"), ("domains", "rockblack_domain_count")):
+            if size in card and row[key][:row[size]] == card[key][:card[size]]:
+                row[key] = card[key][:]
     return row
 
 

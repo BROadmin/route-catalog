@@ -118,6 +118,7 @@ jobs:
           python tools/check_publication.py "$RUNNER_TEMP/catalog-mirror" public "$RUNNER_TEMP/input.zip"
       - name: Exercise all 70 cards against both origins and verify restoration
         run: |
+          set -o pipefail
           cp tools/catalog_lifecycle_test.go runtime-source/areas/routes/
           export BAT_FIXTURE="$RUNNER_TEMP/input.zip"
           (

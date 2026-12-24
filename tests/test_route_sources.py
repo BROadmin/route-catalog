@@ -149,3 +149,9 @@ class RouteSourcesTests(unittest.TestCase):
         self.assertEqual(row["domains"], card["domains"])
         self.assertEqual(len(row["sources"]), 2)
         self.assertEqual(row["updated"], "2026-12-24")
+
+    def test_deferred_batch_does_not_reorder_retained_routes(self):
+        card = {"id": "test", "prefixes": ["8.8.8.0/24", "23.36.12.0/26"], "domains": [],
+                "updated": "2026-12-01", "imp_labels": [], "sources": [],
+                "rockblack_prefix_count": 0, "rockblack_domain_count": 0}
+        self.assertEqual(route_sources.preserve_routes(card, [], set(), "2026-12-24", True), card)
