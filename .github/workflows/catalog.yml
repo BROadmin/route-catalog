@@ -21,6 +21,27 @@ permissions:
   contents: read
 
 jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    if: github.event_name != 'pull_request'
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const {data} = await github.rest.actions.listWorkflowRuns({
+              ...context.repo, workflow_id: "catalog.yml", event: "schedule", per_page: 30
+            });
+            const rows = data.workflow_runs.filter(r => r.id !== context.runId);
+            const success = rows.find(r => r.conclusion === "success");
+            const age = r => r ? (Date.now() - Date.parse(r.created_at)) / 3600000 : Infinity;
+            const failures = rows.filter(r => r.conclusion === "failure" && age(r) < 120);
+            if (age(rows[0]) > 9) core.warning("Scheduled run gap exceeds 9 hours");
+            if (age(success) > 12) core.warning("No successful scheduled publication in 12 hours");
+            if (failures.length) core.warning(failures.length + " failed scheduled runs in five days");
+            await core.summary.addRaw("Previous scheduled success: " + (success?.html_url ?? "none")).write();
+
   verify:
     runs-on: ubuntu-latest
     steps:
@@ -69,26 +90,51 @@ jobs:
       - name: Collect source records and apply bounded changes
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources)
         run: |
-          python route_sources.py --batch 80 --output "$RUNNER_TEMP/catalog.json" --report "$RUNNER_TEMP/catalog-review.json"
-          if ! cmp -s data/catalog.json "$RUNNER_TEMP/catalog.json"; then
-            cp "$RUNNER_TEMP/catalog.json" data/catalog.json
-            python app_publication.py build --output "$RUNNER_TEMP/auto-check"
-            git add -- data/catalog.json
-            git commit -m "Recheck verified route coverage"
-            git push origin HEAD:main
-          fi
+          python route_sources.py --batch 80 --output "$RUNNER_TEMP/catalog.json" --profile-output "$RUNNER_TEMP/profile.json" --report "$RUNNER_TEMP/catalog-review.json"
+          cp "$RUNNER_TEMP/catalog.json" data/catalog.json
+          cp "$RUNNER_TEMP/profile.json" data/broray-app-profile.json
+          python -m unittest discover -s tests -v
+      - uses: actions/checkout@v6
+        with:
+          repository: BROadmin/BROray
+          ref: 537510920044b5c82419242c04a85eeebb7ea5b7
+          path: runtime-source
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.25.x"
+          cache: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
       - name: Prepare the verified site and mirror
         env:
           CATALOG_REPO: ${{ github.repository }}
         run: |
           python app_publication.py build --output public --repo "$CATALOG_REPO"
           python app_publication.py verify public
-          if git ls-remote --exit-code origin refs/heads/catalog-data; then
-            git fetch --no-tags origin refs/heads/catalog-data
-            git worktree add --detach "$RUNNER_TEMP/catalog-mirror" FETCH_HEAD
-          else
-            git worktree add --detach "$RUNNER_TEMP/catalog-mirror" HEAD
-            git -C "$RUNNER_TEMP/catalog-mirror" switch --orphan catalog-data
+          git fetch --no-tags origin refs/heads/catalog-data
+          git worktree add --detach "$RUNNER_TEMP/catalog-mirror" FETCH_HEAD
+          python tools/check_publication.py "$RUNNER_TEMP/catalog-mirror" public "$RUNNER_TEMP/input.zip"
+      - name: Exercise all 70 cards against both origins and verify restoration
+        run: |
+          cp tools/catalog_lifecycle_test.go runtime-source/areas/routes/
+          export BAT_FIXTURE="$RUNNER_TEMP/input.zip"
+          (
+            cd runtime-source
+            go test -mod=vendor -count=1 -timeout 15m -v -run '^Test(ApprovedBATCatalogLifecycle|CatalogLifecycle)$' ./areas/routes
+          ) | tee "$RUNNER_TEMP/lifecycle.log"
+          for test in ApprovedBATCatalogLifecycle CatalogLifecycle; do
+            test "$(grep -c -- "--- PASS: Test$test/" "$RUNNER_TEMP/lifecycle.log")" -eq 70
+          done
+          node tools/bat-browser.mjs runtime-source "$RUNNER_TEMP/browser" public/manifest.json
+      - name: Save tested sources and publish verified mirror
+        run: |
+          test "$(git rev-parse HEAD)" = "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          git add -- data/catalog.json data/broray-app-profile.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update verified site and BROray routes together"
+            git push origin HEAD:main
           fi
           rsync -a --checksum --delete --exclude=.git public/ "$RUNNER_TEMP/catalog-mirror/"
           python app_publication.py verify "$RUNNER_TEMP/catalog-mirror"
@@ -173,7 +219,7 @@ jobs:
             git -C "$RUNNER_TEMP/catalog-review" commit -m "Record provider refresh for moderation"
             git -C "$RUNNER_TEMP/catalog-review" push origin HEAD:refs/heads/catalog-review
           fi
-          printf '[Отчёт проверки источников](%s/%s/blob/catalog-review/moderation/report.json)\n' \
+          printf '[РћС‚С‡С‘С‚ РїСЂРѕРІРµСЂРєРё РёСЃС‚РѕС‡РЅРёРєРѕРІ](%s/%s/blob/catalog-review/moderation/report.json)\n' \
             "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always() && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh_sources))

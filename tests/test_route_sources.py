@@ -17,7 +17,7 @@ class RouteSourcesTests(unittest.TestCase):
                                 ("2620:0:1c00::/40", "2026-12-11T00:00:00"),
                                 ("31.13.64.0/18", "2026-12-11T08:00:00"))
         ]}})
-        cards = [{"id": name, "prefixes": ["31.13.64.0/18"], "domains": []} for name in ("meta", "instagram")]
+        cards = [{"id": name, "prefixes": ["31.13.64.0/18"], "domains": [], "updated": "2026-12-10", "sources": []} for name in ("meta", "instagram")]
         data = {"source_policy": route_sources.POLICY, "services": cards}
         with patch.object(route_sources, "snapshot", return_value=(b"", "a" * 40, b"", [], [])), \
                 patch.object(route_sources, "targets", return_value=[]), \
@@ -127,3 +127,25 @@ class RouteSourcesTests(unittest.TestCase):
                 result, report = route_sources.reconcile({"services": [card]}, "2026-12-08")
                 self.assertTrue(result["services"][0]["unlisted"])
                 self.assertEqual(len(report["absent_services"]), 3)
+
+    def test_batch_is_persistent_and_never_splits_aliases(self):
+        visits = [(cid, label, set()) for cid, label in
+                  (("a", "1"), ("a", "2"), ("b", "3"), ("c", "4"), ("d", "5"))]
+        first = route_sources.select_batch(visits, "", 3)
+        second = route_sources.select_batch(visits, first[-1][0], 3)
+        self.assertEqual(first + second, visits)
+        self.assertEqual(route_sources.select_batch(visits, "d", 1), visits[:2])
+        self.assertEqual(route_sources.select_batch(visits, "bb", 1), visits[3:4])
+
+    def test_independent_rock_update_preserves_cached_prefix_and_alias(self):
+        card = {"id": "test", "prefixes": ["23.36.12.0/26"], "domains": ["example.org"],
+                "updated": "2026-12-01", "imp_labels": ["example.org"],
+                "sources": [{"provider": "impdomain", "url": "old"}]}
+        offer = (set(catalog.canonical_networks(["23.36.12.0/24"])), set(),
+                 {"provider": "rockblack", "url": "new"})
+        row = route_sources.preserve_routes(card, [offer], set(), "2026-12-24", True)
+        self.assertEqual(row["prefixes"], ["23.36.12.0/24", "23.36.12.0/26"])
+        self.assertEqual(row["imp_labels"], ["example.org"])
+        self.assertEqual(row["domains"], card["domains"])
+        self.assertEqual(len(row["sources"]), 2)
+        self.assertEqual(row["updated"], "2026-12-24")

@@ -71,11 +71,15 @@ class AppPublicationTests(unittest.TestCase):
         github = self.profile["service-github"]
         descriptor, payloads = app_publication.multipart_files(github)
         self.assertEqual(len(github["prefixes"]), 1)
-        self.assertEqual(descriptor["routes"], 121)
-        self.assertEqual([part["routes"] for part in descriptor["parts"]], [64, 57])
+        self.assertGreaterEqual(descriptor["routes"], 121)
+        self.assertEqual([part["routes"] for part in descriptor["parts"]],
+                         [min(64, descriptor["routes"] - i) for i in range(0, descriptor["routes"], 64)])
         bat = b"".join(payloads[part["path"]] for part in descriptor["parts"])
         expanded = next(row for row in self.source["services"] if row["id"] == "service-github")
-        self.assertEqual(bat, catalog.file_bytes(expanded["prefixes"], expanded["domains"])["bat"])
+        actual = catalog.parse_bat(bat)
+        self.assertEqual(len(actual), descriptor["routes"])
+        self.assertEqual(set(actual), {n for n in catalog.canonical_networks(github["multipart"]["prefixes"]) if n.version == 4})
+        self.assertTrue({n for n in catalog.canonical_networks(expanded["prefixes"]) if n.version == 4} <= set(actual))
 
     def test_meta_ipv6_is_the_only_allowed_override_of_approved_ip_file(self):
         manifest = {"services": copy.deepcopy(list(self.profile.values()))}

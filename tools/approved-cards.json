@@ -1,0 +1,354 @@
+{
+  "services": [
+    {
+      "id": "service-warehouse",
+      "name": "3D Warehouse (SketchUp)",
+      "russian": false
+    },
+    {
+      "id": "service-adobe",
+      "name": "Adobe",
+      "russian": false
+    },
+    {
+      "id": "service-anydesk",
+      "name": "AnyDesk",
+      "russian": false
+    },
+    {
+      "id": "service-autodesk",
+      "name": "Autodesk",
+      "russian": false
+    },
+    {
+      "id": "service-binance",
+      "name": "Binance",
+      "russian": false
+    },
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT (OpenAI)",
+      "russian": false
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "russian": false
+    },
+    {
+      "id": "service-discord",
+      "name": "Discord",
+      "russian": false
+    },
+    {
+      "id": "service-element",
+      "name": "Element",
+      "russian": false
+    },
+    {
+      "id": "service-envato",
+      "name": "Envato",
+      "russian": false
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "russian": false
+    },
+    {
+      "id": "service-figma",
+      "name": "Figma",
+      "russian": false
+    },
+    {
+      "id": "service-gemini",
+      "name": "Gemini / Google AI Studio",
+      "russian": false
+    },
+    {
+      "id": "service-github",
+      "name": "GitHub",
+      "russian": false
+    },
+    {
+      "id": "service-grok",
+      "name": "Grok",
+      "russian": false
+    },
+    {
+      "id": "service-hetzner",
+      "name": "Hetzner",
+      "russian": false
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "russian": false
+    },
+    {
+      "id": "service-jetbrains",
+      "name": "JetBrains",
+      "russian": false
+    },
+    {
+      "id": "service-linkedin",
+      "name": "LinkedIn",
+      "russian": false
+    },
+    {
+      "id": "service-manus",
+      "name": "Manus",
+      "russian": false
+    },
+    {
+      "id": "meta",
+      "name": "Meta",
+      "russian": false
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "russian": false
+    },
+    {
+      "id": "service-patreon",
+      "name": "Patreon",
+      "russian": false
+    },
+    {
+      "id": "service-pinterest",
+      "name": "Pinterest",
+      "russian": false
+    },
+    {
+      "id": "service-protonmail",
+      "name": "Proton Mail",
+      "russian": false
+    },
+    {
+      "id": "service-qoder",
+      "name": "Qoder",
+      "russian": false
+    },
+    {
+      "id": "service-roblox",
+      "name": "Roblox",
+      "russian": false
+    },
+    {
+      "id": "service-signal",
+      "name": "Signal",
+      "russian": false
+    },
+    {
+      "id": "service-snapchat",
+      "name": "Snapchat",
+      "russian": false
+    },
+    {
+      "id": "service-soundcloud",
+      "name": "SoundCloud",
+      "russian": false
+    },
+    {
+      "id": "speedtest",
+      "name": "Speedtest",
+      "russian": false
+    },
+    {
+      "id": "service-spotify",
+      "name": "Spotify",
+      "russian": false
+    },
+    {
+      "id": "telegram",
+      "name": "Telegram",
+      "russian": false
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "russian": false
+    },
+    {
+      "id": "service-tor",
+      "name": "Tor",
+      "russian": false
+    },
+    {
+      "id": "service-trae",
+      "name": "TRAE",
+      "russian": false
+    },
+    {
+      "id": "service-tuta",
+      "name": "Tuta Mail",
+      "russian": false
+    },
+    {
+      "id": "service-twitch",
+      "name": "Twitch",
+      "russian": false
+    },
+    {
+      "id": "service-viber",
+      "name": "Viber",
+      "russian": false
+    },
+    {
+      "id": "service-wechat",
+      "name": "WeChat",
+      "russian": false
+    },
+    {
+      "id": "whatsapp",
+      "name": "WhatsApp",
+      "russian": false
+    },
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "russian": false
+    },
+    {
+      "id": "service-windsurf",
+      "name": "Windsurf",
+      "russian": false
+    },
+    {
+      "id": "service-x",
+      "name": "X (Twitter)",
+      "russian": false
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "russian": false
+    },
+    {
+      "id": "service-zoom",
+      "name": "Zoom Meetings",
+      "russian": false
+    },
+    {
+      "id": "service-aeroflot",
+      "name": "Аэрофлот",
+      "russian": true
+    },
+    {
+      "id": "service-vk",
+      "name": "ВКонтакте",
+      "russian": true
+    },
+    {
+      "id": "service-gosuslugi",
+      "name": "Госуслуги",
+      "russian": true
+    },
+    {
+      "id": "service-dzen",
+      "name": "Дзен",
+      "russian": true
+    },
+    {
+      "id": "service-ivi",
+      "name": "Иви",
+      "russian": true
+    },
+    {
+      "id": "service-kinopoisk",
+      "name": "Кинопоиск",
+      "russian": true
+    },
+    {
+      "id": "service-mvd",
+      "name": "МВД России",
+      "russian": true
+    },
+    {
+      "id": "service-mos",
+      "name": "Мос.ру",
+      "russian": true
+    },
+    {
+      "id": "service-ok",
+      "name": "Одноклассники",
+      "russian": true
+    },
+    {
+      "id": "service-mail",
+      "name": "Почта Mail",
+      "russian": true
+    },
+    {
+      "id": "service-rzd",
+      "name": "РЖД",
+      "russian": true
+    },
+    {
+      "id": "service-rosreestr",
+      "name": "Росреестр",
+      "russian": true
+    },
+    {
+      "id": "service-smotrim",
+      "name": "Смотрим",
+      "russian": true
+    },
+    {
+      "id": "service-sfr",
+      "name": "Социальный фонд России (СФР)",
+      "russian": true
+    },
+    {
+      "id": "service-nalog",
+      "name": "ФНС России",
+      "russian": true
+    },
+    {
+      "id": "service-yandex",
+      "name": "Яндекс",
+      "russian": true
+    },
+    {
+      "id": "service-keenetic",
+      "name": "Keenetic",
+      "russian": true
+    },
+    {
+      "id": "service-kion",
+      "name": "KION",
+      "russian": true
+    },
+    {
+      "id": "service-okko",
+      "name": "Okko",
+      "russian": true
+    },
+    {
+      "id": "service-premier",
+      "name": "PREMIER",
+      "russian": true
+    },
+    {
+      "id": "service-rockblack",
+      "name": "RockBlack",
+      "russian": true
+    },
+    {
+      "id": "service-rutube",
+      "name": "RUTUBE",
+      "russian": true
+    },
+    {
+      "id": "service-viju",
+      "name": "viju",
+      "russian": true
+    },
+    {
+      "id": "service-wink",
+      "name": "Wink",
+      "russian": true
+    }
+  ]
+}

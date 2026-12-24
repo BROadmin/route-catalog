@@ -1,6 +1,7 @@
 """Build the compatible BROray catalog together with expanded manual downloads."""
 
 import argparse
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -17,7 +18,61 @@ MAX_APP_PARTS = 32
 MAX_APP_MULTIPART_ROUTES = 10000
 # BROray parses this collection before creating native routes. Manual Keenetic
 # downloads in /expanded/ continue to use separate files with at most 1024 rows.
-APP_BAT_LIMITS = {"netflix": 10000}
+
+
+# BROray v3.5.14-r4 areas/routes/catalog.go and web_bat_catalog.go.
+# The total byte limit applies to the whole set, even after splitting.
+ROUTE_LIMITS = {
+    **dict.fromkeys(("service-ivi", "service-github", "service-wechat", "service-ok", "service-rosreestr"), 64),
+    "service-tuta": 1, "service-zoom": 256, "wikipedia": 256, "telegram": 2048,
+    **dict.fromkeys(("whatsapp", "youtube", "chatgpt", "facebook", "instagram", "meta", "tiktok",
+                     "speedtest", "claude", "netflix"), 10000),
+}
+
+
+APP_BAT_LIMITS = {cid: limit for cid, limit in ROUTE_LIMITS.items() if limit > catalog.BAT_LIMIT}
+
+
+def refresh_profile(data, profile):
+    cards = {row["id"]: row for row in data["services"]}
+    result = []
+    for cid, old in profile.items():
+        card = cards[cid]
+        prior = set(catalog.canonical_networks(old.get("multipart", old)["prefixes"] + old["prefixes"]))
+        candidate = set(catalog.canonical_networks(card["prefixes"])) | prior
+        limit = ROUTE_LIMITS.get(cid, 128)
+        byte_limit = 65536 if limit <= 256 else 1048576 if cid == "telegram" else 4194304
+        ipv4 = sorted(n for n in candidate if n.version == 4)
+        if sum(map(len, catalog.bat_lines(ipv4))) > byte_limit:
+            # Keep all installed destinations. Merge only the new coverage.
+            previous = {net for net in prior if net.version == 4}
+            ipv4 = sorted(previous.union(net for net in ipaddress.collapse_addresses(ipv4)
+                                         if not catalog.containing_network(net, previous)))
+        if not ipv4 or sum(map(len, catalog.bat_lines(ipv4))) > byte_limit:
+            raise ValueError(f"{cid}: превышен лимит BROray или нет IPv4")
+        networks = ipv4 + sorted(n for n in candidate if n.version == 6)
+        if catalog.additional_networks(networks, candidate) or catalog.additional_networks(candidate, networks):
+            raise ValueError(f"{cid}: изменилось покрытие при подготовке BAT")
+        prefixes = list(map(str, networks))
+        row = dict(old)
+        if len(ipv4) > limit:
+            row["multipart"] = {"part_limit": min(limit, catalog.BAT_LIMIT), "prefixes": prefixes}
+        else:
+            row.pop("multipart", None)
+            row["prefixes"] = prefixes
+        # Older clients still need their single-file paths on multipart rows.
+        contents = catalog.file_bytes(row["prefixes"], row["domains"], bat_limit=APP_BAT_LIMITS.get(cid, 1024))
+        row["files"] = {kind: {**old["files"][kind], "bytes": len(body), "sha256": catalog.sha256(body)}
+                        for kind, body in contents.items()}
+        refs = list(card["sources"])
+        seen = {ref["provider"] for ref in refs}
+        refs.extend(ref for ref in old["sources"] if ref["provider"] not in seen)
+        row["sources"] = refs
+        if row["files"] != old["files"] or row.get("multipart") != old.get("multipart"):
+            row["updated"] = max(card["updated"], old["updated"])
+        multipart_files(row)
+        result.append(row)
+    return {"schema": 1, "services": result}
 
 
 def multipart_files(row):

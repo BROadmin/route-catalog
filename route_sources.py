@@ -8,6 +8,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import subprocess
 from urllib.parse import quote, unquote, urlsplit
 from xml.etree import ElementTree
 from zipfile import ZipFile
@@ -209,7 +210,35 @@ def reconcile_card(card, offers, labels, today):
     return {**row, "updated": today}
 
 
-def snapshot(cards, directory=None, batch=0):
+def select_batch(visits, cursor, batch):
+    if not batch or not visits:
+        return visits
+    # Keep every alias of a service in the same batch, including at wraparound.
+    groups = defaultdict(list)
+    for visit in visits:
+        groups[visit[0]].append(visit)
+    ids = sorted(groups)
+    start = next((i for i, cid in enumerate(ids) if cid > cursor), 0)
+    selected = []
+    for cid in ids[start:] + ids[:start]:
+        if selected and len(selected) + len(groups[cid]) > batch:
+            break
+        selected.extend(groups[cid])
+    return selected
+
+
+def rock_commit():
+    # Git smart HTTP is independent of the shared runner's REST API quota.
+    result = subprocess.run(["git", "ls-remote", "--exit-code",
+                             "https://github.com/RockBlack-VPN/ip-address.git", "refs/heads/main"],
+                            check=True, timeout=30, capture_output=True, text=True)
+    match = re.fullmatch(r"([a-f0-9]{40})\s+refs/heads/main\s*", result.stdout)
+    if not match:
+        raise ValueError("Некорректная версия RockBlack")
+    return match[1]
+
+
+def snapshot(cards, directory=None, batch=0, cursor=""):
     dynamic = [card for card in cards if card["watch"] and card["watch"][0].startswith("https://rockbl.info/resolve/")]
     if directory:
         sitemap = (directory / "sitemap.xml").read_bytes()
@@ -222,28 +251,48 @@ def snapshot(cards, directory=None, batch=0):
         if {c["id"] for c in dynamic} != {row[0] for row in live}:
             raise ValueError("Неполный снимок RockBlack Resolver")
         return sitemap, commit, rock, rows, live
-    sitemap = route_union.download(IMP)
-    index_labels(sitemap)
-    commit = json.loads(route_union.download(route_union.ROCK_COMMIT))["sha"]
-    if not re.fullmatch(r"[a-f0-9]{40}", commit):
-        raise ValueError("Некорректная версия RockBlack")
+    commit = rock_commit()
     rock = route_union.download(route_union.ROCK_ARCHIVE + commit, 12 * 1024 * 1024)
-    visits = targets(cards, sitemap)
-    if batch and visits:
-        period = int(datetime.now(timezone.utc).timestamp()) // (6 * 3600)
-        start = period * batch % len(visits)
-        visits = (visits[start:] + visits[:start])[:batch]
+    try:
+        sitemap = route_union.download(IMP)
+        visits = select_batch(targets(cards, sitemap), cursor, batch)
+    except route_union.FETCH_ERRORS:
+        print("::warning::impDomain sitemap unavailable")
+        sitemap, visits = None, []
     with ThreadPoolExecutor(max_workers=8) as pool:
         live = list(pool.map(route_union.rock_live, dynamic))
         rows = list(pool.map(fetch_imp, visits))
     return sitemap, commit, rock, rows, live
 
 
+def preserve_routes(card, offers, labels, today, deferred):
+    # Only an unobserved provider needs its previous domain snapshot.
+    if deferred:
+        labels = set(card.get("imp_labels", ())) | labels
+        offers = [item for item in offers if item[2]["provider"] == "rockblack"]
+    row = reconcile_card(card, offers, labels, today)
+    previous = set(card["prefixes"])
+    row["prefixes"].extend(sorted(previous - set(row["prefixes"])))
+    if deferred or not row["domains"]:
+        row["domains"].extend(sorted(set(card["domains"]) - set(row["domains"])))
+    if row["prefixes"] or row["domains"]:
+        row.pop("unlisted", None)
+    if sum(":" not in p for p in row["prefixes"]) > catalog.BAT_LIMIT:
+        row["split_bat"] = True
+    # Retain attribution when a provider was skipped or is unavailable.
+    present = {ref["provider"] for ref in row["sources"]}
+    row["sources"].extend(ref for ref in card["sources"] if ref["provider"] not in present)
+    if previous == set(row["prefixes"]) and set(card["domains"]) == set(row["domains"]):
+        row["updated"] = card["updated"]
+    return row
+
+
 def reconcile(data, today, directory=None, batch=0):
     cards = data["services"]
-    sitemap, commit, rock, rows, live = snapshot(cards, directory, batch)
-    advertised = index_labels(sitemap)
-    visits = {(cid, label): domains for cid, label, domains in targets(cards, sitemap)}
+    state = data.get("collection", {})
+    sitemap, commit, rock, rows, live = snapshot(cards, directory, batch, state.get("cursor", ""))
+    advertised = index_labels(sitemap) if sitemap is not None else set()
+    visits = {(cid, label): domains for cid, label, domains in targets(cards, sitemap)} if sitemap is not None else {}
     checked = {(row["id"], row["label"]) for row in rows}
     if (len(checked) != len(rows) or not checked <= visits.keys() or (not batch and checked != visits.keys())):
         raise ValueError("Неполный или некорректный снимок карточек impDomain")
@@ -251,6 +300,9 @@ def reconcile(data, today, directory=None, batch=0):
     errors = []
     missing = []
     blocked = {cid for cid, label in visits.keys() - checked}
+    if sitemap is None:
+        blocked.update(card["id"] for card in cards)
+        errors.append({"service": "impDomain", "reason": "Недоступен индекс"})
     labels = defaultdict(set)
     for cid, label in visits:
         labels[cid].add(label)
@@ -278,8 +330,13 @@ def reconcile(data, today, directory=None, batch=0):
             except route_union.FETCH_ERRORS as error:
                 blocked.add(cid)
                 errors.append({"id": cid, "service": label, "family": kind, "reason": str(error)[:200]})
-    result = [card if card["id"] in blocked else reconcile_card(card, offers[card["id"]], labels[card["id"]], today)
-              for card in cards]
+    result = []
+    for card in cards:
+        cid = card["id"]
+        if data.get("source_policy") == POLICY:
+            result.append(preserve_routes(card, offers[cid], labels.get(cid, set()), today, cid in blocked))
+        else:
+            result.append(card if cid in blocked else reconcile_card(card, offers[cid], labels[cid], today))
     meta_report = None
     for index, card in enumerate(result):
         if card["id"] == "meta":
@@ -297,7 +354,18 @@ def reconcile(data, today, directory=None, batch=0):
         report["meta_ipv6"] = meta_report
     if blocked and data.get("source_policy") != POLICY:
         return None, report
-    return catalog.validate({**data, "source_policy": POLICY, "services": result}), report
+    updated = {**data, "source_policy": POLICY, "services": result}
+    if data.get("source_policy") == POLICY:
+        last = state.get("checked", {})
+        checks = {cid: today if cid not in blocked else last.get(cid) for cid in {cid for cid, _ in visits}}
+        if sitemap is None:
+            checks = last
+        cursor = rows[-1]["id"] if rows else state.get("cursor", "")
+        updated["collection"] = {"cursor": cursor, "checked": checks}
+        limit = (date.fromisoformat(today) - timedelta(days=5)).isoformat()
+        report["stale"] = sorted(cid for cid, when in checks.items() if not when or when <= limit)
+        report["cursor"] = cursor
+    return catalog.validate(updated), report
 
 
 def main():
@@ -305,15 +373,25 @@ def main():
     parser.add_argument("--data", type=Path, default=catalog.ROOT / "data/catalog.json")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
+    parser.add_argument("--profile-output", type=Path)
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--batch", type=int, choices=range(1, 101), default=0, metavar="1-100")
     args = parser.parse_args()
     today = datetime.now(timezone.utc).date().isoformat()
     result, report = reconcile(catalog.load_catalog(args.data), today, args.snapshot, args.batch)
     args.report.write_bytes(catalog.json_bytes(report))
+    for key in ("errors", "stale", "absent_services"):
+        if report.get(key):
+            print(f"::warning::{key}: {len(report[key])}. See catalog-source-review.")
     print({"changes": len(report["changes"]), "errors": len(report["errors"]), "deferred": report["deferred"]})
     if result is None:
         raise SystemExit("Для первого выпуска нужен полный снимок доступных списков")
+    if args.profile_output:
+        import app_publication
+        profile = app_publication.approved_profile(app_publication.PROFILE)
+        refreshed = app_publication.refresh_profile(result, profile)
+        args.profile_output.write_bytes(catalog.json_bytes(refreshed))
+        app_publication.approved_profile(args.profile_output)
     args.output.write_bytes(catalog.json_bytes(result))
 
 
