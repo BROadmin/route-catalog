@@ -4,24 +4,16 @@
     {
       "domains_after": 0,
       "domains_before": 0,
-      "id": "service-binance",
-      "prefixes_after": 2384,
-      "prefixes_before": 2381,
-      "unlisted": false
-    },
-    {
-      "domains_after": 0,
-      "domains_before": 0,
       "id": "service-manus",
-      "prefixes_after": 678,
-      "prefixes_before": 670,
+      "prefixes_after": 686,
+      "prefixes_before": 678,
       "unlisted": false
     }
   ],
-  "cursor": "feed-deezer",
-  "deferred": 321,
+  "cursor": "feed-kinobase",
+  "deferred": 320,
   "errors": [],
-  "impdomain_services": 79,
+  "impdomain_services": 80,
   "meta_ipv6": {
     "family": "ip6",
     "id": "meta",
