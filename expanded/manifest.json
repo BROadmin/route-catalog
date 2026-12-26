@@ -311,11 +311,6 @@
           "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/6443fabdd70f43f167bd5885add6824e9c85945c/Global/Binance/binance.bat"
         },
         {
-          "provider": "rockblack",
-          "sha256": "b88e0c2cd0d28a4efdc591c6309a84f6a26d564e8b1d750e71260be2e3fa0be0",
-          "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
-        },
-        {
           "provider": "impdomain",
           "sha256": "165d06389031e95363fb7f69625edbbda8f8e9dcb854c34a7520298df57e47a3",
           "url": "https://impdomain.com/api/v1/services/binance.com/data/cidr4"
@@ -2274,11 +2269,6 @@
           "provider": "rockblack",
           "sha256": "d455a8b6dee33329b3642305dea34b92de844bb4547a03b1b0733f290bf1c402",
           "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/6443fabdd70f43f167bd5885add6824e9c85945c/Global/manus/manus.im.bat"
-        },
-        {
-          "provider": "rockblack",
-          "sha256": "b1416e22c1d264422dd9cc5ed750e83ab2a44625a9f2ac920a430c40fe7bd450",
-          "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
           "provider": "impdomain",
@@ -30060,7 +30050,7 @@
     }
   ],
   "source_policy": "rockblack-primary-impdomain-gaps",
-  "version": "3fd77358d350a110",
+  "version": "fdbd2faddc39adae",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
