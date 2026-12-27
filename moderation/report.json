@@ -5,7 +5,7 @@
       "domains_after": 0,
       "domains_before": 0,
       "id": "service-binance",
-      "prefixes_after": 2387,
+      "prefixes_after": 2390,
       "prefixes_before": 2387,
       "unlisted": false
     },
@@ -13,37 +13,13 @@
       "domains_after": 0,
       "domains_before": 0,
       "id": "service-manus",
-      "prefixes_after": 706,
-      "prefixes_before": 702,
-      "unlisted": false
-    },
-    {
-      "domains_after": 14,
-      "domains_before": 14,
-      "id": "service-wechat",
-      "prefixes_after": 557,
-      "prefixes_before": 557,
-      "unlisted": false
-    },
-    {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "service-ok",
-      "prefixes_after": 2,
-      "prefixes_before": 2,
-      "unlisted": false
-    },
-    {
-      "domains_after": 1,
-      "domains_before": 1,
-      "id": "service-rosreestr",
-      "prefixes_after": 19,
-      "prefixes_before": 19,
+      "prefixes_after": 714,
+      "prefixes_before": 706,
       "unlisted": false
     }
   ],
-  "cursor": "feed-cursor",
-  "deferred": 320,
+  "cursor": "feed-itch",
+  "deferred": 321,
   "errors": [],
   "impdomain_services": 80,
   "meta_ipv6": {
