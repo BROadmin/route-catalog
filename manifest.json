@@ -565,7 +565,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "b88e0c2cd0d28a4efdc591c6309a84f6a26d564e8b1d750e71260be2e3fa0be0",
+          "sha256": "3eb929cd9fafb1af7f9f0d89c6aa2343c2b57ba6a6a4c11ec1ac78a96dc12554",
           "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
         },
         {
@@ -2600,51 +2600,51 @@
       ],
       "id": "service-manus",
       "multipart": {
-        "contentSha256": "1af69c83b688e4ebd8e590e9c51929b252d0bf82b3a135aa9f3f55bbb90049c4",
+        "contentSha256": "9e0623ac520938cf45d30aea6129f24b81cbb267129e5a2a0492f3fa21dfd1ff",
         "ip": {
-          "bytes": 11024,
+          "bytes": 11153,
           "path": "multipart/foreign/manus/manus_ip.txt",
-          "sha256": "cdb8c3a648f7365b97d0b7dfbe35553e15374e66c6ec61e25613d1a9ed7a27ec"
+          "sha256": "915c5b10e48f757bceb2a6360cb9a57386c024a55bf1a11cd27cc8c0af280010"
         },
         "parts": [
           {
-            "bytes": 6403,
+            "bytes": 6416,
             "path": "multipart/foreign/manus/manus_part1.bat",
             "routes": 128,
-            "sha256": "b7501213cc89c36e998f32c46cd6a779c43b2901951fba564e14dae1a930ee7b"
+            "sha256": "6fccc75c414baa8df81d4131c2c6b0817ea5efcb99547dd4a824068c6e14bec6"
           },
           {
-            "bytes": 6572,
+            "bytes": 6570,
             "path": "multipart/foreign/manus/manus_part2.bat",
             "routes": 128,
-            "sha256": "98e4f134962db0b7331b919e9d574dc4970ba8690cbcb5d6ec002bdbc6811967"
+            "sha256": "de9b22398c9860e52770d194e56ad52e69c13c9f67ac77d5409faf81d6c761e5"
           },
           {
             "bytes": 6517,
             "path": "multipart/foreign/manus/manus_part3.bat",
             "routes": 128,
-            "sha256": "1f2280f6ee0701fdda54f5e31eaaf603071f0627eb8789e31dcb0e82d1d749c8"
+            "sha256": "41e936dadd7142ff78169e633c7c071a0e3aa528187293ebb83e1d4a60399c0b"
           },
           {
-            "bytes": 6406,
+            "bytes": 6403,
             "path": "multipart/foreign/manus/manus_part4.bat",
             "routes": 128,
-            "sha256": "a3678ccd794d780fd88523d2033d82900762fd5d980997744ecfd24064ea964b"
+            "sha256": "2087766120e87f5840b5b4f6034226e303429cb8103d4b9b86275b8f86b83845"
           },
           {
-            "bytes": 6505,
+            "bytes": 6479,
             "path": "multipart/foreign/manus/manus_part5.bat",
             "routes": 128,
-            "sha256": "219155adfacb5d803dc46e234705c3a0d6ba62cc7ebd1cd5e2c0f80fb2a114a0"
+            "sha256": "2632924af7d42d9a92c8f4359221afe79254b19c1fac16ca581833dd076df8b7"
           },
           {
-            "bytes": 3699,
+            "bytes": 4142,
             "path": "multipart/foreign/manus/manus_part6.bat",
-            "routes": 70,
-            "sha256": "607dcda1e254262bb952b31ef216187cb37b4285975c1f50caa430fe85d949d7"
+            "routes": 78,
+            "sha256": "a73bb5d044892e4d9828248d1f8b8ad6c6ef156ce508b13a9c7badcaaa7fccbc"
           }
         ],
-        "routes": 710
+        "routes": 718
       },
       "name": "Manus",
       "records": {
@@ -2663,7 +2663,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "e6299cad9f062e84d1802198530046630ecf95476baf760316497092944c599d",
+          "sha256": "e95f632c8704b9cde8dabda61daeeef2c8fc6043edaff41e67d283438f1f75ec",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
@@ -30827,7 +30827,7 @@
       "updated": "2026-12-08"
     }
   ],
-  "version": "3c9f284a139b0ddc",
+  "version": "f7d5b8dc1e5bf7f5",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
