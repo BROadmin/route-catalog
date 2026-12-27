@@ -1,27 +1,5 @@
 {
-  "absent_services": [
-    {
-      "code": 404,
-      "family": "cidr4",
-      "id": "service-ok",
-      "reason": "HTTP Error 404: Not Found",
-      "service": "ok.ru"
-    },
-    {
-      "code": 404,
-      "family": "ip6",
-      "id": "service-ok",
-      "reason": "HTTP Error 404: Not Found",
-      "service": "ok.ru"
-    },
-    {
-      "code": 404,
-      "family": "domains",
-      "id": "service-ok",
-      "reason": "HTTP Error 404: Not Found",
-      "service": "ok.ru"
-    }
-  ],
+  "absent_services": [],
   "changes": [
     {
       "domains_after": 0,
@@ -35,7 +13,7 @@
       "domains_after": 0,
       "domains_before": 0,
       "id": "service-manus",
-      "prefixes_after": 702,
+      "prefixes_after": 706,
       "prefixes_before": 702,
       "unlisted": false
     },
@@ -64,36 +42,10 @@
       "unlisted": false
     }
   ],
-  "cursor": "service-x",
-  "deferred": 325,
-  "errors": [
-    {
-      "id": "service-binance",
-      "reason": "<urlopen error timed out>",
-      "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
-    },
-    {
-      "id": "service-manus",
-      "reason": "<urlopen error timed out>",
-      "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
-    },
-    {
-      "id": "service-wechat",
-      "reason": "<urlopen error timed out>",
-      "url": "https://rockbl.info/resolve/?format=bat&data=ip4&domains=wechat.com%2Cweixin.qq.com%2Cwx.qq.com"
-    },
-    {
-      "id": "service-ok",
-      "reason": "<urlopen error timed out>",
-      "url": "https://rockbl.info/resolve/?format=bat&data=ip4&domains=ok.ru"
-    },
-    {
-      "id": "service-rosreestr",
-      "reason": "<urlopen error timed out>",
-      "url": "https://rockbl.info/resolve/?format=bat&data=ip4&domains=rosreestr.gov.ru"
-    }
-  ],
-  "impdomain_services": 79,
+  "cursor": "feed-cursor",
+  "deferred": 320,
+  "errors": [],
+  "impdomain_services": 80,
   "meta_ipv6": {
     "family": "ip6",
     "id": "meta",
