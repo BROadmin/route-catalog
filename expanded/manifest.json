@@ -311,6 +311,11 @@
           "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/6443fabdd70f43f167bd5885add6824e9c85945c/Global/Binance/binance.bat"
         },
         {
+          "provider": "rockblack",
+          "sha256": "b88e0c2cd0d28a4efdc591c6309a84f6a26d564e8b1d750e71260be2e3fa0be0",
+          "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
+        },
+        {
           "provider": "impdomain",
           "sha256": "165d06389031e95363fb7f69625edbbda8f8e9dcb854c34a7520298df57e47a3",
           "url": "https://impdomain.com/api/v1/services/binance.com/data/cidr4"
@@ -2241,25 +2246,25 @@
       ],
       "files": {
         "bat": {
-          "bytes": 35686,
+          "bytes": 35894,
           "label": "BAT",
           "path": "foreign/manus/manus.bat",
-          "sha256": "dbefac733662f6ee3c9b8dedcc229795df3306aa5b98974e4e448d59e6be7b14"
+          "sha256": "ac62fadba5cf105a6b8e2d794c8a2fff213f43abc4d61b5985739b538725aee2"
         },
         "ip": {
-          "bytes": 10904,
+          "bytes": 10964,
           "label": "IP-сети TXT",
           "path": "foreign/manus/manus_ip.txt",
-          "sha256": "4ac521ca020a845be822fc70e3430a4d580ce4ff5d93c0096a027c6fbd8bdd35"
+          "sha256": "89996793d5e567eb30ce5af6eb29367935af2d97a780dad2a42366999f89d38d"
         }
       },
       "hosts": [],
       "id": "service-manus",
       "name": "Manus",
       "records": {
-        "bat": 702,
+        "bat": 706,
         "domains": 0,
-        "ipv4": 702,
+        "ipv4": 706,
         "ipv6": 0
       },
       "region": "foreign",
@@ -2271,12 +2276,17 @@
           "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/6443fabdd70f43f167bd5885add6824e9c85945c/Global/manus/manus.im.bat"
         },
         {
+          "provider": "rockblack",
+          "sha256": "e6299cad9f062e84d1802198530046630ecf95476baf760316497092944c599d",
+          "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
+        },
+        {
           "provider": "impdomain",
           "sha256": "5b64273bce00520eab7af0216a483089e29db86e194481a5e6a47d5ba6653ee6",
           "url": "https://impdomain.com/api/v1/services/manus.im/data/cidr4"
         }
       ],
-      "updated": "2026-12-26"
+      "updated": "2026-12-27"
     },
     {
       "aliases": [],
@@ -30050,7 +30060,7 @@
     }
   ],
   "source_policy": "rockblack-primary-impdomain-gaps",
-  "version": "fdbd2faddc39adae",
+  "version": "761a15f539fd1927",
   "visible_counts": {
     "foreign": 287,
     "russian": 133

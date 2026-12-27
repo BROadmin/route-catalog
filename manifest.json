@@ -564,6 +564,11 @@
           "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/6443fabdd70f43f167bd5885add6824e9c85945c/Global/Binance/binance.bat"
         },
         {
+          "provider": "rockblack",
+          "sha256": "b88e0c2cd0d28a4efdc591c6309a84f6a26d564e8b1d750e71260be2e3fa0be0",
+          "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
+        },
+        {
           "provider": "impdomain",
           "sha256": "165d06389031e95363fb7f69625edbbda8f8e9dcb854c34a7520298df57e47a3",
           "url": "https://impdomain.com/api/v1/services/binance.com/data/cidr4"
@@ -2595,11 +2600,11 @@
       ],
       "id": "service-manus",
       "multipart": {
-        "contentSha256": "b4d4de622d26ce493ff2b639bd678a441e1d970c748e60f64a7f8b5dc941f6d3",
+        "contentSha256": "1af69c83b688e4ebd8e590e9c51929b252d0bf82b3a135aa9f3f55bbb90049c4",
         "ip": {
-          "bytes": 10964,
+          "bytes": 11024,
           "path": "multipart/foreign/manus/manus_ip.txt",
-          "sha256": "5178165ecad8ef86096f383475e362da4aca7956684d7c460625246d08a7da83"
+          "sha256": "cdb8c3a648f7365b97d0b7dfbe35553e15374e66c6ec61e25613d1a9ed7a27ec"
         },
         "parts": [
           {
@@ -2627,19 +2632,19 @@
             "sha256": "a3678ccd794d780fd88523d2033d82900762fd5d980997744ecfd24064ea964b"
           },
           {
-            "bytes": 6521,
+            "bytes": 6505,
             "path": "multipart/foreign/manus/manus_part5.bat",
             "routes": 128,
-            "sha256": "7a9ce7cd7f643c2415a4f390f90c15a0cbfc1df4b585163b9bf75b1dac0dff1a"
+            "sha256": "219155adfacb5d803dc46e234705c3a0d6ba62cc7ebd1cd5e2c0f80fb2a114a0"
           },
           {
-            "bytes": 3475,
+            "bytes": 3699,
             "path": "multipart/foreign/manus/manus_part6.bat",
-            "routes": 66,
-            "sha256": "e0052adba10357e8082435cd932818d99d3db08e5a7bb2bfe85c49309a7d4b5d"
+            "routes": 70,
+            "sha256": "607dcda1e254262bb952b31ef216187cb37b4285975c1f50caa430fe85d949d7"
           }
         ],
-        "routes": 706
+        "routes": 710
       },
       "name": "Manus",
       "records": {
@@ -2657,12 +2662,17 @@
           "url": "https://raw.githubusercontent.com/RockBlack-VPN/ip-address/6443fabdd70f43f167bd5885add6824e9c85945c/Global/manus/manus.im.bat"
         },
         {
+          "provider": "rockblack",
+          "sha256": "e6299cad9f062e84d1802198530046630ecf95476baf760316497092944c599d",
+          "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
+        },
+        {
           "provider": "impdomain",
           "sha256": "5b64273bce00520eab7af0216a483089e29db86e194481a5e6a47d5ba6653ee6",
           "url": "https://impdomain.com/api/v1/services/manus.im/data/cidr4"
         }
       ],
-      "updated": "2026-12-26"
+      "updated": "2026-12-27"
     },
     {
       "aliases": [],
@@ -30817,7 +30827,7 @@
       "updated": "2026-12-08"
     }
   ],
-  "version": "af952250971caefc",
+  "version": "3c9f284a139b0ddc",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
