@@ -4538,7 +4538,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "76878386804e660d60bf5a260b15d8118ce7e8a797f5e1f5f914d8b4833a887b",
+          "sha256": "a747cafad0d468a5fc5ae9c25f1039446b9594735d8de976ffdb3eaade551ee5",
           "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
         },
         {
@@ -9611,6 +9611,10 @@
           "8.6.112.0/24",
           "8.47.69.0/24",
           "13.32.0.0/16",
+          "13.32.121.22/32",
+          "13.32.121.32/32",
+          "13.32.121.124/32",
+          "13.32.121.126/32",
           "13.33.0.0/17",
           "13.33.128.0/18",
           "13.33.128.0/19",
@@ -10280,7 +10284,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "7c3201e049d2689d3c8038127b590f0cb8c8388c2202e69ebe118fed161ee1af",
+          "sha256": "8f60e833e58086b04e2dd8aa5d17806f73575c1050415dbf72214ae05c2b25a4",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
@@ -10289,7 +10293,7 @@
           "url": "https://impdomain.com/api/v1/services/manus.im/data/cidr4"
         }
       ],
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     {
       "domains": [
