@@ -5,33 +5,22 @@
       "domains_after": 0,
       "domains_before": 0,
       "id": "service-binance",
-      "prefixes_after": 2392,
-      "prefixes_before": 2390,
+      "prefixes_after": 2395,
+      "prefixes_before": 2392,
       "unlisted": false
     },
     {
       "domains_after": 0,
       "domains_before": 0,
       "id": "service-manus",
-      "prefixes_after": 722,
-      "prefixes_before": 714,
+      "prefixes_after": 730,
+      "prefixes_before": 722,
       "unlisted": false
     }
   ],
-  "cursor": "feed-pornolab",
-  "deferred": 322,
-  "errors": [
-    {
-      "family": "ip6",
-      "id": "meta",
-      "prefixes_after": 2,
-      "prefixes_before": 2,
-      "provider": "ripestat",
-      "reason": "The read operation timed out",
-      "service": "AS32934",
-      "status": "unavailable"
-    }
-  ],
+  "cursor": "feed-volgograd",
+  "deferred": 321,
+  "errors": [],
   "impdomain_services": 80,
   "meta_ipv6": {
     "family": "ip6",
@@ -39,9 +28,8 @@
     "prefixes_after": 2,
     "prefixes_before": 2,
     "provider": "ripestat",
-    "reason": "The read operation timed out",
     "service": "AS32934",
-    "status": "unavailable"
+    "status": "unchanged"
   },
   "rockblack_commit": "6443fabdd70f43f167bd5885add6824e9c85945c",
   "stale": []
