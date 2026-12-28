@@ -1,25 +1,47 @@
 {
-  "absent_services": [],
+  "absent_services": [
+    {
+      "code": 404,
+      "family": "cidr4",
+      "id": "service-ok",
+      "reason": "HTTP Error 404: Not Found",
+      "service": "ok.ru"
+    },
+    {
+      "code": 404,
+      "family": "ip6",
+      "id": "service-ok",
+      "reason": "HTTP Error 404: Not Found",
+      "service": "ok.ru"
+    },
+    {
+      "code": 404,
+      "family": "domains",
+      "id": "service-ok",
+      "reason": "HTTP Error 404: Not Found",
+      "service": "ok.ru"
+    }
+  ],
   "changes": [
     {
       "domains_after": 0,
       "domains_before": 0,
       "id": "service-binance",
-      "prefixes_after": 2395,
-      "prefixes_before": 2392,
+      "prefixes_after": 2431,
+      "prefixes_before": 2395,
       "unlisted": false
     },
     {
       "domains_after": 0,
       "domains_before": 0,
       "id": "service-manus",
-      "prefixes_after": 730,
-      "prefixes_before": 722,
+      "prefixes_after": 757,
+      "prefixes_before": 730,
       "unlisted": false
     }
   ],
-  "cursor": "feed-volgograd",
-  "deferred": 321,
+  "cursor": "service-viber",
+  "deferred": 319,
   "errors": [],
   "impdomain_services": 80,
   "meta_ipv6": {
