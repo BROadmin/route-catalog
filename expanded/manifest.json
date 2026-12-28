@@ -262,16 +262,16 @@
       ],
       "bat_parts": [
         {
-          "bytes": 51351,
+          "bytes": 51357,
           "label": "BAT 2/3",
           "path": "foreign/binance/binance_part2.bat",
-          "sha256": "5c46f2f45bb43813c61f0f1fdff0e09cc59dd8b8813e75cf88673caade7e5754"
+          "sha256": "e6eb81039d5f2438c1eee5556dad87d8a6fc50299a91975ebf0cb92208c74b29"
         },
         {
-          "bytes": 17455,
+          "bytes": 17608,
           "label": "BAT 3/3",
           "path": "foreign/binance/binance_part3.bat",
-          "sha256": "3d9b291a8447b5a919d941b4a9ccc084af2abd612bd8270e26f1f35dacad8f9e"
+          "sha256": "9768d0cbb15b9abc535d2aaf547668cfc9903e316ef91698b5ca94377faa23f7"
         }
       ],
       "category": "Финансы",
@@ -281,25 +281,25 @@
       ],
       "files": {
         "bat": {
-          "bytes": 51616,
+          "bytes": 51621,
           "label": "BAT 1/3",
           "path": "foreign/binance/binance.bat",
-          "sha256": "0639d6368f014f2407df6d3d58a01cc201d9526ba1b7fdc3f0eeeffdaaf42d7f"
+          "sha256": "7123479b3368d53ae80e213a18ac409734d05d4a5b988bf5df3007b3a4d590d3"
         },
         "ip": {
-          "bytes": 36528,
+          "bytes": 36581,
           "label": "IP-сети TXT",
           "path": "foreign/binance/binance_ip.txt",
-          "sha256": "e2e93b011fd6a5a8834332d8577936162a5494cc2f0aa5fe6050e94fd7c7e4a3"
+          "sha256": "cbdbbc3285056b37dc7b0f237fff194cb95c84e90a6fd27169a069ae95d408a9"
         }
       },
       "hosts": [],
       "id": "service-binance",
       "name": "Binance",
       "records": {
-        "bat": 2392,
+        "bat": 2395,
         "domains": 0,
-        "ipv4": 2392,
+        "ipv4": 2395,
         "ipv6": 0
       },
       "region": "foreign",
@@ -312,7 +312,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "76878386804e660d60bf5a260b15d8118ce7e8a797f5e1f5f914d8b4833a887b",
+          "sha256": "a747cafad0d468a5fc5ae9c25f1039446b9594735d8de976ffdb3eaade551ee5",
           "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
         },
         {
@@ -321,7 +321,7 @@
           "url": "https://impdomain.com/api/v1/services/binance.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     {
       "aliases": [],
@@ -2246,25 +2246,25 @@
       ],
       "files": {
         "bat": {
-          "bytes": 36743,
+          "bytes": 37165,
           "label": "BAT",
           "path": "foreign/manus/manus.bat",
-          "sha256": "1a5553e8637f4278d34b13c0d691698d92e7662f2a48d1e2f1dc5191d2dc7fbc"
+          "sha256": "bd714765c86b7ec0e59e0fb39869b165c3dd0a321814448c6cb89d3c82746edb"
         },
         "ip": {
-          "bytes": 11221,
+          "bytes": 11347,
           "label": "IP-сети TXT",
           "path": "foreign/manus/manus_ip.txt",
-          "sha256": "905fc389ed2343d40de41485d23fba9672297a400bdb1556e78183957d7ec920"
+          "sha256": "29b3e5ff064aef0ea854cfd3ef9773572b4c0e050aed95d009e31711ccd78786"
         }
       },
       "hosts": [],
       "id": "service-manus",
       "name": "Manus",
       "records": {
-        "bat": 722,
+        "bat": 730,
         "domains": 0,
-        "ipv4": 722,
+        "ipv4": 730,
         "ipv6": 0
       },
       "region": "foreign",
@@ -2277,7 +2277,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "7c3201e049d2689d3c8038127b590f0cb8c8388c2202e69ebe118fed161ee1af",
+          "sha256": "8f60e833e58086b04e2dd8aa5d17806f73575c1050415dbf72214ae05c2b25a4",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
@@ -2286,7 +2286,7 @@
           "url": "https://impdomain.com/api/v1/services/manus.im/data/cidr4"
         }
       ],
-      "updated": "2026-12-27"
+      "updated": "2026-12-28"
     },
     {
       "aliases": [],
@@ -30060,7 +30060,7 @@
     }
   ],
   "source_policy": "rockblack-primary-impdomain-gaps",
-  "version": "362f84ffa3a2ef6e",
+  "version": "ffe0a43d2869e10d",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
