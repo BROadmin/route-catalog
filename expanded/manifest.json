@@ -312,7 +312,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "5837e1a38665f454c9a057ab5794a47541ac16be41a0559a03bd4b2b6ebf39fe",
+          "sha256": "76878386804e660d60bf5a260b15d8118ce7e8a797f5e1f5f914d8b4833a887b",
           "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
         },
         {
@@ -2277,7 +2277,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "5b7008dbd8973e502d4873517f35b1ee43e172e5df814e57fc0fc77ab59afce2",
+          "sha256": "02d42c8fc732c2319557ef1df88818aedec6761f537ae0ea30c9917927e4fcc9",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
@@ -30060,7 +30060,7 @@
     }
   ],
   "source_policy": "rockblack-primary-impdomain-gaps",
-  "version": "376d77741c13f60b",
+  "version": "7f4af09f3b9b5aba",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
