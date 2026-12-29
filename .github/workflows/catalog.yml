@@ -97,7 +97,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: BROadmin/BROray
-          ref: 537510920044b5c82419242c04a85eeebb7ea5b7
+          ref: 21369166636c10ef282cfe92e4534d9c097deeee
           path: runtime-source
           persist-credentials: false
       - uses: actions/setup-go@v6

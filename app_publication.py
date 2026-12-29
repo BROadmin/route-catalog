@@ -20,7 +20,7 @@ MAX_APP_MULTIPART_ROUTES = 10000
 # downloads in /expanded/ continue to use separate files with at most 1024 rows.
 
 
-# BROray v3.5.14-r4 areas/routes/catalog.go and web_bat_catalog.go.
+# BROray v3.5.15-r6 areas/routes/catalog.go and web_bat_catalog.go.
 # The total byte limit applies to the whole set, even after splitting.
 ROUTE_LIMITS = {
     **dict.fromkeys(("service-ivi", "service-github", "service-wechat", "service-ok", "service-rosreestr"), 64),

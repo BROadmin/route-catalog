@@ -155,3 +155,22 @@ class RouteSourcesTests(unittest.TestCase):
                 "updated": "2026-12-01", "imp_labels": [], "sources": [],
                 "rockblack_prefix_count": 0, "rockblack_domain_count": 0}
         self.assertEqual(route_sources.preserve_routes(card, [], set(), "2026-12-24", True), card)
+
+    @patch("route_sources.route_union.time.sleep")
+    def test_only_transient_timeouts_retry_once(self, sleep):
+        from urllib.error import URLError
+        from unittest.mock import Mock
+        retry = route_sources.route_union.fetch_with_retry
+        fetch = Mock(side_effect=[URLError(TimeoutError()), b"ok"])
+        self.assertEqual(retry(fetch, "source"), b"ok")
+        self.assertEqual(fetch.call_count, 2)
+        sleep.assert_called_once()
+        fetch = Mock(side_effect=TimeoutError())
+        with self.assertRaises(TimeoutError):
+            retry(fetch, "source")
+        self.assertEqual(fetch.call_count, 2)
+        for error in (ValueError(), URLError("untrusted response")):
+            fetch = Mock(side_effect=error)
+            with self.assertRaises(type(error)):
+                retry(fetch, "source")
+            fetch.assert_called_once_with("source")

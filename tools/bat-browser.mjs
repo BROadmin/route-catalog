@@ -127,22 +127,41 @@ const server = createServer(async (req, res) => {
 });
 
 await mkdir(out);
-const profile = await mkdtemp(join(tmpdir(), "broray-72-catalog-"));
-const browser = spawn(process.env.CHROME_BIN || (process.platform === "win32" ? "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" : "google-chrome"),
-    ["--headless=new", "--disable-gpu", "--disable-background-networking", "--disable-component-update",
-        "--no-first-run", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost", `--user-data-dir=${profile}`, "--remote-debugging-port=0", "about:blank"],
-    {windowsHide:true, stdio:"ignore"});
-browser.unref();
-let socket, send;
+const executable = process.env.CHROME_BIN || (process.platform === "win32" ?
+    "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" : "google-chrome");
+let socket, send, browser;
 async function devtoolsAddress() {
-    for (let attempt = 0; attempt < 75; attempt++) {
-        try {
-            const [port,path] = (await readFile(join(profile,"DevToolsActivePort"),"utf8")).trim().split(/\r?\n/);
-            if (Number(port) > 0 && path.startsWith("/devtools/browser/")) return `ws://127.0.0.1:${port}${path}`;
-        } catch { /* Wait for the browser to start. */ }
-        await delay(200);
+    // Retry only before connecting. A failed card assertion must fail the run.
+    for (let attempt = 1; attempt <= 2; attempt++) {
+        const profile = await mkdtemp(join(tmpdir(), "broray-catalog-"));
+        const child = spawn(executable,
+            ["--headless=new", "--disable-gpu", "--disable-background-networking", "--disable-component-update",
+                "--no-first-run", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost",
+                "--user-data-dir=" + profile, "--remote-debugging-port=0", "about:blank"],
+            {windowsHide:true, stdio:"ignore"});
+        browser = child;
+        child.unref();
+        let launchError;
+        child.once("error", err => { launchError = err; });
+        const deadline = Date.now() + 45000;
+        while (Date.now() < deadline && child.exitCode === null && child.signalCode === null && !launchError) {
+            try {
+                const [port,path] = (await readFile(join(profile,"DevToolsActivePort"),"utf8")).trim().split(/\r?\n/);
+                if (/^\d+$/.test(port) && Number(port) > 0 && Number(port) <= 65535 && path?.startsWith("/devtools/browser/")) {
+                    return "ws://127.0.0.1:" + port + path;
+                }
+            } catch (error) {
+                if (error.code !== "ENOENT") throw error;
+            }
+            await delay(200);
+        }
+        if (launchError) throw launchError;
+        const reason = child.exitCode ?? child.signalCode ?? "timeout after 45s";
+        if (child.exitCode === null && child.signalCode === null) child.kill();
+        const message = executable + " DevTools startup failed (attempt " + attempt + "): " + reason;
+        if (attempt === 2) throw Error(message);
+        console.warn("::warning::" + message + ". Retrying with a fresh profile.");
     }
-    throw Error("Edge did not start DevTools");
 }
 
 try {
@@ -260,6 +279,7 @@ try {
 } finally {
     if (send) await Promise.race([send("Browser.close").catch(() => undefined),delay(3000)]);
     if (socket) socket.close();
+    if (!send && browser?.exitCode === null && browser.signalCode === null && !browser.killed) browser.kill();
     server.closeAllConnections();
     await new Promise(resolve => server.close(resolve));
 }

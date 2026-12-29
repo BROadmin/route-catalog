@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from io import BytesIO
 import json
 import re
+import time
 from urllib.parse import quote, unquote, urlsplit
 from urllib.request import Request, build_opener
 from xml.etree import ElementTree
@@ -137,12 +138,24 @@ def rock_snapshot(cards):
     return results, errors
 
 
+def fetch_with_retry(fetch, url):
+    """Retry a timed-out GET once, keeping validation outside the retry."""
+    try:
+        return fetch(url)
+    except OSError as error:
+        if not isinstance(getattr(error, "reason", error), TimeoutError):
+            raise
+        print(f"::warning::Timeout from {urlsplit(url).hostname}, retrying once")
+        time.sleep(2)
+        return fetch(url)
+
+
 def rock_live(card):
     from refresh import fetch
 
     url = card["watch"][0]
     try:
-        body = fetch(url)
+        body = fetch_with_retry(fetch, url)
         return card["id"], [(catalog.public_only(catalog.parse_bat(body)), source("rockblack", url, body))], []
     except FETCH_ERRORS as error:
         return card["id"], [], [{"id": card["id"], "url": url, "reason": str(error)[:200]}]

@@ -123,7 +123,8 @@ def refresh_meta_ipv6(card, today, directory=None):
     if replay is not None and not replay.is_file():
         return card, {**report, "status": "not-recorded"}
     try:
-        body = replay.read_bytes() if replay is not None else route_union.download(catalog.META_RIPESTAT_URL)
+        body = replay.read_bytes() if replay is not None else route_union.fetch_with_retry(
+            route_union.download, catalog.META_RIPESTAT_URL)
         prefixes = read_meta_ipv6(body, today)
         if prefixes == previous:
             return card, {**report, "status": "unchanged"}
