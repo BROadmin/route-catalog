@@ -262,16 +262,16 @@
       ],
       "bat_parts": [
         {
-          "bytes": 51397,
+          "bytes": 51399,
           "label": "BAT 2/3",
           "path": "foreign/binance/binance_part2.bat",
-          "sha256": "f41955835dd273f642ae2d7084a4773154c177dfa96a7008b01b402f617ea445"
+          "sha256": "f8b90d689f5316333a974378910e84be72a7e3d0451cc027e6610ff7cfd74b32"
         },
         {
-          "bytes": 21115,
+          "bytes": 21217,
           "label": "BAT 3/3",
           "path": "foreign/binance/binance_part3.bat",
-          "sha256": "6e1a2cafd57b6e057cef966a9efe82cb2c5293fbdf90b788b404dad3f4e5b6f1"
+          "sha256": "ce54e3f894535ccf6a64be3d39dc9807f556aab55edef753713a7c9288db2637"
         }
       ],
       "category": "Финансы",
@@ -281,25 +281,25 @@
       ],
       "files": {
         "bat": {
-          "bytes": 51736,
+          "bytes": 51740,
           "label": "BAT 1/3",
           "path": "foreign/binance/binance.bat",
-          "sha256": "20b4539e9db5abb7f35ca29db48a454d6989132c0c7685509850faebf67b093d"
+          "sha256": "f8ce5362927b29a0645f7646fb28af8e4852472a8a896cc41d949362d981a92c"
         },
         "ip": {
-          "bytes": 37730,
+          "bytes": 37764,
           "label": "IP-сети TXT",
           "path": "foreign/binance/binance_ip.txt",
-          "sha256": "4fe4bd03172134769ddc1ce74078af89c6916a358a6dec8332ea841b2876aae8"
+          "sha256": "d15d88690eb80c774d3be9d6bf515f8454697d6bfb3077cc03d98b1901b4ffa4"
         }
       },
       "hosts": [],
       "id": "service-binance",
       "name": "Binance",
       "records": {
-        "bat": 2464,
+        "bat": 2466,
         "domains": 0,
-        "ipv4": 2464,
+        "ipv4": 2466,
         "ipv6": 0
       },
       "region": "foreign",
@@ -312,7 +312,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "76878386804e660d60bf5a260b15d8118ce7e8a797f5e1f5f914d8b4833a887b",
+          "sha256": "c9b3266995801baca07ac4b3962bc62816522108407074802df328252e2a2132",
           "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
         },
         {
@@ -321,7 +321,7 @@
           "url": "https://impdomain.com/api/v1/services/binance.com/data/cidr4"
         }
       ],
-      "updated": "2026-12-29"
+      "updated": "2026-12-30"
     },
     {
       "aliases": [],
@@ -2277,7 +2277,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "4e8053cb02379832b4e8b00bb00b03f998cc5d33756e3382d60c4eedc3f7c690",
+          "sha256": "02d42c8fc732c2319557ef1df88818aedec6761f537ae0ea30c9917927e4fcc9",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
@@ -30060,7 +30060,7 @@
     }
   ],
   "source_policy": "rockblack-primary-impdomain-gaps",
-  "version": "bc75f07a72f81fff",
+  "version": "17bf56299151e8b0",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
