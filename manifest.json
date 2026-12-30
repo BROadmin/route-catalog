@@ -2600,11 +2600,11 @@
       ],
       "id": "service-manus",
       "multipart": {
-        "contentSha256": "ed2274d828a8338ca61e3f3ce40fcc4625d37a4698330108cf086afad1eda371",
+        "contentSha256": "b0e5b4d92ee9526df369686a62602c688a96b3430c2f448a02e4b82e2e7dc24d",
         "ip": {
-          "bytes": 11744,
+          "bytes": 11809,
           "path": "multipart/foreign/manus/manus_ip.txt",
-          "sha256": "800d8dc900a1cac74ed628ee396fa5eb9fbd972e5c9754e32947837587e0cf14"
+          "sha256": "aee70fc878a1f8e06827379bfed11769c28d4095cc89e2a9a3da9d2154199275"
         },
         "parts": [
           {
@@ -2626,25 +2626,25 @@
             "sha256": "770d0350ce22ece82adaad99490996e3b2e401bec38bd54d6800b9b423719713"
           },
           {
-            "bytes": 6424,
+            "bytes": 6433,
             "path": "multipart/foreign/manus/manus_part4.bat",
             "routes": 128,
-            "sha256": "1c7362858687a10c203b7e253aa6f4f237c6e948b47344c4524937c8598df180"
+            "sha256": "5826398360ae5780ec511734b15dfeae98d45714cf7abbaf24a29df250c8c3f4"
           },
           {
-            "bytes": 6415,
+            "bytes": 6423,
             "path": "multipart/foreign/manus/manus_part5.bat",
             "routes": 128,
-            "sha256": "f2d02c266e132e75c4eb18c0e93fec145c4aa193e645ac6f2ddf21ef6a4a0093"
+            "sha256": "10e6ab12d82df13650ee0297d3a8d2b4d9d25d4205b63ee9cb7e1e9226511f0c"
           },
           {
-            "bytes": 6166,
+            "bytes": 6362,
             "path": "multipart/foreign/manus/manus_part6.bat",
-            "routes": 117,
-            "sha256": "7704140b97e52e3e0133e2711cfbe02973d5b832cda03ce0c323c776c5d2ff69"
+            "routes": 121,
+            "sha256": "41093b918d427ba9e102d948f3cab861f44909245476f7d3e25cfb916bc39026"
           }
         ],
-        "routes": 757
+        "routes": 761
       },
       "name": "Manus",
       "records": {
@@ -2663,7 +2663,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "02d42c8fc732c2319557ef1df88818aedec6761f537ae0ea30c9917927e4fcc9",
+          "sha256": "4e8053cb02379832b4e8b00bb00b03f998cc5d33756e3382d60c4eedc3f7c690",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
@@ -2672,7 +2672,7 @@
           "url": "https://impdomain.com/api/v1/services/manus.im/data/cidr4"
         }
       ],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     {
       "aliases": [],
@@ -30827,7 +30827,7 @@
       "updated": "2026-12-08"
     }
   ],
-  "version": "f2dc0f52909b1568",
+  "version": "f5fc4e6d94724ea3",
   "visible_counts": {
     "foreign": 287,
     "russian": 133

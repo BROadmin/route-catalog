@@ -2246,25 +2246,25 @@
       ],
       "files": {
         "bat": {
-          "bytes": 38547,
+          "bytes": 38760,
           "label": "BAT",
           "path": "foreign/manus/manus.bat",
-          "sha256": "ab4a797d491a4094996ae18006cf57e68c2ce8bc0e073ecc2611b1e8c7e49f87"
+          "sha256": "0795baa8576d4eafa7f2c2f8e9c796d31ccad226844fafdaae331688a7b6d2b9"
         },
         "ip": {
-          "bytes": 11744,
+          "bytes": 11809,
           "label": "IP-сети TXT",
           "path": "foreign/manus/manus_ip.txt",
-          "sha256": "800d8dc900a1cac74ed628ee396fa5eb9fbd972e5c9754e32947837587e0cf14"
+          "sha256": "aee70fc878a1f8e06827379bfed11769c28d4095cc89e2a9a3da9d2154199275"
         }
       },
       "hosts": [],
       "id": "service-manus",
       "name": "Manus",
       "records": {
-        "bat": 757,
+        "bat": 761,
         "domains": 0,
-        "ipv4": 757,
+        "ipv4": 761,
         "ipv6": 0
       },
       "region": "foreign",
@@ -2277,7 +2277,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "02d42c8fc732c2319557ef1df88818aedec6761f537ae0ea30c9917927e4fcc9",
+          "sha256": "4e8053cb02379832b4e8b00bb00b03f998cc5d33756e3382d60c4eedc3f7c690",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
@@ -2286,7 +2286,7 @@
           "url": "https://impdomain.com/api/v1/services/manus.im/data/cidr4"
         }
       ],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     {
       "aliases": [],
@@ -30060,7 +30060,7 @@
     }
   ],
   "source_policy": "rockblack-primary-impdomain-gaps",
-  "version": "5e44eaa3cdcdc5f1",
+  "version": "bc75f07a72f81fff",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
