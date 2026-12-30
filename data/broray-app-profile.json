@@ -10025,6 +10025,10 @@
           "52.85.144.0/21",
           "52.85.152.0/23",
           "52.85.154.0/24",
+          "52.85.154.10/32",
+          "52.85.154.36/32",
+          "52.85.154.82/32",
+          "52.85.154.110/32",
           "52.85.155.0/24",
           "52.85.156.0/22",
           "52.85.160.0/19",
@@ -10311,7 +10315,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "02d42c8fc732c2319557ef1df88818aedec6761f537ae0ea30c9917927e4fcc9",
+          "sha256": "4e8053cb02379832b4e8b00bb00b03f998cc5d33756e3382d60c4eedc3f7c690",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
@@ -10320,7 +10324,7 @@
           "url": "https://impdomain.com/api/v1/services/manus.im/data/cidr4"
         }
       ],
-      "updated": "2026-12-28"
+      "updated": "2026-12-30"
     },
     {
       "domains": [
