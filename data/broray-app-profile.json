@@ -4538,7 +4538,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "76878386804e660d60bf5a260b15d8118ce7e8a797f5e1f5f914d8b4833a887b",
+          "sha256": "c9b3266995801baca07ac4b3962bc62816522108407074802df328252e2a2132",
           "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
         },
         {
@@ -10315,7 +10315,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "4e8053cb02379832b4e8b00bb00b03f998cc5d33756e3382d60c4eedc3f7c690",
+          "sha256": "02d42c8fc732c2319557ef1df88818aedec6761f537ae0ea30c9917927e4fcc9",
           "url": "https://rockbl.info/resolve/?domains=manus.im&format=bat&data=ip4"
         },
         {
