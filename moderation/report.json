@@ -1,17 +1,8 @@
 {
   "absent_services": [],
-  "changes": [
-    {
-      "domains_after": 0,
-      "domains_before": 0,
-      "id": "service-binance",
-      "prefixes_after": 2466,
-      "prefixes_before": 2466,
-      "unlisted": false
-    }
-  ],
-  "cursor": "feed-raidshadowlegends",
-  "deferred": 322,
+  "changes": [],
+  "cursor": "feed-wikiart",
+  "deferred": 321,
   "errors": [],
   "impdomain_services": 80,
   "meta_ipv6": {
