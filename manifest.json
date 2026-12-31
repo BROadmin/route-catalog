@@ -565,7 +565,7 @@
         },
         {
           "provider": "rockblack",
-          "sha256": "c9b3266995801baca07ac4b3962bc62816522108407074802df328252e2a2132",
+          "sha256": "5542afff9eb02a7bf8e74c47d633e511a56d94b5eab8a6512c6e5752503fc165",
           "url": "https://rockbl.info/resolve/?domains=binance.com&format=bat&data=ip4"
         },
         {
@@ -30827,7 +30827,7 @@
       "updated": "2026-12-08"
     }
   ],
-  "version": "0040a01cc58c40a6",
+  "version": "747d907474091cea",
   "visible_counts": {
     "foreign": 287,
     "russian": 133
