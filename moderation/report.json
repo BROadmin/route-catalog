@@ -1,10 +1,24 @@
 {
   "absent_services": [],
-  "changes": [],
+  "changes": [
+    {
+      "domains_after": 0,
+      "domains_before": 0,
+      "id": "service-binance",
+      "prefixes_after": 2466,
+      "prefixes_before": 2466,
+      "unlisted": false
+    }
+  ],
   "cursor": "feed-wikiart",
-  "deferred": 321,
-  "errors": [],
-  "impdomain_services": 80,
+  "deferred": 1834,
+  "errors": [
+    {
+      "reason": "Недоступен индекс",
+      "service": "impDomain"
+    }
+  ],
+  "impdomain_services": 0,
   "meta_ipv6": {
     "family": "ip6",
     "id": "meta",
